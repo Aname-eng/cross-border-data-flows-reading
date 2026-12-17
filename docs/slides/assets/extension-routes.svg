@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 415" width="1080" height="415">
+  <defs>
+    <style>
+      .t { font-family: "Microsoft YaHei", "Noto Sans SC", "PingFang SC", sans-serif; }
+      .hd { font-size: 14.5px; font-weight: 800; fill: #FFFFFF; }
+      .b-t { font-size: 13px; font-weight: 800; fill: #1F2937; }
+      .b-s { font-size: 11.6px; font-weight: 500; fill: #374151; }
+      .eq { font-size: 11.8px; font-weight: 700; }
+      .tag { font-size: 11.2px; font-weight: 700; }
+    </style>
+    <marker id="ar-blue" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,1 L10,5 L0,9 Z" fill="#1E4E8C"/>
+    </marker>
+    <marker id="ar-teal" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,1 L10,5 L0,9 Z" fill="#0F766E"/>
+    </marker>
+    <marker id="ar-nankai" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,1 L10,5 L0,9 Z" fill="#6E1B57"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="415" fill="#FFFFFF"/>
+
+  <!-- Left Core Pillar: Repaired CCWZ Foundation -->
+  <g transform="translate(18, 22)">
+    <rect width="318" height="370" rx="14" fill="#F5FBF7" stroke="#1B6B46" stroke-width="2.2"/>
+    <path d="M0,14 Q0,0 14,0 L304,0 Q318,0 318,14 L318,46 L0,46 Z" fill="#1B6B46"/>
+    <text x="159" y="29" text-anchor="middle" class="t hd">修复后 CCWZ 良定基准底座</text>
+
+    <g transform="translate(16, 62)">
+      <rect width="286" height="64" rx="8" fill="#FFFFFF" stroke="#B7DEC9" stroke-width="1.2"/>
+      <text x="12" y="22" class="t b-t" fill="#1B6B46">① 企业动态有限最优闭合</text>
+      <text x="12" y="41" class="t b-s">有界服务 g(Φ) / CRS 份额 / 许可合同</text>
+      <text x="12" y="56" class="t b-s">消除尾部发散与停购占优（V_coast &gt; V_SS）</text>
+    </g>
+
+    <g transform="translate(16, 136)">
+      <rect width="286" height="64" rx="8" fill="#FFFFFF" stroke="#B7DEC9" stroke-width="1.2"/>
+      <text x="12" y="22" class="t b-t" fill="#1B6B46">② 统一贸易弹性与加成</text>
+      <text x="12" y="41" class="t b-s">恢复标准 Galí–Monacelli 嵌套结构</text>
+      <text x="12" y="56" class="t b-s">或采用严格 Atkeson–Burstein 可变加成</text>
+    </g>
+
+    <g transform="translate(16, 210)">
+      <rect width="286" height="64" rx="8" fill="#FFFFFF" stroke="#B7DEC9" stroke-width="1.2"/>
+      <text x="12" y="22" class="t b-t" fill="#1B6B46">③ 补齐壁垒楔子宏观入账</text>
+      <text x="12" y="41" class="t b-s">关税返还 T_t / 真实冰山 / 合规资源投入</text>
+      <text x="12" y="56" class="t b-s">重算商品壁垒与数据壁垒最优政策组合</text>
+    </g>
+
+    <g transform="translate(16, 284)">
+      <rect width="286" height="68" rx="8" fill="#FFFFFF" stroke="#B7DEC9" stroke-width="1.2"/>
+      <text x="12" y="22" class="t b-t" fill="#1B6B46">④ 不对称风险分担与局部修正</text>
+      <text x="12" y="41" class="t b-s">贸易平衡 B=0 或内生 Pareto 权重闭合</text>
+      <text x="12" y="57" class="t b-s">随机 Euler 联合期望 + 禁流 CES 归一化</text>
+    </g>
+  </g>
+
+  <!-- Smooth Curved Branching Arrows -->
+  <path d="M336,155 C382,155 376,74 426,74" fill="none" stroke="#1E4E8C" stroke-width="3.2" marker-end="url(#ar-blue)"/>
+  <path d="M336,207 L426,207" fill="none" stroke="#0F766E" stroke-width="3.2" marker-end="url(#ar-teal)"/>
+  <path d="M336,260 C382,260 376,340 426,340" fill="none" stroke="#6E1B57" stroke-width="3.2" marker-end="url(#ar-nankai)"/>
+
+  <!-- Route A Card -->
+  <g transform="translate(432, 18)">
+    <rect width="630" height="114" rx="12" fill="#F3F6FA" stroke="#1E4E8C" stroke-width="1.8"/>
+    <path d="M0,12 Q0,0 12,0 L618,0 Q630,0 630,12 L630,34 L0,34 Z" fill="#1E4E8C"/>
+    <text x="16" y="22" class="t hd">路线 A · 安全保护、连续出口许可与固定合规成本（治理与制度边际）</text>
+    <text x="16" y="56" class="t eq" fill="#1E4E8C">新增机制：出口比例 x ∈ [0,1] · 安全投入 e（Lambert W 闭式解）· 固定合规成本 F·1{x&gt;0}</text>
+    <text x="16" y="77" class="t b-s">隐私损失由二元开关改为连续项 ΠπD²[1 + b·x²·e^(−se)]，并由政府总额税与资源约束闭合。</text>
+    <text x="16" y="99" class="t tag" fill="#1E4E8C">可检验预测：降 F 拉动开通广延边际，降单位摩擦拉动集约边际；有效安全技术可同步降风险、增流动。</text>
+  </g>
+
+  <!-- Route B Card -->
+  <g transform="translate(432, 150)">
+    <rect width="630" height="114" rx="12" fill="#EEF8F6" stroke="#0F766E" stroke-width="1.8"/>
+    <path d="M0,12 Q0,0 12,0 L618,0 Q630,0 630,12 L630,34 L0,34 Z" fill="#0F766E"/>
+    <text x="16" y="22" class="t hd">路线 B · 有效数据质量、收益饱和与算力互补（信息生产与技术边际）</text>
+    <text x="16" y="56" class="t eq" fill="#0F766E">新增机制：质量折算 z_F = υ_F·φ_F · 有界乘数 exp[ζ·Φ/(k₀+Φ)·M/(m₀+M)] &lt; e^ζ</text>
+    <text x="16" y="77" class="t b-s">区分物理字节与有效信息（ω&lt;1 时提质可减物理流量）；数据与算力对数互补（∂²ln T / ∂Φ∂M &gt; 0）。</text>
+    <text x="16" y="99" class="t tag" fill="#0F766E">可检验预测：算力薄弱经济体获低价跨境数据仍难释放全额收益；数据开放效应随初始算力与适配度分化。</text>
+  </g>
+
+  <!-- Route C Card -->
+  <g transform="translate(432, 282)">
+    <rect width="630" height="114" rx="12" fill="#F7F2F6" stroke="#6E1B57" stroke-width="1.8"/>
+    <path d="M0,12 Q0,0 12,0 L618,0 Q630,0 630,12 L630,34 L0,34 Z" fill="#6E1B57"/>
+    <text x="16" y="22" class="t hd">路线 C · 训练研发与内生利用能力积累（长期吸收与追赶边际）</text>
+    <text x="16" y="56" class="t eq" fill="#6E1B57">新增机制：研发投入 R_t · 能力状态 H_{t+1} = (1−δ_H)H_t + ζ_H·R_t^a·Φ_t^(1−a) · 双 Euler 方程</text>
+    <text x="16" y="77" class="t b-s">数据同步服务生产与能力训练（数据 Euler 增训练回报项）；结合有界服务或凹性条件 (αξ+ν)(ρ−1)&lt;1。</text>
+    <text x="16" y="99" class="t tag" fill="#6E1B57">可检验预测：稳态能力比 H/Φ 由训练效率 ζ_H 与折旧 δ_H 决定，数据开放与算法研发呈现动态互补。</text>
+  </g>
+</svg>

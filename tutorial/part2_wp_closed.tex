@@ -1,0 +1,907 @@
+% ==============================================================================
+% 下篇模块一：NBER WP 31416（2025 年 3 月修订版）封闭经济与稳态解析消元
+% 文件：tutorial/part2_wp_closed.tex
+% ==============================================================================
+
+\section{NBER WP 封闭数据经济：逐主体零跳步推演}\label{sec:wp-closed}
+
+进入下篇后，我们从上篇（第~\ref{sec:afa-roadmap}~章至第~\ref{sec:afa-map}~章）的 33 页会议报告切换到完整的 NBER Working Paper 31416（2025 年 3 月修订版）。论文第 2.1 节与附录 A.1 先构建一个无国际贸易、无跨境数据流动的\textbf{封闭数据经济（Closed Data Economy）}作为基准。本章把封闭经济中的全部四个主体——代表性家庭、最终品生产商、中间品生产商与数据商——逐一拆解，从最优化问题的拉格朗日函数与 Bellman 方程出发，不省略任何一次求导或代换，最终通过国民收入会计核对整个一般均衡系统的闭环。
+
+\subsection{三个数据对象、一期时序与版本符号核对}
+
+动手求导前，先将模型中三个名称相近但经济含义与量纲截然不同的数据变量分清，避免在动态方程中发生时间下标错位。
+
+\begin{table}[H]
+\centering
+\caption{封闭数据经济中三类核心数据变量的属性对照}
+\label{tab:closed-three-data}
+\begin{tabularx}{\textwidth}{P{2.2cm} P{2.6cm} P{2.2cm} L}
+\toprule
+\theadrow \textbf{符号} & \textbf{经济名称} & \textbf{流量 / 存量} & \textbf{归属主体、交易去向与非竞争性界定} \\
+\midrule
+$D_t$ & 原始数据（Raw data） & 当期流量 & 由家庭在消费过程中附带产生，以单价 $P_{D,t}$ 售予数据商，并给家庭带来二次型隐私负效用。 \\
+$\varphi_t$ & 工作数据（Working data） & 当期流量 & 由数据商以原始数据 $D_t$ 与清洗劳动 $l_t$ 加工产出，具非竞争性，可同步授权给单位测度的全部中间品企业，单价为 $P_{\varphi,t}$。 \\
+$\Phi_{i,t}$ & 积累数据存量（Data stock） & 期初预定存量 & 属于第 $i$ 家中间品企业自身的知识/数据状态，直接进入当期生产函数；对称均衡下各企业取值相同，记作 $\Phi_t$。 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\sourceref{NBER WP 31416（2025 年 3 月修订版），§2.1，p.6–p.9 及脚注 8。}
+
+理解数据投资为何服从资产定价型 Euler 方程，关键在于看清\textbf{单个时期 $t$ 内部事件发生的先后次序}（图~\ref{fig:closed-timing}）。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=0.45cm,
+  stage/.style={
+    rectangle, rounded corners=2.5pt, draw=acadblue, fill=acadblueBg,
+    line width=0.65pt, text width=2.95cm, align=center,
+    inner sep=5pt, font=\footnotesize
+  },
+  arr/.style={-{Stealth[length=5pt]}, thick, color=nkpurple}
+]
+\node[stage] (s1) {\textbf{\color{nkpurple}1. 期初给定状态}\\预定存量 $K_t,\Phi_{i,t}$\\外生冲击 $A_t,\pi_t$ 实现};
+\node[stage, right=of s1] (s2) {\textbf{\color{nkpurple}2. 要素供给与生产}\\家庭供 $N_t,D_t$；\\企业用 $\Phi_{i,t},k_{i,t},n_{i,t}$\\生产中间品 $Y_{i,t}$};
+\node[stage, right=of s2] (s3) {\textbf{\color{nkpurple}3. 数据清洗与采购}\\数据商以 $D_t,l_t$ 产 $\varphi_t$；\\企业购 $\varphi_t$、家庭定\\消费 $C_t$ 与投资 $I_t$};
+\node[stage, right=of s3] (s4) {\textbf{\color{nkpurple}4. 期末存量更新}\\$K_{t+1}=(1-\delta_K)K_t+I_t$\\$\Phi_{i,t+1}=(1-\delta_\Phi)\Phi_{i,t}+\varphi_t$\\进入第 $t+1$ 期};
+\draw[arr] (s1) -- (s2);
+\draw[arr] (s2) -- (s3);
+\draw[arr] (s3) -- (s4);
+\end{tikzpicture}
+\caption{封闭数据经济第 $t$ 期内的决策与状态更新时序}
+\label{fig:closed-timing}
+\end{figure}
+
+从图~\ref{fig:closed-timing} 可直接读出一个基础结论：第 $t$ 期企业投入生产的只能是期初既定的数据存量 $\Phi_{i,t}$；当期向数据商新购入的工作数据 $\varphi_t$ 经过吸收与沉淀，只进入期末的状态方程
+\begin{equation}
+  \Phi_{i,t+1} = (1-\delta_\Phi)\Phi_{i,t} + \varphi_t,
+  \label{eq:wp-closed-data-lom}
+\end{equation}
+从而到第 $t+1$ 期才能提升产出。这与实物资本积累方程 $K_{t+1}=(1-\delta_K)K_t+I_t$ 在时间结构上完全平行：当期购买 $\varphi_t$ 支付的是即时价格 $P_{\varphi,t}$，而回报自下期起逐期折旧兑现，因此工作数据需求由跨期资产定价条件决定，而不等于当期边际产出。
+
+\begin{pitfallbox}{符号统一说明与 2023 初版 / 2025 修订版关键差异核对}
+在正式展开推导前，有三处跨版本与记号细节需要提前标明：
+\begin{enumerate}
+  \item \textbf{资本折旧率记号}：原文将资本折旧率记为小写下标 $\delta_k$，数据折旧率记为大写下标 $\delta_\Phi$。为与大写资本存量 $K_t$ 保持一致，本教程正文与稳态推演统一记作 $\delta_K$（与原文 $\delta_k$ 含义一致），仅在逐字引述原文笔误式时保留原式写法。
+  \item \textbf{家庭预算补入企业利润 $F_t$}：2023 年 6 月初版工作论文（p.7 与 p.10）在封闭和开放经济的家庭预算约束中均遗漏了中间品企业分配给家庭的利润 $F_t$；2025 年 3 月修订版已在两处预算右端正式补写 $+F_t$，并在 p.8 明确定义 $F_t = \int_0^1 F_{i,t}\dd i$。
+  \item \textbf{开放经济壁垒与弹性符号更新}：2023 初版未引入商品进口壁垒，将进口数据成本乘数简记为 $d$，将两国工作数据替代弹性记为 $o$；2025 修订版新增商品进口壁垒 $d_P,d_P^*$，将两国数据出口壁垒明确记作 $d_D,d_D^*$，并将数据替代弹性改记为 $\omega$。本教程以下统一采用 2025 年 3 月修订版符号体系。
+\end{enumerate}
+\end{pitfallbox}
+
+\subsection{代表性家庭：预算消元、当期边际条件与随机 Euler 方程}
+
+封闭经济中不存在跨境数据出口，隐私附加指示变量取 $\Ind=0$。代表性家庭在无限离散时间下选择序列 $\{C_t, N_t, D_t, I_t, K_{t+1}, B_t\}_{t=0}^\infty$，最大化终身期望贴现效用（原文式 (1)）：
+\begin{equation}
+  \max \quad U_0 = \E_0 \sum_{t=0}^{\infty} \beta^t \left(
+    \frac{C_t^{1-\sigma}}{1-\sigma}
+    - \Omega \frac{N_t^{1+\eta}}{1+\eta}
+    - \Pi (1 + b\Ind)\pi_t D_t^2
+  \right)\Bigg|_{\Ind=0},
+  \label{eq:wp-closed-hh-obj}
+\end{equation}
+其中 $\beta\in(0,1)$ 为主观贴现因子，$\sigma>0$ 为相对风险厌恶系数（$\sigma=1$ 时消费效用取对数极限 $\ln C_t$），$\Omega>0$ 为劳动负效用权重，$\eta>0$ 为 Frisch 劳动供给弹性的倒数，$\Pi>0$ 为隐私损失尺度，外生隐私偏好冲击 $\pi_t$ 服从 $\ln\pi_t - \ln\bar\pi = \rho_\pi(\ln\pi_{t-1}-\ln\bar\pi)+\sigma_\pi\varepsilon_{\pi,t}$。以本国最终品为计价物（$P_t=1$），家庭第 $t$ 期预算约束与资本积累方程（原文式 (2)）为：
+\begin{align}
+  C_t + I_t + B_t &= w_t N_t + r_t K_t + R_{t-1} B_{t-1} + P_{D,t} D_t + F_t,
+  \label{eq:wp-closed-hh-bc-raw} \\
+  K_{t+1} &= (1-\delta_K)K_t + I_t.
+  \label{eq:wp-closed-cap-lom}
+\end{align}
+\sourceref{NBER WP 31416，§2.1，p.6–p.7，式 (1)–(2)；附录 A.1，p.A-1。}
+
+\begin{stepbox}{步骤 1：消元投资 $I_t$、构造拉格朗日函数并逐项求偏导}
+\textbf{第一步：用资本运动方程消去 $I_t$。}
+由式~\eqref{eq:wp-closed-cap-lom} 解出 $I_t = K_{t+1} - (1-\delta_K)K_t$，代入预算约束~\eqref{eq:wp-closed-hh-bc-raw} 并把含 $K_t$ 的项合并至右端：
+\begin{equation}
+  C_t + K_{t+1} + B_t
+  = w_t N_t + (r_t + 1 - \delta_K)K_t + R_{t-1}B_{t-1} + P_{D,t}D_t + F_t.
+  \label{eq:wp-closed-hh-bc}
+\end{equation}
+\stepnote{这一步把“选择投资 $I_t$”直接改写为“选择下期资本存量 $K_{t+1}$”，其当期机会成本是 $1$ 单位消费，下期边际毛回报是租金 $r_{t+1}$ 加上折旧后剩余价值 $1-\delta_K$。}
+
+\textbf{第二步：构造现值拉格朗日函数。}
+令第 $t$ 期预算约束的当期拉格朗日乘子为 $\lambda_t > 0$（折现至第 $0$ 期的权重为 $\beta^t\lambda_t$）：
+\begin{align*}
+  \mathcal{L}_H = \E_0 \sum_{t=0}^{\infty} \beta^t \Biggl\{
+    &\frac{C_t^{1-\sigma}}{1-\sigma}
+    - \Omega \frac{N_t^{1+\eta}}{1+\eta}
+    - \Pi \pi_t D_t^2 \\
+    &+ \lambda_t \Bigl[
+      w_t N_t + (r_t + 1 - \delta_K)K_t + R_{t-1}B_{t-1}
+      + P_{D,t}D_t + F_t - C_t - K_{t+1} - B_t
+    \Bigr]
+  \Biggr\}.
+\end{align*}
+
+\textbf{第三步：三条当期静态一阶条件（对 $C_t, N_t, D_t$ 求偏导）。}
+\begin{enumerate}
+  \item 对消费 $C_t$ 求偏导（令 $\beta^t$ 约去）：
+  \[
+    \pdv{\mathcal{L}_H}{C_t} = 0
+    \;\Longrightarrow\;
+    C_t^{-\sigma} - \lambda_t = 0
+    \;\Longrightarrow\;
+    \lambda_t = C_t^{-\sigma}.
+  \]
+  \item 对总劳动供给 $N_t$ 求偏导：
+  \[
+    \pdv{\mathcal{L}_H}{N_t} = 0
+    \;\Longrightarrow\;
+    -\Omega N_t^\eta + \lambda_t w_t = 0.
+  \]
+  将 $\lambda_t = C_t^{-\sigma}$ 代入并两边同乘 $C_t^\sigma$，得劳动供给方程：
+  \begin{equation}
+    w_t = \Omega C_t^\sigma N_t^\eta.
+    \label{eq:wp-closed-hh-labor}
+  \end{equation}
+  \item 对原始数据供给 $D_t$ 求偏导：
+  \[
+    \pdv{\mathcal{L}_H}{D_t} = 0
+    \;\Longrightarrow\;
+    -2\Pi\pi_t D_t + \lambda_t P_{D,t} = 0.
+  \]
+  将 $\lambda_t = C_t^{-\sigma}$ 代入并两边同乘 $C_t^\sigma$，得原始数据供给条件：
+  \begin{equation}
+    P_{D,t} = 2\Pi\pi_t D_t C_t^\sigma
+    \quad\Longleftrightarrow\quad
+    D_t = \frac{P_{D,t}}{2\Pi\pi_t C_t^\sigma}.
+    \label{eq:wp-closed-hh-data}
+  \end{equation}
+\end{enumerate}
+
+\textbf{第四步：两条跨期动态 Euler 方程（对 $B_t, K_{t+1}$ 求偏导）。}
+注意 $B_t$ 同时出现在第 $t$ 期预算的 $-B_t$ 项与第 $t+1$ 期预算的 $+R_t B_t$ 项中；$K_{t+1}$ 同时出现在第 $t$ 期预算的 $-K_{t+1}$ 项与第 $t+1$ 期预算的 $+(r_{t+1}+1-\delta_K)K_{t+1}$ 项中。在信息集 $\mathcal{F}_t$ 下应用迭代期望定律：
+\begin{enumerate}
+  \item 对无风险债券 $B_t$ 求偏导：
+  \[
+    -\beta^t \lambda_t + \E_t\bigl[\beta^{t+1} \lambda_{t+1} R_t\bigr] = 0.
+  \]
+  定义家庭的\textbf{单期随机贴现因子（SDF）}
+  \begin{equation}
+    M_{t,t+1} \equiv \beta \frac{\lambda_{t+1}}{\lambda_t}
+    = \beta \left(\frac{C_{t+1}}{C_t}\right)^{-\sigma}.
+    \label{eq:wp-closed-sdf}
+  \end{equation}
+  将债券一阶条件两边同除以 $\beta^t \lambda_t > 0$，由于 $R_t$ 在第 $t$ 期事前已知（无风险），可移出条件期望 $\E_t$，得到债券 Euler 方程：
+  \begin{equation}
+    1 = \E_t\bigl[M_{t,t+1} R_t\bigr] = R_t\,\E_t\bigl[M_{t,t+1}\bigr]
+    \quad\Longleftrightarrow\quad
+    \E_t\bigl[M_{t,t+1}\bigr] = \frac{1}{R_t}.
+    \label{eq:wp-closed-euler-bond}
+  \end{equation}
+  \item 对下期实物资本 $K_{t+1}$ 求偏导：
+  \[
+    -\beta^t \lambda_t + \E_t\bigl[\beta^{t+1} \lambda_{t+1}(r_{t+1} + 1 - \delta_K)\bigr] = 0.
+  \]
+  两边同除以 $\beta^t \lambda_t > 0$，得到严格的随机资本 Euler 方程：
+  \begin{equation}
+    1 = \E_t\Bigl[M_{t,t+1}\bigl(r_{t+1} + 1 - \delta_K\bigr)\Bigr]
+    = \beta\,\E_t\!\left[\left(\frac{C_{t+1}}{C_t}\right)^{-\sigma}\bigl(r_{t+1} + 1 - \delta_K\bigr)\right].
+    \label{eq:wp-closed-euler-cap}
+  \end{equation}
+\end{enumerate}
+完整无限期优化还伴随无庞氏条件与横截条件 $\lim_{T\to\infty}\E_0[\beta^T\lambda_T K_{T+1}]=0$。
+\end{stepbox}
+
+\begin{pitfallbox}{两处关键检视：附录 A.1 的期望笔误与 Footnote 5 的内点供数假设}
+\textbf{检视一：资本回报 $r_{t+1}$ 不能移出 $\E_t$。}
+原论文附录 A.1（p.A-1）将家庭的跨期条件并列写为
+\[
+  \beta\,\E_t\!\left(\frac{C_{t+1}^{-\sigma}}{C_t^{-\sigma}}\right)
+  = \frac{1}{R_t}
+  = \frac{1}{r_{t+1} + 1 - \delta_k}.
+\]
+该式对事前确定的无风险利率 $R_t$ 成立，但对实物资本存在记号笔误：第 $t+1$ 期的资本租金 $r_{t+1}$ 取决于第 $t+1$ 期才实现的生产率与隐私冲击，是随机变量而非第 $t$ 期已知常数，故不能从 $\E_t[\cdot]$ 内部提出并取倒数。由协方差分解：
+\[
+  1 = \E_t[M_{t,t+1}(r_{t+1}+1-\delta_K)]
+    = \E_t[M_{t,t+1}]\,\E_t[r_{t+1}+1-\delta_K]
+      + \operatorname{Cov}_t(M_{t,t+1}, r_{t+1}).
+\]
+只有在确定性稳态（此时 $M=\beta$ 且 $r=\beta^{-1}-1+\delta_K$）或一阶确定性等价近似下，协方差项才为零；严格非线性随机系统中必须采用联合期望式~\eqref{eq:wp-closed-euler-cap}。
+
+\textbf{检视二：消费副产品约束与 Footnote 5 的内点区域。}
+正文说明原始数据源自家庭消费活动，但在拉格朗日函数中并未显式施加 $D_t \le \bar d\,C_t$ 的上限约束。原文 p.6 脚注 5 明确指出，二次型隐私负效用 $-\Pi\pi_t D_t^2$ 隐含假定了经济运行在\textbf{家庭并未交出全部可生成数据的内点区域}（否则随数据趋近上限，新增数据的学习边际回报递减，隐私边际成本也将改变形态）。若显式加入约束 $D_t \le \bar d C_t$ 并赋予乘子 $\zeta_t \ge 0$，消费与供数的一阶条件将改写为
+\[
+  C_t^{-\sigma} - \lambda_t + \zeta_t\bar d = 0, \qquad
+  -2\Pi\pi_t D_t + \lambda_t P_{D,t} - \zeta_t = 0, \qquad
+  \zeta_t(\bar d C_t - D_t) = 0.
+\]
+可见仅当该上限严格松弛（$\zeta_t = 0$）时，才还原为式~\eqref{eq:wp-closed-hh-labor} 与式~\eqref{eq:wp-closed-hh-data}；一旦约束绑定，多消费一单位会放松数据供给上限，从而额外提高消费的影子边际价值。
+\end{pitfallbox}
+
+\subsection{最终品生产商：连续体 CES 需求与零利润价格指数}
+
+完全竞争的最终品生产商将单位测度 $i\in[0,1]$ 的连续体中间品 $\{Y_{i,t}\}$ 依 Dixit–Stiglitz CES 技术合成为最终品 $Y_t$：
+\begin{equation}
+  Y_t = \left(\int_0^1 Y_{i,t}^{\frac{\rho-1}{\rho}}\dd i\right)^{\frac{\rho}{\rho-1}},
+  \qquad \rho > 1,
+  \label{eq:wp-closed-final-ces}
+\end{equation}
+其中 $\rho$ 为不同中间品品种之间的替代弹性。为保持推导透明，我们先显式保留最终品价格 $P_t$，待导出价格指数后再令 $P_t=1$。
+\sourceref{NBER WP 31416，§2.1，p.7；附录 A.1，p.A-1，式 (A.1)–(A.2)。}
+
+\begin{stepbox}{步骤 2：由利润最大化推导连续体 CES 条件需求 (A.1) 与价格指数 (A.2)}
+\textbf{第一步：建立利润最大化问题并逐品种求导。}
+给定最终品价格 $P_t$ 及各品种中间品价格 $\{P_{i,t}\}_{i\in[0,1]}$，最终品生产商最大化当期利润：
+\[
+  \max_{\{Y_{i,t}\}_{i\in[0,1]}} \;
+  P_t \left(\int_0^1 Y_{i,t}^{\frac{\rho-1}{\rho}}\dd i\right)^{\frac{\rho}{\rho-1}}
+  - \int_0^1 P_{i,t} Y_{i,t}\dd i.
+\]
+令积分项简记为 $S_t \equiv \int_0^1 Y_{j,t}^{\frac{\rho-1}{\rho}}\dd j$，于是 $Y_t = S_t^{\frac{\rho}{\rho-1}}$，等价地 $S_t^{\frac{1}{\rho-1}} = Y_t^{\frac{1}{\rho}}$。对任一特定品种 $i\in[0,1]$ 取变分导数（逐点一阶条件）并令其为零：
+\begin{align*}
+  P_t \cdot \frac{\rho}{\rho-1}\, S_t^{\frac{\rho}{\rho-1}-1}
+  \cdot \frac{\rho-1}{\rho}\, Y_{i,t}^{\frac{\rho-1}{\rho}-1}
+  - P_{i,t} &= 0.
+\end{align*}
+前两个系数 $\frac{\rho}{\rho-1}$ 与 $\frac{\rho-1}{\rho}$ 恰好约去；指数化简为 $\frac{\rho}{\rho-1}-1 = \frac{1}{\rho-1}$ 与 $\frac{\rho-1}{\rho}-1 = -\frac{1}{\rho}$：
+\[
+  P_t\, S_t^{\frac{1}{\rho-1}}\, Y_{i,t}^{-\frac{1}{\rho}} = P_{i,t}.
+\]
+代入 $S_t^{\frac{1}{\rho-1}} = Y_t^{\frac{1}{\rho}}$，整理得：
+\[
+  \left(\frac{Y_{i,t}}{Y_t}\right)^{-\frac{1}{\rho}} = \frac{P_{i,t}}{P_t}.
+\]
+两边同时取 $-\rho$ 次幂，即得一般价格口径下的条件需求函数：
+\begin{equation}
+  Y_{i,t} = \left(\frac{P_{i,t}}{P_t}\right)^{-\rho} Y_t.
+  \label{eq:wp-closed-final-dem-gen}
+\end{equation}
+
+\textbf{第二步：代回生产函数或零利润条件反解价格指数 $P_t$。}
+将式~\eqref{eq:wp-closed-final-dem-gen} 代回 CES 生产函数~\eqref{eq:wp-closed-final-ces}：
+\begin{align*}
+  Y_t &= \left[\int_0^1 \left(\left(\frac{P_{i,t}}{P_t}\right)^{-\rho} Y_t\right)^{\frac{\rho-1}{\rho}}\dd i\right]^{\frac{\rho}{\rho-1}} \\
+      &= Y_t\, P_t^{\rho} \left(\int_0^1 P_{i,t}^{1-\rho}\dd i\right)^{\frac{\rho}{\rho-1}}.
+\end{align*}
+两边约去 $Y_t > 0$，移项得 $P_t^{-\rho} = \left(\int_0^1 P_{i,t}^{1-\rho}\dd i\right)^{\frac{\rho}{\rho-1}}$，再取 $-1/\rho$ 次幂（即指数乘以 $-\frac{1}{\rho}$）：
+\begin{equation}
+  P_t = \left(\int_0^1 P_{i,t}^{1-\rho}\dd i\right)^{\frac{1}{1-\rho}}.
+  \label{eq:wp-closed-final-pidx-gen}
+\end{equation}
+\stepnote{零利润验证：最终品总采购成本为 $\int_0^1 P_{i,t}Y_{i,t}\dd i = P_t^\rho Y_t \int_0^1 P_{i,t}^{1-\rho}\dd i = P_t^\rho Y_t P_t^{1-\rho} = P_t Y_t$，与销售收入 $P_t Y_t$ 恒等，故最终品生产商在任意价格体系下利润恒为零。}
+
+\textbf{第三步：施加最终品计价物归一化 $P_t = 1$。}
+将 $P_t = 1$ 代入式~\eqref{eq:wp-closed-final-dem-gen} 与式~\eqref{eq:wp-closed-final-pidx-gen}，立刻还原原文附录 A.1 的式 (A.1) 与式 (A.2)：
+\begin{equation}
+  Y_{i,t} = P_{i,t}^{-\rho} Y_t,
+  \qquad
+  \left(\int_0^1 P_{i,t}^{1-\rho}\dd i\right)^{\frac{1}{1-\rho}} = 1.
+  \label{eq:wp-closed-final-a1a2}
+\end{equation}
+\end{stepbox}
+
+\subsection{中间品生产商：成本最小化、垄断加成与数据投资 Bellman 推导}
+
+单位测度的垄断竞争中间品生产商 $i\in[0,1]$ 使用期初数据存量 $\Phi_{i,t}$、租用资本 $k_{i,t}$ 与雇佣生产劳动 $n_{i,t}$ 生产第 $i$ 种中间品（原文式 (4)）：
+\begin{equation}
+  Y_{i,t} = A_t \bigl(\Phi_{i,t}^{\xi} k_{i,t}\bigr)^{\alpha} n_{i,t}^{1-\alpha}
+          = A_t \Phi_{i,t}^{\alpha\xi} k_{i,t}^{\alpha} n_{i,t}^{1-\alpha},
+  \label{eq:wp-closed-firm-prod}
+\end{equation}
+其中 $0<\alpha<1$，$\xi \ge 0$ 为数据在资本复合项中的权重参数，$A_t$ 为遵循 AR(1) 过程的外生全要素生产率。企业的完整动态决策可自然拆为三层：（1）给定当期产量 $Y_{i,t}$ 与预定存量 $\Phi_{i,t}$ 的静态成本最小化，确定要素需求与边际成本 $\MC_t$；（2）给定 $\MC_t$ 的垄断竞争定价，确定价格 $P_{i,t}$ 与当期经营毛利；（3）跨期动态规划，确定当期工作数据采购量 $\varphi_t$（等价于选择下期数据存量 $\Phi_{i,t+1}$）。
+\sourceref{NBER WP 31416，§2.1，p.8，式 (3)–(4)；附录 A.1，p.A-1。}
+
+\begin{stepbox}{步骤 3：生产函数偏导、要素份额与边际成本闭式解}
+\textbf{第一步：展开幂指数并求三项边际产出。}
+对式~\eqref{eq:wp-closed-firm-prod} 的右侧 $A_t\Phi_{i,t}^{\alpha\xi}k_{i,t}^\alpha n_{i,t}^{1-\alpha}$ 分别就 $k_{i,t}, n_{i,t}, \Phi_{i,t}$ 求偏导：
+\begin{align}
+  \pdv{Y_{i,t}}{k_{i,t}} &= \alpha A_t \Phi_{i,t}^{\alpha\xi} k_{i,t}^{\alpha-1} n_{i,t}^{1-\alpha} = \alpha \frac{Y_{i,t}}{k_{i,t}}, \label{eq:wp-closed-mpk} \\
+  \pdv{Y_{i,t}}{n_{i,t}} &= (1-\alpha) A_t \Phi_{i,t}^{\alpha\xi} k_{i,t}^{\alpha} n_{i,t}^{-\alpha} = (1-\alpha)\frac{Y_{i,t}}{n_{i,t}}, \label{eq:wp-closed-mpn} \\
+  \pdv{Y_{i,t}}{\Phi_{i,t}} &= \alpha\xi A_t \Phi_{i,t}^{\alpha\xi-1} k_{i,t}^{\alpha} n_{i,t}^{1-\alpha} = \alpha\xi \frac{Y_{i,t}}{\Phi_{i,t}}. \label{eq:wp-closed-mpphi}
+\end{align}
+\stepnote{产出对数据存量 $\Phi_{i,t}$ 的弹性是乘积 $\alpha\xi$ 而非 $\xi$ 本身；当 $\alpha=1/3, \xi=1$ 时，数据产出弹性为 $1/3$。给定 $\Phi_{i,t}$ 时，对常规要素 $(k_{i,t}, n_{i,t})$ 呈规模报酬不变（指数和 $\alpha+(1-\alpha)=1$）；若将三项要素同时同比例缩放，总齐次度为 $1+\alpha\xi > 1$。}
+
+\textbf{第二步：静态成本最小化与要素份额方程。}
+给定目标产量 $Y_{i,t}$ 与期初预定存量 $\Phi_{i,t}$，企业求解：
+\[
+  \min_{k_{i,t}, n_{i,t} \ge 0}\; r_t k_{i,t} + w_t n_{i,t}
+  \qquad\text{s.t.}\qquad
+  A_t \Phi_{i,t}^{\alpha\xi} k_{i,t}^{\alpha} n_{i,t}^{1-\alpha} \ge Y_{i,t}.
+\]
+设产量约束的拉格朗日乘子为 $\MC_{i,t}$（即当期边际成本），写拉格朗日函数：
+\[
+  \mathcal{L}_C = r_t k_{i,t} + w_t n_{i,t}
+  + \MC_{i,t}\bigl(Y_{i,t} - A_t\Phi_{i,t}^{\alpha\xi}k_{i,t}^\alpha n_{i,t}^{1-\alpha}\bigr).
+\]
+利用偏导~\eqref{eq:wp-closed-mpk}–\eqref{eq:wp-closed-mpn} 写出一阶条件：
+\begin{align}
+  \pdv{\mathcal{L}_C}{k_{i,t}} = 0 &\;\Longrightarrow\; r_t = \alpha \MC_{i,t}\frac{Y_{i,t}}{k_{i,t}}
+  \;\Longleftrightarrow\; r_t k_{i,t} = \alpha \MC_{i,t} Y_{i,t}, \label{eq:wp-closed-share-k} \\
+  \pdv{\mathcal{L}_C}{n_{i,t}} = 0 &\;\Longrightarrow\; w_t = (1-\alpha)\MC_{i,t}\frac{Y_{i,t}}{n_{i,t}}
+  \;\Longleftrightarrow\; w_t n_{i,t} = (1-\alpha)\MC_{i,t} Y_{i,t}. \label{eq:wp-closed-share-n}
+\end{align}
+两式相加立得总可变生产成本 $r_t k_{i,t} + w_t n_{i,t} = \MC_{i,t} Y_{i,t}$，印证对常规要素规模报酬不变下平均可变成本恒等于边际成本 $\MC_{i,t}$。
+
+\textbf{第三步：代回生产函数消去 $k_{i,t}, n_{i,t}, Y_{i,t}$，反解 $\MC_{i,t}$。}
+由式~\eqref{eq:wp-closed-share-k} 与~\eqref{eq:wp-closed-share-n} 解出条件要素需求：
+\[
+  k_{i,t} = \frac{\alpha}{r_t}\MC_{i,t} Y_{i,t},
+  \qquad
+  n_{i,t} = \frac{1-\alpha}{w_t}\MC_{i,t} Y_{i,t}.
+\]
+代入生产函数~\eqref{eq:wp-closed-firm-prod}：
+\begin{align*}
+  Y_{i,t}
+  &= A_t \Phi_{i,t}^{\alpha\xi}
+     \left(\frac{\alpha}{r_t}\MC_{i,t} Y_{i,t}\right)^{\alpha}
+     \left(\frac{1-\alpha}{w_t}\MC_{i,t} Y_{i,t}\right)^{1-\alpha} \\
+  &= A_t \Phi_{i,t}^{\alpha\xi}
+     \left(\frac{\alpha}{r_t}\right)^{\alpha}
+     \left(\frac{1-\alpha}{w_t}\right)^{1-\alpha}
+     \MC_{i,t}^{\alpha+(1-\alpha)}\, Y_{i,t}^{\alpha+(1-\alpha)}.
+\end{align*}
+因为 $\alpha+(1-\alpha)=1$，两端约去 $Y_{i,t} > 0$ 后解出 $\MC_{i,t}$：
+\begin{equation}
+  \MC_{i,t} = \frac{1}{A_t \Phi_{i,t}^{\alpha\xi}}
+              \left(\frac{r_t}{\alpha}\right)^{\alpha}
+              \left(\frac{w_t}{1-\alpha}\right)^{1-\alpha}.
+  \label{eq:wp-closed-mc}
+\end{equation}
+当各企业数据存量对称（$\Phi_{i,t}=\Phi_t$）时，边际成本与品种 $i$ 无关，简记为 $\MC_t$。注意 $\MC_{i,t}$ 仅刻画当期变动要素 $(k_{i,t}, n_{i,t})$ 的单位生产成本，尚未扣除当期购买新工作数据的投资支出 $P_{\varphi,t}\varphi_t$。
+\end{stepbox}
+
+\begin{stepbox}{步骤 4：封闭经济垄断竞争定价与固定加成}
+给定当期边际成本 $\MC_{i,t}$ 及最终品生产商的需求曲线 $Y_{i,t} = P_{i,t}^{-\rho} Y_t$（式~\eqref{eq:wp-closed-final-a1a2}），企业选择售价 $P_{i,t}$ 最大化当期经营毛利（可变利润）：
+\[
+  \mathcal{R}_t(\Phi_{i,t})
+  \equiv \max_{P_{i,t} > 0} \bigl(P_{i,t} - \MC_{i,t}\bigr) Y_{i,t}
+  = \max_{P_{i,t} > 0} \bigl(P_{i,t}^{1-\rho} - \MC_{i,t} P_{i,t}^{-\rho}\bigr) Y_t.
+\]
+对 $P_{i,t}$ 求导并令其为零：
+\begin{align*}
+  \pdv{\bigl[(P_{i,t}^{1-\rho} - \MC_{i,t} P_{i,t}^{-\rho})Y_t\bigr]}{P_{i,t}}
+  &= \bigl[(1-\rho)P_{i,t}^{-\rho} + \rho \MC_{i,t} P_{i,t}^{-\rho-1}\bigr] Y_t = 0.
+\end{align*}
+由于 $Y_t > 0$ 且 $P_{i,t} > 0$，两边同乘 $P_{i,t}^{\rho+1}/Y_t$：
+\[
+  (1-\rho)P_{i,t} + \rho \MC_{i,t} = 0
+  \;\Longrightarrow\;
+  (\rho - 1)P_{i,t} = \rho \MC_{i,t},
+\]
+解得封闭经济固定加成定价公式：
+\begin{equation}
+  P_{i,t} = \frac{\rho}{\rho - 1}\,\MC_{i,t}.
+  \label{eq:wp-closed-markup}
+\end{equation}
+二阶检验：驻点处二阶导数为 $-\frac{\rho-1}{P_{i,t}^{\rho+1}}Y_t < 0$（因 $\rho > 1$），故式~\eqref{eq:wp-closed-markup} 唯一最大化当期经营毛利。在品种对称均衡中，由价格指数~\eqref{eq:wp-closed-final-a1a2} 可得 $P_{i,t} = 1$，从而直接定出均衡边际成本：
+\begin{equation}
+  \MC_t = \frac{\rho - 1}{\rho}.
+  \label{eq:wp-closed-mc-sym}
+\end{equation}
+\end{stepbox}
+
+\begin{stepbox}{步骤 5：用 Bellman 方程与包络定理推导数据投资 Euler 方程}
+现在求解企业跨期数据采购决策。将当期最优经营毛利写作期初预定状态 $\Phi_{i,t}$ 的函数 $\mathcal{R}_t(\Phi_{i,t})$，企业所有权归属家庭，故用家庭的随机贴现因子 $M_{t,t+1} = \beta(C_{t+1}/C_t)^{-\sigma}$ 对未来利润流贴现。企业在第 $t$ 期的值函数满足如下 Bellman 方程：
+\begin{equation}
+  V_t(\Phi_{i,t})
+  = \max_{\varphi_t \ge 0}\Bigl\{
+      \mathcal{R}_t(\Phi_{i,t}) - P_{\varphi,t}\varphi_t
+      + \E_t\bigl[M_{t,t+1} V_{t+1}(\Phi_{i,t+1})\bigr]
+    \Bigr\},
+  \label{eq:wp-closed-bellman}
+\end{equation}
+约束为数据积累方程 $\Phi_{i,t+1} = (1-\delta_\Phi)\Phi_{i,t} + \varphi_t$（式~\eqref{eq:wp-closed-data-lom}）。
+
+\textbf{第一步：对控制变量 $\varphi_t$ 求一阶条件（内点解 $\varphi_t > 0$）。}
+因为 $\pdv{\Phi_{i,t+1}}{\varphi_t} = 1$，对式~\eqref{eq:wp-closed-bellman} 右端就 $\varphi_t$ 求导得：
+\begin{equation}
+  -P_{\varphi,t} + \E_t\bigl[M_{t,t+1} V_{\Phi,t+1}(\Phi_{i,t+1})\bigr] = 0
+  \;\Longrightarrow\;
+  P_{\varphi,t} = \E_t\bigl[M_{t,t+1} V_{\Phi,t+1}(\Phi_{i,t+1})\bigr],
+  \label{eq:wp-closed-bellman-foc}
+\end{equation}
+其中 $V_{\Phi,t+1} \equiv \pdv{V_{t+1}}{\Phi_{i,t+1}}$ 为下期数据存量的边际价值。
+
+\textbf{第二步：应用包络定理计算 $\pdv{\mathcal{R}_t}{\Phi_{i,t}}$ 与 $V_{\Phi,t}(\Phi_{i,t})$。}
+先求当期经营毛利对期初数据存量 $\Phi_{i,t}$ 的偏导。注意当期经营毛利可写为带产量约束的拉格朗日极大值：
+\[
+  \mathcal{R}_t(\Phi_{i,t})
+  = \max_{P_{i,t}, k_{i,t}, n_{i,t}} \Bigl\{
+      P_{i,t} Y_{i,t} - r_t k_{i,t} - w_t n_{i,t}
+      + \MC_{i,t}\bigl(A_t\Phi_{i,t}^{\alpha\xi}k_{i,t}^\alpha n_{i,t}^{1-\alpha} - Y_{i,t}\bigr)
+    \Bigr\}.
+\]
+根据静态包络定理，所有内部选择变量 $(P_{i,t}, k_{i,t}, n_{i,t})$ 经由一阶条件的间接影响相互抵消，只需对显式出现 $\Phi_{i,t}$ 的项求偏导，再代入式~\eqref{eq:wp-closed-mpphi}：
+\[
+  \pdv{\mathcal{R}_t(\Phi_{i,t})}{\Phi_{i,t}}
+  = \MC_{i,t}\,\pdv{Y_{i,t}}{\Phi_{i,t}}
+  = \alpha\xi\,\MC_{i,t}\frac{Y_{i,t}}{\Phi_{i,t}}.
+\]
+\stepnote{也可以不借助拉格朗日包络，直接由 $\mathcal{R}_t = (P_{i,t}-\MC_{i,t})Y_{i,t}$ 与 $\MC_{i,t} \propto \Phi_{i,t}^{-\alpha\xi}$ 求导验证：$\pdv{\mathcal{R}_t}{\Phi_{i,t}} = -\pdv{\MC_{i,t}}{\Phi_{i,t}} Y_{i,t} = -(-\alpha\xi \frac{\MC_{i,t}}{\Phi_{i,t}})Y_{i,t} = \alpha\xi \MC_{i,t}\frac{Y_{i,t}}{\Phi_{i,t}}$，两者完全一致。}
+
+再对 Bellman 方程~\eqref{eq:wp-closed-bellman} 的状态变量 $\Phi_{i,t}$ 应用动态包络定理，利用 $\pdv{\Phi_{i,t+1}}{\Phi_{i,t}} = 1-\delta_\Phi$：
+\begin{align*}
+  V_{\Phi,t}(\Phi_{i,t})
+  &= \pdv{\mathcal{R}_t(\Phi_{i,t})}{\Phi_{i,t}}
+     + (1-\delta_\Phi)\,\E_t\bigl[M_{t,t+1} V_{\Phi,t+1}(\Phi_{i,t+1})\bigr].
+\end{align*}
+将一阶条件~\eqref{eq:wp-closed-bellman-foc} 代入右端第二项，消去未定导数 $V_{\Phi,t+1}$：
+\begin{equation}
+  V_{\Phi,t}(\Phi_{i,t})
+  = \alpha\xi\,\MC_{i,t}\frac{Y_{i,t}}{\Phi_{i,t}} + (1-\delta_\Phi)P_{\varphi,t}.
+  \label{eq:wp-closed-env}
+\end{equation}
+
+\textbf{第三步：将第 $t+1$ 期包络条件代回第 $t$ 期一阶条件。}
+将式~\eqref{eq:wp-closed-env} 前推一期写入式~\eqref{eq:wp-closed-bellman-foc}，得到封闭经济严格的\textbf{数据投资 Euler 方程}：
+\begin{equation}
+  P_{\varphi,t}
+  = \E_t\!\left[
+      M_{t,t+1}\left(
+        \alpha\xi\,\MC_{t+1}\frac{Y_{i,t+1}}{\Phi_{i,t+1}}
+        + (1-\delta_\Phi)P_{\varphi,t+1}
+      \right)
+    \right].
+  \label{eq:wp-closed-data-euler}
+\end{equation}
+
+\textbf{第四步：导出稳态使用者成本 $u_\Phi$ 与流量采购支出份额 $s_\varphi$。}
+在确定性稳态中，各变量时间下标省去，贴现因子 $M = \beta$。式~\eqref{eq:wp-closed-data-euler} 化为：
+\[
+  P_\varphi = \beta\left[\alpha\xi\,\MC\frac{Y}{\Phi} + (1-\delta_\Phi)P_\varphi\right].
+\]
+两边同除以 $\beta$ 并把含 $P_\varphi$ 的项移至左端：
+\[
+  \bigl(\beta^{-1} - 1 + \delta_\Phi\bigr) P_\varphi = \alpha\xi\,\MC\frac{Y}{\Phi}.
+\]
+定义数据的\textbf{稳态使用者成本（User cost of data）} $u_\Phi \equiv \beta^{-1} - 1 + \delta_\Phi > 0$，两边同乘 $\Phi$：
+\begin{equation}
+  u_\Phi\, P_\varphi \Phi = \alpha\xi\,\MC\cdot Y.
+  \label{eq:wp-closed-data-usercost}
+\end{equation}
+又由稳态数据积累方程 $\Phi = (1-\delta_\Phi)\Phi + \varphi$ 得稳态流量与存量之比 $\varphi = \delta_\Phi \Phi$，代入式~\eqref{eq:wp-closed-data-usercost}：
+\begin{equation}
+  P_\varphi \varphi
+  = \frac{\delta_\Phi}{u_\Phi}\bigl(u_\Phi P_\varphi \Phi\bigr)
+  = s_\varphi\,\MC\cdot Y,
+  \qquad
+  s_\varphi \equiv \frac{\alpha\xi\delta_\Phi}{u_\Phi}
+            = \frac{\alpha\xi\delta_\Phi}{\beta^{-1} - 1 + \delta_\Phi}.
+  \label{eq:wp-closed-sphi}
+\end{equation}
+\end{stepbox}
+
+\begin{pitfallbox}{附录 A.1 数据 Euler 的记号差与稳态流量份额直觉}
+\textbf{记号差核对}：原论文附录 A.1（p.A-1）先将贴现因子定义为已取条件期望的 $Q_{t,t+k} = \beta^k \E_t(C_{t+k}^{-\sigma}/C_t^{-\sigma})$，进而把数据 Euler 写为
+\[
+  P_{\varphi,t} = Q_{t,t+1}\,\E_t\!\left[
+    \alpha\xi\frac{Y_{i,t+1}}{\Phi_{i,t+1}}\MC_{t+1} + (1-\delta_\Phi)P_{\varphi,t+1}
+  \right].
+\]
+这种写法相当于用 $\E_t[M_{t,t+1}]\,\E_t[X_{t+1}]$ 替代了 $\E_t[M_{t,t+1} X_{t+1}]$，略去了随机贴现因子与下期数据回报之间的风险协方差项 $\operatorname{Cov}_t(M_{t,t+1}, X_{t+1})$。严格随机动力学应以式~\eqref{eq:wp-closed-data-euler} 为准；而在确定性稳态与一阶对数线性化中，两者退化为同一表达式。此外，原附录优化下标将选择变量写为 $\Phi_{i,t}$，实则是选择当期采购 $\varphi_t$（等价于选择下期状态 $\Phi_{i,t+1}$）。
+
+\textbf{份额直觉}：式~\eqref{eq:wp-closed-sphi} 表明，企业每期用于购买新工作数据的流量支出占可变成本 $\MC\cdot Y$ 的比例是 $s_\varphi = \frac{\alpha\xi\delta_\Phi}{\beta^{-1}-1+\delta_\Phi}$，而并非产出弹性 $\alpha\xi$ 本身。只有当数据当期完全折旧（$\delta_\Phi=1$）时，$u_\Phi = \beta^{-1}$，此时 $s_\varphi = \beta\alpha\xi$；当 $\delta_\Phi < 1$ 时，由于存量跨期留存产生隐性利息成本 $\beta^{-1}-1$，折旧率越低，维持稳态存量所需的每期更新流量支出占比 $s_\varphi$ 反而越小。
+\end{pitfallbox}
+
+\subsection{数据商：加工技术、边际条件与可竞争零利润验证}
+
+数据商以竞争性价格 $P_{D,t}$ 从家庭购入原始数据 $D_t$，并雇佣数据清洗劳动 $l_t$（支付与商品部门相同的市场工资 $w_t$），依 Cobb–Douglas 加工技术（原文式 (5)）产出工作数据 $\varphi_t$：
+\begin{equation}
+  \varphi_t = B D_t^{\gamma} l_t^{1-\gamma},
+  \qquad B > 0,\quad 0 < \gamma < 1.
+  \label{eq:wp-closed-broker-tech}
+\end{equation}
+因为工作数据 $\varphi_t$ 具非竞争性，数据商购入一次原始数据 $D_t$、支付一次清洗劳动成本 $w_t l_t$ 后，可将同一份工作数据同步售予全部单位测度的中间品企业 $i\in[0,1]$。在每个企业支付价格 $P_{i,\varphi,t}$ 时，数据商的总收益为 $\int_0^1 P_{i,\varphi,t}\varphi_t\dd i$。对称均衡中各企业同价，$P_{i,\varphi,t} \equiv P_{\varphi,t}$，积分长度为 $1$，故总收益化为 $P_{\varphi,t}\varphi_t$。
+\sourceref{NBER WP 31416，§2.1，p.8–p.9，式 (5)；附录 A.1，p.A-2。}
+
+\begin{stepbox}{步骤 6：数据商一阶条件与零利润恒等式验证}
+\textbf{第一步：建立价格接受口径下的利润最大化问题。}
+将加工技术~\eqref{eq:wp-closed-broker-tech} 与对称价格 $P_{\varphi,t}$ 代入目标函数：
+\[
+  \max_{D_t, l_t \ge 0}\; \pi_{B,t}
+  = P_{\varphi,t} B D_t^{\gamma} l_t^{1-\gamma} - P_{D,t} D_t - w_t l_t.
+\]
+
+\textbf{第二步：对 $D_t$ 与 $l_t$ 求一阶偏导。}
+\begin{align}
+  \pdv{\pi_{B,t}}{D_t} = 0
+  &\;\Longrightarrow\;
+  B\gamma P_{\varphi,t} D_t^{\gamma-1} l_t^{1-\gamma} = P_{D,t},
+  \label{eq:wp-closed-broker-foc-d} \\
+  \pdv{\pi_{B,t}}{l_t} = 0
+  &\;\Longrightarrow\;
+  B(1-\gamma) P_{\varphi,t} D_t^{\gamma} l_t^{-\gamma} = w_t.
+  \label{eq:wp-closed-broker-foc-l}
+\end{align}
+
+\textbf{第三步：转化为要素支出份额并验证零利润。}
+将式~\eqref{eq:wp-closed-broker-foc-d} 两边同乘 $D_t$，式~\eqref{eq:wp-closed-broker-foc-l} 两边同乘 $l_t$，再利用 $\varphi_t = B D_t^{\gamma} l_t^{1-\gamma}$：
+\begin{equation}
+  P_{D,t} D_t = \gamma\, P_{\varphi,t}\varphi_t,
+  \qquad
+  w_t l_t = (1-\gamma)\, P_{\varphi,t}\varphi_t.
+  \label{eq:wp-closed-broker-shares}
+\end{equation}
+将两式直接相加：
+\[
+  P_{D,t} D_t + w_t l_t
+  = \gamma P_{\varphi,t}\varphi_t + (1-\gamma) P_{\varphi,t}\varphi_t
+  = P_{\varphi,t}\varphi_t.
+\]
+由此直接验证数据商均衡利润恒为零：$\pi_{B,t} = P_{\varphi,t}\varphi_t - P_{D,t}D_t - w_t l_t \equiv 0$。
+\end{stepbox}
+
+\begin{intuitionbox}{“受自由进入约束的垄断者”如何与价格接受一阶条件相容？}
+原文 p.9 指出：由于数据非竞争性使边际复制成本为零，传统完全竞争无法直接定价，因此将 data intermediary 设定为\textbf{受自由进入威胁的单一数据商（可竞争市场，contestable monopoly）}，在均衡中被迫实施零利润限价。从欧拉齐次函数定理看，加工技术 $\varphi_t = B D_t^\gamma l_t^{1-\gamma}$ 对 $(D_t, l_t)$ 是一次齐次的（规模报酬不变），故只要价格 $P_{\varphi,t}$ 等于该技术的单位加工成本——即数据商按式~\eqref{eq:wp-closed-broker-foc-d}–\eqref{eq:wp-closed-broker-foc-l} 将边际收入产出等于要素价格——就恰好实现零利润，且不产生额外的垄断加成。这也意味着，若将式~\eqref{eq:wp-closed-broker-shares} 两式相除，可得数据商的成本最小化要素比 $\frac{P_{D,t} D_t}{w_t l_t} = \frac{\gamma}{1-\gamma}$。
+\end{intuitionbox}
+
+\subsection{封闭一般均衡汇总与国民收入会计核对}
+
+在品种对称均衡中，$P_{i,t}=1$、$Y_{i,t}=Y_t$、$k_{i,t}=K_t$、$n_{i,t}=n_t$、$\Phi_{i,t}=\Phi_t$、$F_{i,t}=F_t$。完整的封闭经济一般均衡由 9 个内生数量 $\{C_t, I_t, K_{t+1}, N_t, n_t, l_t, D_t, \varphi_t, \Phi_{t+1}\}$、1 个总产出 $Y_t$ 与 6 个价格 $\{w_t, r_t, R_t, \MC_t, P_{\varphi,t}, P_{D,t}\}$（加上利润 $F_t$）联立决定。
+
+\begin{eqcard}{封闭数据经济一般均衡完整方程组（对称均衡）}
+\textbf{一、家庭最优条件（4 式）}：
+\[
+  w_t = \Omega C_t^\sigma N_t^\eta, \qquad
+  P_{D,t} = 2\Pi\pi_t D_t C_t^\sigma, \qquad
+  1 = R_t \E_t[M_{t,t+1}], \qquad
+  1 = \E_t\bigl[M_{t,t+1}(r_{t+1}+1-\delta_K)\bigr].
+\]
+\textbf{二、中间品生产商与定价（5 式）}：
+\[
+  Y_t = A_t \Phi_t^{\alpha\xi} K_t^\alpha n_t^{1-\alpha}, \quad
+  \MC_t = \frac{\rho-1}{\rho}, \quad
+  r_t K_t = \alpha \MC_t Y_t, \quad
+  w_t n_t = (1-\alpha)\MC_t Y_t,
+\]
+\[
+  P_{\varphi,t} = \E_t\!\left[M_{t,t+1}\left(\alpha\xi\,\MC_{t+1}\frac{Y_{t+1}}{\Phi_{t+1}} + (1-\delta_\Phi)P_{\varphi,t+1}\right)\right].
+\]
+\textbf{三、数据商加工与要素份额（3 式）}：
+\[
+  \varphi_t = B D_t^\gamma l_t^{1-\gamma}, \qquad
+  P_{D,t} D_t = \gamma P_{\varphi,t}\varphi_t, \qquad
+  w_t l_t = (1-\gamma) P_{\varphi,t}\varphi_t.
+\]
+\textbf{四、存量积累与市场出清（5 式）}：
+\[
+  K_{t+1} = (1-\delta_K)K_t + I_t, \quad
+  \Phi_{t+1} = (1-\delta_\Phi)\Phi_t + \varphi_t, \quad
+  Y_t = C_t + I_t, \quad
+  N_t = n_t + l_t, \quad
+  B_t = 0.
+\]
+\end{eqcard}
+
+许多初学者初次阅读数据宏观模型时会产生一个直觉疑问：家庭卖原始数据获得了收入 $P_{D,t}D_t$，数据商又卖工作数据获得了收入 $P_{\varphi,t}\varphi_t$，这些数据交易款为什么没有出现在最终品资源约束 $Y_t = C_t + I_t$ 之中？下面通过手算瓦尔拉斯定律（国民收入会计核对）给出严格的代数检验。
+
+\begin{stepbox}{步骤 7：国民收入会计核对——数据交易款如何一正一负精确抵消}
+\textbf{第一步：写出中间品企业总利润 $F_t$。}
+对称均衡下 $P_{i,t}=1$，中间品企业总收入为 $Y_t$，扣除资本租金、生产工资与当期工作数据采购支出：
+\begin{align*}
+  F_t &= Y_t - r_t K_t - w_t n_t - P_{\varphi,t}\varphi_t \\
+      &= Y_t - \alpha\MC_t Y_t - (1-\alpha)\MC_t Y_t - P_{\varphi,t}\varphi_t \\
+      &= (1 - \MC_t) Y_t - P_{\varphi,t}\varphi_t.
+\end{align*}
+
+\textbf{第二步：将 $F_t$、劳动出清与债券出清代回家庭预算约束。}
+家庭预算约束~\eqref{eq:wp-closed-hh-bc-raw} 在债券市场出清（$B_t = B_{t-1} = 0$）时为：
+\[
+  C_t + I_t = w_t N_t + r_t K_t + P_{D,t} D_t + F_t.
+\]
+代入 $N_t = n_t + l_t$ 以及 $F_t = Y_t - r_t K_t - w_t n_t - P_{\varphi,t}\varphi_t$：
+\begin{align*}
+  C_t + I_t
+  &= w_t (n_t + l_t) + r_t K_t + P_{D,t} D_t
+     + \bigl(Y_t - r_t K_t - w_t n_t - P_{\varphi,t}\varphi_t\bigr) \\
+  &= Y_t + \underbrace{(r_t K_t - r_t K_t)}_{=\,0}
+         + \underbrace{(w_t n_t - w_t n_t)}_{=\,0}
+         + \underbrace{\bigl(w_t l_t + P_{D,t} D_t - P_{\varphi,t}\varphi_t\bigr)}_{=\,-\pi_{B,t}}.
+\end{align*}
+
+\textbf{第三步：代入数据商零利润条件。}
+由步骤 6 已证 $P_{D,t}D_t + w_t l_t = P_{\varphi,t}\varphi_t$，最后一项括号精确为零：
+\[
+  C_t + I_t = Y_t.
+\]
+\stepnote{经济核算一目了然：在封闭经济内部，工作数据属于\textbf{中间投入}（类似于企业外包的数据清洗服务）。中间品企业支付的 $-P_{\varphi,t}\varphi_t$ 经由数据商全额转化为清洗工人收入 $+w_t l_t$ 与家庭原始数据报酬 $+P_{D,t}D_t$，在宏观加总时一正一负严格抵消，不会重复计入最终产值 $Y_t$。这也反过来说明了为何 2023 初版预算漏写 $F_t$ 时会破坏宏观恒等式。}
+\end{stepbox}
+
+% ==============================================================================
+\section{封闭经济稳态的解析消元与 Table 1 数值验算}\label{sec:wp-closed-ss}
+
+许多动态一般均衡教程只在写完方程后便交给数值求解器“黑箱”迭代。事实上，本章所推导的封闭数据经济稳态系统具有清晰的幂函数递归结构：只要把全部 10 个核心稳态内生变量按顺序表达为总产出 $Y$ 的幂函数，就可以\textbf{完全解析地求出唯一正稳态候选解的闭式公式}。本节手把手完成这四步消元，再代入原论文 Table 1 的基准参数做逐项精确数值验算。
+
+\subsection{Table 1 基准参数定标与稳态符号约定}
+
+原论文第 3.1 节 Table 1 给出了基准校准参数，本节连同外生冲击的稳态归一化（$A=\xi=\Pi=\pi=1$、封闭 $\Ind=0$）汇总于表~\ref{tab:wp-table1}。为减少视觉负担，本章在稳态推导中省略变量上的横线与时间下标，并沿用简记 $q \equiv P_\varphi$、$z \equiv \MC$。
+
+\begin{table}[H]
+\centering
+\caption{NBER WP 31416（Table 1）基准参数定标与封闭稳态验算设定}
+\label{tab:wp-table1}
+\begin{tabularx}{\textwidth}{P{1.8cm} L P{2.2cm} P{4.0cm}}
+\toprule
+\theadrow \textbf{参数} & \textbf{经济含义} & \textbf{基准取值} & \textbf{原文设定来源} \\
+\midrule
+$\beta$ & 主观贴现因子 & $0.99$ & 标准设定（季度） \\
+$\sigma$ & 相对风险厌恶系数（跨期替代弹性倒数） & $2$ & 标准设定 \\
+$\eta$ & Frisch 劳动供给弹性倒数 & $1.3$ & 标准设定（区间 $[1,2]$） \\
+$1-\alpha$ & 劳动在中间品生产中的弹性份额（$\alpha=1/3$） & $2/3$ & 标准设定 \\
+$\delta_K$ & 实物资本季度折旧率（原文记 $\delta_k$） & $0.025$ & 标准设定 \\
+$\Omega$ & 效用函数中劳动负效用权重 & $1.315$ & Christensen \& Dib (2008) \\
+$\rho$ & 中间品品种间替代弹性 & $21$ & Fern\'andez-Villaverde 等 (2015) \\
+$m$ & 开放经济国内与进口中间品替代弹性 & $5$ & Alessandria 等 (2021) \\
+$\rho_A,\rho_\pi,\rho_f$ & 三类外生 AR(1) 冲击持续性 & $0.95$ & Alessandria 等 (2013) \\
+$\delta_\Phi$ & 数据存量季度折旧率 & $0.025$ & 论文自主设定（同 $\delta_K$） \\
+$\chi$ & 开放经济本国工作数据在数据合成中的权重 & $0.5$ & 论文自主设定（两国对称） \\
+$B$ & 数据商工作数据加工效率参数 & $1$ & 论文自主设定 \\
+$\gamma$ & 原始数据在工作数据加工中的弹性份额 & $0.5$ & 论文自主设定 \\
+$b$ & 跨境出口数据带来的相对附加隐私负效用 & $1$ & 论文自主设定（封闭 $\Ind=0$） \\
+$A,\xi,\Pi,\pi$ & 稳态生产率、数据重要性、隐私尺度与稳态冲击 & 均取 $1$ & 封闭稳态基准验算取值 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\sourceref{NBER WP 31416，§3.1，p.14–p.15，Table 1。}
+
+\subsection{四步手算消元：把全部稳态未知数化为总产出 $Y$ 的幂函数}
+
+假设所有参数为正、$\sigma > 1$、$\xi > 0$ 且 $0 < \delta_\Phi \le 1$，我们按四步将全部稳态变量（数量 $\{K, I, C, N, n, l, D, \varphi, \Phi\}$ 与价格 $\{r, z, w, q, P_D\}$）依次压缩成关于单一未知量 $Y$ 的幂方程。
+
+\begin{stepbox}{Step 1：确定仅依赖参数的五个稳态比例常数（$r, z, a_K, c, s_\varphi$）}
+\textbf{(1) 资本租金率与数据使用者成本。}
+稳态下随机贴现因子 $M = \beta$，由资本 Euler 方程~\eqref{eq:wp-closed-euler-cap} 与数据使用者成本定义：
+\begin{equation}
+  r = \beta^{-1} - 1 + \delta_K,
+  \qquad
+  u_\Phi = \beta^{-1} - 1 + \delta_\Phi.
+  \label{eq:ss-step1-ru}
+\end{equation}
+
+\textbf{(2) 均衡边际成本 $z \equiv \MC$。}
+由对称定价条件~\eqref{eq:wp-closed-mc-sym}：
+\begin{equation}
+  z \equiv \MC = \frac{\rho - 1}{\rho}.
+  \label{eq:ss-step1-z}
+\end{equation}
+
+\textbf{(3) 资本产出比 $a_K$ 与消费产出比 $c$。}
+由资本要素份额 $r K = \alpha z Y$ 直接解出 $K$ 与 $Y$ 的线性比例：
+\begin{equation}
+  K = a_K Y,
+  \qquad
+  a_K \equiv \frac{\alpha z}{r}.
+  \label{eq:ss-step1-ak}
+\end{equation}
+稳态实物投资满足 $I = \delta_K K = \delta_K a_K Y$，代入最终品出清条件 $Y = C + I$：
+\begin{equation}
+  C = c Y,
+  \qquad
+  c \equiv 1 - \delta_K a_K = 1 - \frac{\alpha z \delta_K}{\beta^{-1} - 1 + \delta_K}.
+  \label{eq:ss-step1-c}
+\end{equation}
+\stepnote{正性校验：因 $\beta \in (0,1)$，有 $\beta^{-1}-1 > 0 \Rightarrow r > \delta_K$，故 $\delta_K a_K = \alpha z (\delta_K/r) < \alpha z < 1$，必然保证 $c \in (0,1)$，稳态消费恒为正。}
+
+\textbf{(4) 数据流量采购支出份额 $s_\varphi$。}
+由式~\eqref{eq:wp-closed-sphi}，稳态新购工作数据支出与产出亦成固定比例：
+\begin{equation}
+  q \varphi = s_\varphi z Y,
+  \qquad
+  s_\varphi \equiv \frac{\alpha \xi \delta_\Phi}{u_\Phi}
+            = \frac{\alpha \xi \delta_\Phi}{\beta^{-1} - 1 + \delta_\Phi}.
+  \label{eq:ss-step1-sphi}
+\end{equation}
+\end{stepbox}
+
+\begin{stepbox}{Step 2：确定两部门劳动分配比 $\nu_l$ 与总劳动 $N(Y)$}
+\textbf{(1) 合并两部门工资总额，求固定劳动份额 $\nu_l \equiv l/N$。}
+中间品部门工资支出为 $w n = (1-\alpha) z Y$；数据商部门工资支出由式~\eqref{eq:wp-closed-broker-shares} 与式~\eqref{eq:ss-step1-sphi} 联立得
+\[
+  w l = (1-\gamma) q \varphi = (1-\gamma) s_\varphi z Y.
+\]
+两式相加并利用劳动出清 $n + l = N$：
+\begin{equation}
+  w N = w(n + l) = z\bigl[(1-\alpha) + (1-\gamma)s_\varphi\bigr] Y.
+  \label{eq:ss-step2-wn}
+\end{equation}
+由于两部门面对同一工资率 $w > 0$，将 $w l$ 与 $w N$ 相除，约去 $w$ 与 $z Y$ 即得数据部门占总劳动的常比例：
+\begin{equation}
+  \nu_l \equiv \frac{l}{N}
+  = \frac{(1-\gamma)s_\varphi}{(1-\alpha) + (1-\gamma)s_\varphi} \in (0,1),
+  \qquad
+  l = \nu_l N,
+  \qquad
+  n = (1-\nu_l) N.
+  \label{eq:ss-step2-nul}
+\end{equation}
+
+\textbf{(2) 将家庭劳动供给代回式~\eqref{eq:ss-step2-wn}，解出 $N(Y)$。}
+把家庭劳动一阶条件 $w = \Omega C^\sigma N^\eta = \Omega c^\sigma Y^\sigma N^\eta$ 代入式~\eqref{eq:ss-step2-wn} 左端：
+\[
+  \Omega c^\sigma Y^\sigma N^{1+\eta}
+  = z\bigl[(1-\alpha) + (1-\gamma)s_\varphi\bigr] Y.
+\]
+将 $Y^\sigma$ 与常数移至右端：
+\[
+  N^{1+\eta} = a_N Y^{1-\sigma},
+  \qquad
+  a_N \equiv \frac{z\bigl[(1-\alpha) + (1-\gamma)s_\varphi\bigr]}{\Omega c^\sigma} > 0.
+\]
+两边取 $\frac{1}{1+\eta}$ 次幂，得到总劳动作为 $Y$ 的幂函数：
+\begin{equation}
+  N = a_N^{\frac{1}{1+\eta}}\, Y^{\frac{1-\sigma}{1+\eta}}.
+  \label{eq:ss-step2-NY}
+\end{equation}
+\stepnote{当 $\sigma > 1$（基准 $\sigma = 2$）时，指数 $\frac{1-\sigma}{1+\eta} < 0$：随着产出规模扩大，消费边际效用快速下降产生的财富效应压低劳动供给。}
+\end{stepbox}
+
+\begin{stepbox}{Step 3：求解原始数据 $D(Y)$、工作数据 $\varphi(Y)$ 与数据存量 $\Phi(Y)$}
+\textbf{(1) 联立家庭供数与数据商需求，解出 $D(Y)$。}
+将家庭供数条件~\eqref{eq:wp-closed-hh-data} 两边同乘 $D$ 得 $P_D D = 2\Pi\pi D^2 C^\sigma$；另一方面，由数据商原始数据支出份额~\eqref{eq:wp-closed-broker-shares} 与式~\eqref{eq:ss-step1-sphi} 得 $P_D D = \gamma q \varphi = \gamma s_\varphi z Y$。令两者相等并代入 $C = c Y$：
+\[
+  2\Pi\pi c^\sigma Y^\sigma D^2 = \gamma s_\varphi z Y
+  \;\Longrightarrow\;
+  D^2 = a_D Y^{1-\sigma},
+  \qquad
+  a_D \equiv \frac{\gamma s_\varphi z}{2\Pi\pi c^\sigma} > 0.
+\]
+取正平方根，得到原始数据作为 $Y$ 的幂函数：
+\begin{equation}
+  D = a_D^{\frac{1}{2}}\, Y^{\frac{1-\sigma}{2}}.
+  \label{eq:ss-step3-DY}
+\end{equation}
+
+\textbf{(2) 写出工作数据流量 $\varphi$ 与数据存量 $\Phi$ 的表达式。}
+将数据加工技术~\eqref{eq:wp-closed-broker-tech}、$l = \nu_l N$ 与稳态存量关系 $\Phi = \varphi / \delta_\Phi$ 串联：
+\begin{equation}
+  \varphi = B D^{\gamma} (\nu_l N)^{1-\gamma},
+  \qquad
+  \Phi = \frac{\varphi}{\delta_\Phi}
+       = \frac{B}{\delta_\Phi}\, \nu_l^{1-\gamma}\, D^{\gamma} N^{1-\gamma}.
+  \label{eq:ss-step3-Phi}
+\end{equation}
+\end{stepbox}
+
+\begin{stepbox}{Step 4：代回生产函数合并同类指数，证明唯一正根闭式解}
+\textbf{(1) 将 $K, n, \Phi$ 全部代入稳态生产函数 $Y = A \Phi^{\alpha\xi} K^{\alpha} n^{1-\alpha}$。}
+代入 $K = a_K Y$、$n = (1-\nu_l)N$ 与式~\eqref{eq:ss-step3-Phi}：
+\begin{align*}
+  Y &= A \left(\frac{B}{\delta_\Phi} \nu_l^{1-\gamma} D^{\gamma} N^{1-\gamma}\right)^{\alpha\xi}
+         \bigl(a_K Y\bigr)^{\alpha}
+         \bigl[(1-\nu_l)N\bigr]^{1-\alpha} \\
+    &= A\, a_K^{\alpha} \left(\frac{B}{\delta_\Phi}\right)^{\alpha\xi}
+       \nu_l^{(1-\gamma)\alpha\xi} (1-\nu_l)^{1-\alpha}\,
+       Y^{\alpha}\, D^{\gamma\alpha\xi}\, N^{(1-\alpha) + (1-\gamma)\alpha\xi}.
+\end{align*}
+为使指数清晰，定义合并劳动指数 $h \equiv (1-\alpha) + (1-\gamma)\alpha\xi > 0$，并将右端的 $Y^{\alpha}$ 移至左端合并为 $Y^{1-\alpha}$：
+\[
+  Y^{1-\alpha}
+  = A\, a_K^{\alpha} \left(\frac{B}{\delta_\Phi}\right)^{\alpha\xi}
+    \nu_l^{(1-\gamma)\alpha\xi} (1-\nu_l)^{1-\alpha}\,
+    D^{\gamma\alpha\xi}\, N^{h}.
+\]
+
+\textbf{(2) 代入 $D(Y)$（式~\eqref{eq:ss-step3-DY}）与 $N(Y)$（式~\eqref{eq:ss-step2-NY}）。}
+分别展开两个幂次因子：
+\[
+  D^{\gamma\alpha\xi}
+  = a_D^{\frac{\gamma\alpha\xi}{2}}\, Y^{\frac{(1-\sigma)\gamma\alpha\xi}{2}},
+  \qquad
+  N^{h}
+  = a_N^{\frac{h}{1+\eta}}\, Y^{\frac{(1-\sigma)h}{1+\eta}}.
+\]
+代入上式并把所有含 $Y$ 的幂次统一移至等式左端，得到单变量幂方程：
+\begin{equation}
+  Y^{E} = \mathcal{A},
+  \label{eq:ss-step4-YE}
+\end{equation}
+其中总指数 $E$ 与正系数 $\mathcal{A}$ 分别为：
+\begin{align}
+  E &\equiv (1-\alpha) - (1-\sigma)\left[\frac{\gamma\alpha\xi}{2} + \frac{h}{1+\eta}\right],
+  \label{eq:ss-step4-E} \\
+  \mathcal{A} &\equiv A\, a_K^{\alpha} \left(\frac{B}{\delta_\Phi}\right)^{\alpha\xi}
+                     \nu_l^{(1-\gamma)\alpha\xi} (1-\nu_l)^{1-\alpha}\,
+                     a_D^{\frac{\gamma\alpha\xi}{2}}\, a_N^{\frac{h}{1+\eta}} > 0.
+  \label{eq:ss-step4-calA}
+\end{align}
+
+\textbf{(3) 检验指数正性与唯一正根。}
+因为 $\alpha,\gamma \in (0,1)$ 且 $\xi,\eta > 0$，方括号内 $\frac{\gamma\alpha\xi}{2} + \frac{h}{1+\eta} > 0$。当 $\sigma > 1$ 时，$1-\sigma < 0$，于是 $-(1-\sigma)[\cdots] > 0$，从而必然满足：
+\[
+  E > 1 - \alpha > 0.
+\]
+（即便在 $\sigma = 1$ 对数效用下，也有 $E = 1-\alpha > 0$。）既然 $E > 0$ 且 $\mathcal{A} > 0$，函数 $Y \mapsto Y^E$ 在 $(0,+\infty)$ 上严格单调递增且值域覆盖 $(0,+\infty)$，故方程~\eqref{eq:ss-step4-YE} 存在\textbf{唯一正实数解}：
+\begin{equation}
+  Y = \mathcal{A}^{\frac{1}{E}}.
+  \label{eq:ss-step4-Ysol}
+\end{equation}
+
+\textbf{(4) 逆向回代求出其余全部变量与价格。}
+求得 $Y$ 后，依次代回式~\eqref{eq:ss-step1-ak}–\eqref{eq:ss-step1-c} 得 $K, I, C$，代回式~\eqref{eq:ss-step2-NY} 与~\eqref{eq:ss-step2-nul} 得 $N, l, n$，代回式~\eqref{eq:ss-step3-DY}–\eqref{eq:ss-step3-Phi} 得 $D, \varphi, \Phi$，最后直接算出三个内生价格：
+\begin{equation}
+  w = \Omega C^\sigma N^\eta,
+  \qquad
+  q = \frac{s_\varphi z Y}{\varphi},
+  \qquad
+  P_D = \frac{\gamma q \varphi}{D}.
+  \label{eq:ss-step4-prices}
+\end{equation}
+\end{stepbox}
+
+\begin{pitfallbox}{三个参数边界情形与“代数候选解”的逻辑定位}
+\begin{itemize}
+  \item \textbf{无数据边界（$\xi=0$）}：数据不进入生产函数，应直接删去数据部门并令 $l=D=\varphi=\Phi=0$，退化为标准封闭垄断竞争模型；不能将 $\nu_l=0$ 硬代入含 $\nu_l^{(1-\gamma)\alpha\xi}$ 的数值公式。
+  \item \textbf{数据折旧边界（$\delta_\Phi=0$ 与 $\delta_\Phi=1$）}：若 $\delta_\Phi=0$ 且 $\varphi>0$，由 $\Phi_{t+1}=\Phi_t+\varphi$ 可知数据存量单调发散，不存在有限稳态；若 $\delta_\Phi=1$（论文第 4.3 节完全折旧对照），则 $\Phi=\varphi$、$u_\Phi=\beta^{-1}$、$s_\varphi=\beta\alpha\xi$，上述四步消元依然完全适用。
+  \item \textbf{区分“一阶条件唯一正解”与“企业全局最优”}：式~\eqref{eq:ss-step4-Ysol} 严格证明的是\textbf{全部稳态一阶条件与市场出清方程构成的代数系统拥有唯一正解}。该代数解是否真正构成单个企业的全局利润极大值点，还需进一步检验企业目标函数的二阶条件与偏离收益——这一点将在本节末的利润核算中露出端倪，并在第~\ref{sec:audit-four}~章完成严格证明。
+\end{itemize}
+\end{pitfallbox}
+
+\subsection{Table 1 基准参数逐项数值验算与稳态利润信号}
+
+现在把表~\ref{tab:wp-table1} 的全部基准参数（$\beta=0.99, \sigma=2, \eta=1.3, \Omega=1.315, \alpha=1/3, \delta_K=\delta_\Phi=0.025, \rho=21, \gamma=0.5, B=1, A=\xi=\Pi=\pi=1$）逐项代入步骤 1–4，列出中间常数的精确分数与浮点结果，以便读者逐行独立复算。
+
+\begin{intuitionbox}{中间常数手算复核（基准参数）}
+\begin{enumerate}
+  \item \textbf{租金率与边际成本}：
+  \[
+    r = u_\Phi = \frac{1}{0.99} - 1 + 0.025
+      = \frac{1}{99} + \frac{1}{40}
+      = \frac{139}{3960} \approx 0.03510101,
+    \qquad
+    z = \frac{21 - 1}{21} = \frac{20}{21} \approx 0.95238095.
+  \]
+  \item \textbf{资本产出比、消费产出比与数据支出份额}：
+  \[\begin{aligned}
+    a_K &= \frac{\frac{1}{3}\cdot\frac{20}{21}}{\frac{139}{3960}} \approx 9.04419322,
+    &\qquad
+    c &= 1 - 0.025\,a_K \approx 0.77389517, \\
+    s_\varphi &= \frac{\frac{1}{3}\cdot 1\cdot 0.025}{\frac{139}{3960}} = \frac{33}{139} \approx 0.23741007.
+  \end{aligned}\]
+  \item \textbf{劳动分配比例与回归系数}：
+  \[\begin{aligned}
+    \nu_l &= \frac{0.5\,s_\varphi}{\frac{2}{3} + 0.5\,s_\varphi} \approx 0.15114504,
+    &\qquad
+    a_N &= \frac{z(\frac{2}{3} + 0.5\,s_\varphi)}{1.315\,c^2} \approx 0.94972075, \\
+    a_D &= \frac{0.5\,s_\varphi z}{2\cdot 1\cdot 1\cdot c^2} \approx 0.09438122.
+  \end{aligned}\]
+  \item \textbf{合并指数 $h, E$ 与右端常数 $\mathcal{A}$}：
+  \[\begin{aligned}
+    h &= \frac{2}{3} + 0.5\cdot\frac{1}{3} = \frac{5}{6} \approx 0.83333333,
+    &\qquad
+    \mathcal{A} &\approx 3.75884396, \\
+    E &= \frac{2}{3} + \left(\frac{1}{12} + \frac{5/6}{2.3}\right)
+       = \frac{307}{276} \approx 1.11231884.
+  \end{aligned}\]
+  \item \textbf{最终解出总产出}：
+  \[
+    Y = \mathcal{A}^{\frac{1}{E}}
+      = 3.75884396^{\frac{276}{307}} \approx 3.288417.
+  \]
+\end{enumerate}
+\end{intuitionbox}
+
+将 $Y = 3.288417$ 依式~\eqref{eq:ss-step1-ak}–\eqref{eq:ss-step4-prices} 依次回代，得到封闭经济基准稳态的全部内生变量（保留六位小数，见表~\ref{tab:closed-ss-numbers}）。将表内数值代回原始生产函数、家庭预算、数据商零利润、家庭供数方程与数据投资 Euler 方程，各项绝对残差均在机器浮点精度量级（$< 10^{-15}$）。
+
+\begin{table}[H]
+\centering
+\caption{封闭数据经济基准校准稳态候选解（Table 1 参数，保留六位小数）}
+\label{tab:closed-ss-numbers}
+\begin{tabularx}{\textwidth}{P{1.9cm} P{2.8cm} R P{0.6cm} P{1.9cm} P{2.8cm} R}
+\toprule
+\theadrow \textbf{变量} & \textbf{含义} & \textbf{稳态数值} & & \textbf{变量} & \textbf{含义} & \textbf{稳态数值} \\
+\midrule
+$Y$ & 最终品总产出 & $3.288417$ & & $D$ & 原始数据流量 & $0.169414$ \\
+$C$ & 家庭消费 & $2.544890$ & & $\varphi$ & 工作数据流量 & $0.122155$ \\
+$I$ & 实物资本投资 & $0.743527$ & & $\Phi$ & 积累数据存量 & $4.886216$ \\
+$K$ & 实物资本存量 & $29.741082$ & & $q=P_\varphi$ & 工作数据价格 & $6.086730$ \\
+$N$ & 家庭总劳动 & $0.582750$ & & $w$ & 市场工资率 & $4.220760$ \\
+$n$ & 商品生产劳动 & $0.494670$ & & $P_D$ & 原始数据价格 & $2.194408$ \\
+$l$ & 数据清洗劳动 & $0.088080$ & & $F$ & 中间品企业净利 & $-0.586936$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+请特别留意表~\ref{tab:closed-ss-numbers} 右下角的数值：\textbf{中间品企业稳态净利润 $F = -0.586936$}。我们用两行除法把它的构成算清楚：
+\begin{align*}
+  \frac{\text{当期经营毛利}}{Y}
+  &= 1 - \MC = 1 - \frac{20}{21} = \frac{1}{21} \approx 4.7619\%, \\
+  \frac{\text{当期数据采购支出}}{Y}
+  &= \frac{q\varphi}{Y} = s_\varphi z
+   = \frac{33}{139}\times\frac{20}{21} \approx 22.6105\%, \\
+  \frac{F}{Y}
+  &= (1 - \MC) - s_\varphi z
+   \approx 4.7619\% - 22.6105\% = -17.8486\%.
+\end{align*}
+也就是说，在满足原论文全部一阶条件与市场出清方程的封闭稳态候选解上，中间品企业仅靠 $4.76\%$ 的垄断竞争毛利，不足以覆盖占总产值 $22.61\%$ 的季度工作数据采购支出，每期净亏损达到产值的 $17.85\%$，需由所有者家庭持续补充现金才能维持。全套一阶条件虽有唯一正根，却导出持续亏损的企业，根源在于生产函数凸性参数 $\theta = \alpha\xi(\rho-1) = 20/3 > 1$ 触发了二阶条件失效与有限最优缺失。在完成两国开放经济与动态系统推导后，第~\ref{sec:audit-four}~章将对这一现象给出完整数学证明，第~\ref{sec:fixes-four}~章将逐式构造修复方案。

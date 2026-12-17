@@ -1,0 +1,433 @@
+% !TeX program = xelatex
+% ==============================================================================
+% 《生产、贸易与跨境数据流动：精读教材（组会读图版）》
+% 南开大学 · 云鹰读书会 教科书主框架 (tutorial/main_figbook.tex)
+% 编译方式：python tutorial/build_figbook.py
+% ==============================================================================
+\documentclass[UTF8,a4paper,10.5pt,fontset=windows]{ctexart}
+
+% ------------------------------ 1. 页面与版式 ------------------------------
+\usepackage[
+  a4paper,
+  top=2.25cm,
+  bottom=2.25cm,
+  left=2.1cm,
+  right=2.1cm,
+  headheight=20pt,
+  headsep=16pt,
+  footskip=26pt
+]{geometry}
+
+\linespread{1.30}
+\setlength{\parskip}{0.42em}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{3em}
+
+% ------------------------------ 2. 字体微调 ------------------------------
+\defaultfontfeatures{Ligatures=TeX}
+\setCJKmainfont[AutoFakeBold=2.0, ItalicFont=KaiTi]{SimSun}
+\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\setCJKmonofont{FangSong}
+
+% ------------------------------ 3. 核心宏包 ------------------------------
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\graphicspath{{figures/}{figures/subplots/}}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage{booktabs,tabularx,longtable,array,multirow,makecell}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{etoolbox}
+\usepackage{framed}
+\usepackage[
+  colorlinks=true,
+  bookmarks=true,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  bookmarksopenlevel=2,
+  pdfborder={0 0 0},
+  pdftitle={生产、贸易与跨境数据流动：精读教材（组会读图版）},
+  pdfauthor={南开大学 · 云鹰读书会},
+  pdfsubject={Chang, Cong, Wang and Zhang (2023/2025/2026 AFA) 模型推演、原图精读与体检改错}
+]{hyperref}
+
+% ------------------------------ 4. 南开大学·云鹰读书会配色 ------------------------------
+\definecolor{nkpurple}{HTML}{6E1B57}      % 南开紫：章标题、封面主色、核心结论框
+\definecolor{nkpurpleDark}{HTML}{4E113D}  % 深南开紫：封面层次
+\definecolor{nkpurpleBg}{HTML}{FAF5F8}    % 极浅紫：结论卡片底色
+\definecolor{nkpurpleRule}{HTML}{D8BFD0}  % 浅紫边框
+
+\definecolor{acadblue}{HTML}{1E4E8C}      % 学术蓝：节标题、逐步推导框
+\definecolor{acadblueBg}{HTML}{F3F7FC}    % 极浅蓝：推导框底色
+\definecolor{acadblueRule}{HTML}{C6D8EE}  % 浅蓝边框
+
+\definecolor{brickred}{HTML}{B42318}      % 砖红：易错与符号坑/硬伤提示框
+\definecolor{brickredBg}{HTML}{FDF4F3}    % 极浅红：警示框底色
+\definecolor{brickredRule}{HTML}{EDC6C2}  % 浅红边框
+
+\definecolor{deepgreen}{HTML}{1B6B46}     % 深绿：经济直觉、检验与修复框
+\definecolor{deepgreenBg}{HTML}{F2F8F5}   % 极浅绿：直觉与修复框底色
+\definecolor{deepgreenRule}{HTML}{BFE0D0} % 浅绿边框
+
+\definecolor{ink}{HTML}{1F2937}           % 正文主字色（深墨灰）
+\definecolor{muted}{HTML}{5B6573}         % 眉脚、图注、出处旁注
+\definecolor{rulegray}{HTML}{D5DCE4}      % 细分隔线
+\definecolor{tblhead}{HTML}{F4ECF1}       % 表格表头浅紫灰底
+
+\hypersetup{
+  linkcolor=nkpurple,
+  urlcolor=acadblue,
+  citecolor=deepgreen
+}
+
+\color{ink}
+
+% ------------------------------ 5. 数学编号与折行设置 ------------------------------
+\numberwithin{equation}{section}
+\numberwithin{table}{section}
+\numberwithin{figure}{section}
+\allowdisplaybreaks[2]
+
+\pdfstringdefDisableCommands{%
+  \def\MC{MC}%
+  \def\E{E}%
+  \def\Ind{I}%
+  \def\dd{d}%
+  \def\Rev{Rev}%
+  \def\op{op}%
+  \def\SSval{SS}%
+  \def\coast{coast}%
+  \def\lic{lic}%
+  \def\quad{ }%
+  \def\qquad{ }%
+  \def\lhat#1{#1}%
+}
+
+% ------------------------------ 6. 统一数学宏契约 ------------------------------
+\newcommand{\MC}{\mathrm{MC}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Ind}{\mathbb{I}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Rev}{\mathrm{Rev}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\SSval}{\mathrm{SS}}
+\newcommand{\coast}{\mathrm{coast}}
+\newcommand{\lic}{\mathrm{lic}}
+\newcommand{\pdv}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\dv}[2]{\frac{\mathrm{d} #1}{\mathrm{d} #2}}
+\newcommand{\elas}[2]{\frac{\partial \ln #1}{\partial \ln #2}}
+\newcommand{\lhat}[1]{\hat{#1}}
+
+% ------------------------------ 7. 章节标题样式 (ctexset) ------------------------------
+\ctexset{
+  part = {
+    name = {},
+    number = {},
+    format = \sffamily\bfseries\LARGE\color{nkpurple}\raggedright,
+    aftername = {},
+    beforeskip = 0pt,
+    afterskip = 12pt
+  },
+  section = {
+    name = {第,章},
+    number = \arabic{section},
+    format = \needspace{5\baselineskip}\sffamily\bfseries\Large\color{nkpurple}\raggedright,
+    aftername = \hspace{0.6em},
+    beforeskip = 20pt plus 4pt minus 2pt,
+    afterskip = 10pt plus 2pt,
+    aftertitle = {\par\vspace{3pt}{\color{nkpurpleRule}\hrule height 1.1pt}\vspace{2pt}}
+  },
+  subsection = {
+    format = \needspace{4\baselineskip}\sffamily\bfseries\large\color{acadblue}\raggedright,
+    aftername = \hspace{0.55em},
+    beforeskip = 14pt plus 3pt minus 2pt,
+    afterskip = 6pt plus 1pt
+  },
+  subsubsection = {
+    format = \needspace{3\baselineskip}\sffamily\bfseries\normalsize\color{ink}\raggedright,
+    aftername = \hspace{0.5em},
+    beforeskip = 10pt plus 2pt minus 1pt,
+    afterskip = 4pt
+  }
+}
+
+% 自定义分篇横幅
+\newcommand{\partbanner}[3]{%
+  \clearpage
+  \thispagestyle{plain}%
+  \vspace*{6pt}%
+  \noindent\begin{tikzpicture}
+    \node[
+      fill=nkpurpleBg,
+      draw=nkpurpleRule,
+      line width=0.6pt,
+      rounded corners=2pt,
+      inner xsep=16pt,
+      inner ysep=14pt,
+      text width=\dimexpr\textwidth-34pt\relax,
+      align=left
+    ] (banner) {%
+      {\sffamily\bfseries\small\color{nkpurple}#1}\\[4pt]%
+      {\sffamily\bfseries\fontsize{18}{24}\selectfont\color{nkpurpleDark}#2}\\[8pt]%
+      {\color{muted}\small\linespread{1.35}\selectfont #3}%
+    };
+    \fill[nkpurple] (banner.north west) rectangle ([xshift=4.5pt]banner.south west);
+  \end{tikzpicture}%
+  \par\vspace{6pt}%
+  \phantomsection
+  \addcontentsline{toc}{part}{#1：#2}%
+  \markboth{#1：#2}{#1：#2}%
+}
+
+% ------------------------------ 8. 页眉页脚 (fancyhdr) ------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markright{第 \thesection\ 章\;#1}}
+\fancyhead[L]{\sffamily\footnotesize\color{nkpurple}南开大学 · 云鹰读书会}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}\nouppercase{\rightmark}}
+\fancyfoot[L]{\footnotesize\color{muted}生产、贸易与跨境数据流动：精读教材（组会读图版）}
+\fancyfoot[R]{\sffamily\footnotesize\color{nkpurple}第 \thepage\ 页}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{nkpurpleRule}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \footrulewidth\hfill}}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{muted}生产、贸易与跨境数据流动：精读教材（组会读图版）}
+  \fancyfoot[R]{\sffamily\footnotesize\color{nkpurple}第 \thepage\ 页}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+  \renewcommand{\footrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \footrulewidth\hfill}}
+}
+
+% ------------------------------ 9. 列表与表格规范 ------------------------------
+\setlist[itemize]{leftmargin=1.8em, itemsep=2.5pt, parsep=0pt, topsep=4pt}
+\setlist[enumerate]{leftmargin=2.0em, itemsep=2.5pt, parsep=0pt, topsep=4pt}
+
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{5pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\theadrow}{\rowcolor{tblhead}}
+
+\captionsetup{
+  font={small,sf},
+  labelfont={bf,color=nkpurple},
+  textfont={color=ink},
+  skip=6pt
+}
+
+% ------------------------------ 10. 四个统一教学框与原图卡片宏 ------------------------------
+\setlength{\OuterFrameSep}{6pt}
+\newcommand{\startccwzbox}[3]{% #1=主色, #2=底色, #3=框标题
+  \needspace{4\baselineskip}%
+  \def\FrameCommand##1{%
+    {\color{#1}\vrule width 2.8pt}%
+    {\fboxsep=9pt\colorbox{#2}{##1}}%
+  }%
+  \MakeFramed{\advance\hsize-\width\linewidth\hsize\FrameRestore}%
+  \noindent{\color{#1}\rule[-0.12em]{0.35em}{0.95em}}\hspace{0.45em}%
+  {\sffamily\bfseries\color{#1}#3}\par\nopagebreak\vspace{3pt}\noindent\ignorespaces
+}
+\newcommand{\stopccwzbox}{\par\unskip\endMakeFramed}
+
+% 10.1 逐步推导 / 逐曲线细读框（学术蓝）
+\newenvironment{stepbox}[1]{\startccwzbox{acadblue}{acadblueBg}{#1}}{\stopccwzbox}
+
+% 10.2 易错与符号坑/硬伤提示框（砖红）
+\newenvironment{pitfallbox}[1]{\startccwzbox{brickred}{brickredBg}{#1}}{\stopccwzbox}
+
+% 10.3 经济直觉、口述示范与修复框（深绿）
+\newenvironment{intuitionbox}[1]{\startccwzbox{deepgreen}{deepgreenBg}{#1}}{\stopccwzbox}
+
+% 10.4 核心结论、方程卡与读图坐标卡（南开紫）
+\newenvironment{eqcard}[1]{\startccwzbox{nkpurple}{nkpurpleBg}{#1}}{\stopccwzbox}
+
+% 10.5 轻量旁注与出处标注宏
+\newcommand{\stepnote}[1]{%
+  \par\vspace{1.5pt}{\noindent\small\color{acadblue}\textbf{精读提示：}}{\small\color{muted}#1}\par\vspace{2pt}%
+}
+\newcommand{\sourceref}[1]{%
+  \par\vspace{1pt}{\noindent\footnotesize\color{muted}\sffamily 出处对照：#1}\par\vspace{2pt}%
+}
+
+% 10.6 高清原图标准嵌入宏（框外使用，自动居中、加细灰边防白底融边并限制高度防溢页）
+% 用法：\paperfig[0.92\textwidth]{wp_fig01.png}{中文图题说明}{fig:wp01}
+\newcommand{\paperfig}[4][0.92\textwidth]{%
+  \begin{figure}[H]
+    \centering
+    {\setlength{\fboxsep}{3pt}\setlength{\fboxrule}{0.5pt}%
+      \fcolorbox{rulegray}{white}{%
+        \includegraphics[width=#1,height=0.72\textheight,keepaspectratio]{#2}%
+      }%
+    }%
+    \caption{#3}%
+    \label{#4}%
+  \end{figure}%
+}
+
+% 10.7 公共图例条宏（用于逐张子图卡片之前，展示原图底部公共图例，框外使用）
+% 用法：\legendstrip{subplots/fig07_legend.png}{图例说明文字}
+\newcommand{\legendstrip}[2]{%
+  \par\vspace{4pt}\noindent
+  {\setlength{\fboxsep}{5pt}\setlength{\fboxrule}{0.5pt}%
+    \fcolorbox{nkpurpleRule}{nkpurpleBg}{%
+      \begin{minipage}{\dimexpr\textwidth-11pt\relax}
+        \centering
+        \includegraphics[width=0.96\linewidth,height=1.35cm,keepaspectratio]{#1}\\[2pt]
+        {\footnotesize\sffamily\color{muted}#2}
+      \end{minipage}%
+    }%
+  }\par\vspace{5pt}%
+}
+
+% 10.8 左图右文单子图精讲卡片宏（防跨页劈裂、0 Overfull hbox，框外使用）
+% 用法：\subplotcard{subplots/fig07_01.png}{子图 01｜Wholesale goods, $Y$（批发总产出）}{该子图专属解读文段}
+\newcommand{\subplotcard}[3]{%
+  \needspace{5.4cm}%
+  \par\vspace{4pt}\noindent
+  {\setlength{\fboxsep}{6pt}\setlength{\fboxrule}{0.5pt}%
+    \fcolorbox{rulegray}{white}{%
+      \begin{minipage}{\dimexpr\textwidth-13pt\relax}
+        \begin{minipage}[t]{6.2cm}
+          \vspace{0pt}\centering
+          {\setlength{\fboxsep}{1.5pt}\setlength{\fboxrule}{0.4pt}%
+            \fcolorbox{rulegray}{white}{%
+              \includegraphics[width=6.0cm,height=4.7cm,keepaspectratio]{#1}%
+            }%
+          }
+        \end{minipage}\hfill
+        \begin{minipage}[t]{9.7cm}
+          \vspace{0pt}%
+          \noindent{\color{nkpurple}\rule[-0.10em]{0.32em}{0.88em}}\hspace{0.4em}%
+          {\sffamily\bfseries\small\color{nkpurple}#2}\par\vspace{3pt}%
+          {\small\linespread{1.26}\selectfont\color{ink}#3}%
+        \end{minipage}
+      \end{minipage}%
+    }%
+  }\par\vspace{3pt}%
+}
+
+% 模块加载器（正式构建前由 build_figbook.py 校验全部子文件齐全）
+\newcommand{\InputPart}[2]{%
+  \IfFileExists{#1.tex}{\input{#1}}{%
+    \begin{pitfallbox}{模块待并入：#1.tex}
+      #2（等待作者提交后自动合入。）
+    \end{pitfallbox}
+  }%
+}
+
+% ==============================================================================
+\begin{document}
+
+% ------------------------------ 封面页 ------------------------------
+\begin{titlepage}
+\thispagestyle{empty}
+\setlength{\parindent}{0pt}
+\noindent
+\begin{tikzpicture}[remember picture, overlay]
+  % 顶部南开紫装饰条
+  \fill[nkpurple] (current page.north west) rectangle ([yshift=-1.1cm]current page.north east);
+  % 左侧细紫竖条
+  \fill[nkpurpleBg] ([xshift=0cm,yshift=-1.1cm]current page.north west) rectangle ([xshift=1.05cm,yshift=0cm]current page.south west);
+  \fill[nkpurple] ([xshift=1.05cm,yshift=-1.1cm]current page.north west) rectangle ([xshift=1.18cm,yshift=0cm]current page.south west);
+  % 底部细线
+  \fill[nkpurpleRule] ([xshift=1.18cm,yshift=1.35cm]current page.south west) rectangle ([yshift=1.39cm]current page.south east);
+\end{tikzpicture}
+
+\vspace*{1.6cm}
+\noindent\begin{minipage}{\textwidth}
+  \hspace*{0.4cm}%
+  \begin{minipage}{\dimexpr\textwidth-0.6cm\relax}
+    {\sffamily\bfseries\normalsize\color{nkpurple}南开大学 · 云鹰读书会\quad|\quad 第 14 期数理与图形精读教材}\\[10pt]
+    {\color{nkpurpleRule}\rule{5.2cm}{1.4pt}}\\[22pt]
+
+    {\sffamily\bfseries\fontsize{26}{34}\selectfont\color{nkpurpleDark}生产、贸易与跨境数据流动}\\[10pt]
+    {\sffamily\bfseries\fontsize{18}{25}\selectfont\color{acadblue}精读教材（组会读图版）}\\[18pt]
+
+    {\normalsize\color{muted}\linespread{1.45}\selectfont
+      对照精读 Qing Chang, Lin William Cong, Liyong Wang \& Longtian Zhang\\
+      \textit{Production, Trade, and Cross-Border Data Flows}\\
+      （2026 年 1 月 AFA 年会 33 页演讲稿\quad\&\quad NBER Working Paper 31416，2025 年 3 月修订版）
+    }\\[28pt]
+
+    % 教程阅读地图卡片
+    \begin{tikzpicture}
+      \node[
+        fill=nkpurpleBg,
+        draw=nkpurpleRule,
+        line width=0.6pt,
+        rounded corners=3pt,
+        inner xsep=15pt,
+        inner ysep=13pt,
+        text width=\dimexpr\linewidth-32pt\relax,
+        align=left
+      ] (guide) {%
+        {\sffamily\bfseries\color{nkpurple}本教材结构与组会使用指南}\\[6pt]
+        \small\linespread{1.42}\selectfont
+        \textbf{\color{nkpurple}上篇｜AFA 演讲稿逐页推演（第 1–6 章）}：严格对应 33 页会议演讲稿的展开顺序与公式编号 (1)–(6)，补全家庭跨期最优化、两层商品 CES、数据来源 CES、中间品成本最小化与跨国数据商的每一步代数演算，并附 AFA 稿与 NBER 工作论文的逐式对照表。\\[5pt]
+        \textbf{\color{acadblue}下篇｜封闭推演、高清原图精读与模型改错（第 7–15 章）}：第 7–8 章完整推导封闭数据经济与 10 变量解析稳态；第 9–13 章面向组会汇报需求，嵌入 NBER 工作论文正文全部 11 幅高清原图（Figure 1–11）与 Table 2，并将全部多面板大图逐张切分为独立放大子图卡片（左图右文）逐一精讲；第 14–15 章展开四项模型结构性硬伤的手算体检与逐式改错实战。
+      };
+      \fill[nkpurple] (guide.north west) rectangle ([xshift=4pt]guide.south west);
+    \end{tikzpicture}\\[22pt]
+
+    % 四色教学框图例
+    {\sffamily\bfseries\small\color{ink}阅读图例（四类教学辅助框）}\\[6pt]
+    \begin{tabularx}{\linewidth}{@{}L L@{}}
+      \textcolor{acadblue}{\rule[-0.1em]{0.45em}{0.9em}}\;\sffamily\bfseries\small\color{acadblue}逐步推导 / 逐曲线细读框 &
+      \textcolor{nkpurple}{\rule[-0.1em]{0.45em}{0.9em}}\;\sffamily\bfseries\small\color{nkpurple}核心结论 / 读图坐标卡 \\[4pt]
+      \textcolor{brickred}{\rule[-0.1em]{0.45em}{0.9em}}\;\sffamily\bfseries\small\color{brickred}易错点、符号坑与硬伤检验 &
+      \textcolor{deepgreen}{\rule[-0.1em]{0.45em}{0.9em}}\;\sffamily\bfseries\small\color{deepgreen}经济直觉、组会口述与修复方案
+    \end{tabularx}
+  \end{minipage}
+\end{minipage}
+
+\vfill
+\noindent\begin{minipage}{\textwidth}
+  \hspace*{0.4cm}%
+  \begin{minipage}{\dimexpr\textwidth-0.6cm\relax}
+    {\footnotesize\color{muted}\sffamily
+      南开大学 · 云鹰读书会（2026）\hfill 模型推演 · 全部 11 幅原图逐曲线精读 · 独立检验版
+    }
+  \end{minipage}
+\end{minipage}
+\vspace*{0.5cm}
+\end{titlepage}
+
+% ------------------------------ 目录页 ------------------------------
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+
+% ------------------------------ 正文开始 ------------------------------
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ===================== 上篇：AFA 演讲稿手把手推演（第 1–6 章） =====================
+\partbanner{上篇}{14 号 AFA 演讲稿（33 页）模型逐页手推}{%
+  本篇紧贴 2026 年 1 月 AFA 年会 33 页演讲稿的页码顺序与公式编号 (1)–(6)，从符号与读图扫雷出发，逐步演示家庭、最终品生产商、批发商、中间品企业与跨国数据商的全部一阶条件与简化关系，并在章末提供与 NBER WP 31416（2025 年 3 月修订版）的逐式对照表。
+}
+\InputPart{part1_afa}{上篇内容（14 号 AFA 演讲稿模型逐页推导）。}
+
+% ===================== 下篇：封闭推演、高清原图精读与模型改错（第 7–15 章） =====================
+\partbanner{下篇}{NBER WP 31416 封闭推演、全套原图精读与改错实战}{%
+  本篇依据 NBER Working Paper 31416（2025 年 3 月修订版）正文与附录 A，先完成封闭数据经济逐主体推演与稳态解析消元（第 7–8 章），随后嵌入正文全部 11 幅高清原图（Figure 1–11）并将多面板大图逐张切分放大开展零推导负担的组会逐子图精读（第 9–13 章），最后展开四项模型结构性硬伤的手算体检与逐式修复（第 14–15 章）。
+}
+\InputPart{part2_wp_closed}{下篇模块一（第 7–8 章：WP §2.1 封闭经济与稳态解析消元）。}
+\InputPart{fig_ch09_welfare_gap}{第 9 章：看图前置速查与稳态福利曲线精读（Figure 1、Figure 2 逐子图与 Table 2）。}
+\InputPart{fig_ch10_mechanism_elasticity}{第 10 章：福利拆解与跨国要素分工精读（Figure 3 与 Figure 4 逐子图）。}
+\InputPart{fig_ch11_policy_barriers}{第 11 章：贸易壁垒与数据壁垒政策博弈精读（Figure 5 与 Figure 6 逐子图）。}
+\InputPart{fig_ch12_intro_f7}{第 12 章前半（12.1 入门法与 12.2 Figure 7 全部 20 张子图逐张精读）。}
+\InputPart{fig_ch12_f8_f9}{第 12 章后半（12.3 Figure 8 与 12.4 Figure 9 全部 40 张子图逐张精读）。}
+\InputPart{fig_ch13_f10_f11}{第 13 章：不对称国家与数据折旧动态精读（Figure 10 全 16 子图、Figure 11 全 20 子图与组会总串联）。}
+\InputPart{part4_figbook_tail}{下篇尾篇（第 14–15 章：原模型四项结构性硬伤手算检验与逐式改错实战）。}
+
+\end{document}

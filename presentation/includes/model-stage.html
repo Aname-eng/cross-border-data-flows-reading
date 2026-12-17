@@ -1,87 +1,98 @@
 ```{=html}
 <div class="explorable-stage" data-stage-initial="1">
-  <svg class="model-stage" viewBox="0 0 1120 390" role="img" aria-label="CCWZ 中原始数据、工作数据、企业存量与商品贸易的逐步结构">
+  <svg class="model-stage" viewBox="0 0 1120 392" role="img" aria-label="CCWZ 中原始数据、工作数据、企业存量与商品贸易的四阶段结构">
     <defs>
-      <marker id="arrow-navy" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#193B58"/></marker>
-      <marker id="arrow-violet" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#6956A6"/></marker>
-      <marker id="arrow-gold" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#D6A23D"/></marker>
+      <marker id="arrow-blue" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="11" refX="11" refY="5.5" orient="auto"><path d="M0,1 L12,5.5 L0,10 Z" fill="#1E4E8C"/></marker>
+      <marker id="arrow-teal" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0,1 L11,5 L0,9 Z" fill="#0F766E"/></marker>
+      <marker id="arrow-nankai" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0,1 L11,5 L0,9 Z" fill="#6E1B57"/></marker>
+      <marker id="arrow-amber" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0,1 L11,5 L0,9 Z" fill="#B4690E"/></marker>
     </defs>
-    <rect x="18" y="22" width="526" height="344" rx="22" fill="#E6F1EF" stroke="#177C7B" stroke-width="2"/>
-    <rect x="576" y="22" width="526" height="344" rx="22" fill="#F7E9E4" stroke="#D06449" stroke-width="2"/>
-    <text x="50" y="58" class="country-label home">本国 H</text>
-    <text x="1070" y="58" text-anchor="end" class="country-label foreign">外国 F</text>
 
+    <!-- Two Country Containers (Clean Academic White-Tint Panels) -->
+    <rect x="16" y="18" width="526" height="352" rx="18" fill="#F3F6FA" stroke="#1E4E8C" stroke-width="2"/>
+    <rect x="578" y="18" width="526" height="352" rx="18" fill="#FDF6F2" stroke="#9A3412" stroke-width="2"/>
+    <text x="46" y="52" class="country-label home">本国 H</text>
+    <text x="1074" y="52" text-anchor="end" class="country-label foreign">外国 F</text>
+
+    <!-- Stage 1: Raw Data Generation from Households -->
     <g data-stage-min="1">
-      <circle cx="118" cy="142" r="31" fill="#F7F4EC" stroke="#177C7B" stroke-width="4"/>
-      <circle cx="105" cy="134" r="6" fill="#177C7B"/><circle cx="131" cy="134" r="6" fill="#177C7B"/>
-      <path d="M100 153 Q118 167 136 153" fill="none" stroke="#177C7B" stroke-width="4" stroke-linecap="round"/>
-      <text x="118" y="194" text-anchor="middle" class="node-label">消费者活动</text>
-      <g fill="#D6A23D"><circle cx="172" cy="118" r="7"/><circle cx="190" cy="139" r="6"/><circle cx="171" cy="160" r="5"/></g>
-      <line x1="156" y1="142" x2="222" y2="142" stroke="#D6A23D" stroke-width="5" marker-end="url(#arrow-gold)"/>
-      <rect x="225" y="105" width="92" height="74" rx="12" fill="#FFF8E6" stroke="#D6A23D" stroke-width="3"/>
-      <text x="271" y="134" text-anchor="middle" class="symbol-label gold">D<tspan baseline-shift="sub" font-size="16">H</tspan></text>
-      <text x="271" y="160" text-anchor="middle" class="tiny-label">原始日志</text>
+      <circle cx="114" cy="140" r="30" fill="#FFFFFF" stroke="#1E4E8C" stroke-width="3.5"/>
+      <circle cx="102" cy="132" r="5.5" fill="#1E4E8C"/><circle cx="126" cy="132" r="5.5" fill="#1E4E8C"/>
+      <path d="M98 151 Q114 164 130 151" fill="none" stroke="#1E4E8C" stroke-width="3.5" stroke-linecap="round"/>
+      <text x="114" y="191" text-anchor="middle" class="node-label">家庭活动</text>
+      <g fill="#B4690E"><circle cx="166" cy="118" r="5.5"/><circle cx="182" cy="140" r="5"/><circle cx="166" cy="160" r="4.5"/></g>
+      <line x1="150" y1="140" x2="216" y2="140" stroke="#B4690E" stroke-width="4.5" marker-end="url(#arrow-amber)"/>
+      <rect x="220" y="103" width="94" height="74" rx="12" fill="#FEF8EC" stroke="#B4690E" stroke-width="2.6"/>
+      <text x="267" y="133" text-anchor="middle" class="symbol-label amber">D<tspan baseline-shift="sub" font-size="15">H</tspan></text>
+      <text x="267" y="159" text-anchor="middle" class="tiny-label">原始数据</text>
 
-      <circle cx="1002" cy="142" r="31" fill="#F7F4EC" stroke="#D06449" stroke-width="4"/>
-      <circle cx="989" cy="134" r="6" fill="#D06449"/><circle cx="1015" cy="134" r="6" fill="#D06449"/>
-      <path d="M984 153 Q1002 167 1020 153" fill="none" stroke="#D06449" stroke-width="4" stroke-linecap="round"/>
-      <text x="1002" y="194" text-anchor="middle" class="node-label">消费者活动</text>
-      <g fill="#D6A23D"><circle cx="948" cy="118" r="7"/><circle cx="930" cy="139" r="6"/><circle cx="949" cy="160" r="5"/></g>
-      <line x1="964" y1="142" x2="898" y2="142" stroke="#D6A23D" stroke-width="5" marker-end="url(#arrow-gold)"/>
-      <rect x="803" y="105" width="92" height="74" rx="12" fill="#FFF8E6" stroke="#D6A23D" stroke-width="3"/>
-      <text x="849" y="134" text-anchor="middle" class="symbol-label gold">D<tspan baseline-shift="sub" font-size="16">F</tspan></text>
-      <text x="849" y="160" text-anchor="middle" class="tiny-label">原始日志</text>
+      <circle cx="1006" cy="140" r="30" fill="#FFFFFF" stroke="#9A3412" stroke-width="3.5"/>
+      <circle cx="994" cy="132" r="5.5" fill="#9A3412"/><circle cx="1018" cy="132" r="5.5" fill="#9A3412"/>
+      <path d="M990 151 Q1006 164 1022 151" fill="none" stroke="#9A3412" stroke-width="3.5" stroke-linecap="round"/>
+      <text x="1006" y="191" text-anchor="middle" class="node-label">家庭活动</text>
+      <g fill="#B4690E"><circle cx="954" cy="118" r="5.5"/><circle cx="938" cy="140" r="5"/><circle cx="954" cy="160" r="4.5"/></g>
+      <line x1="970" y1="140" x2="904" y2="140" stroke="#B4690E" stroke-width="4.5" marker-end="url(#arrow-amber)"/>
+      <rect x="806" y="103" width="94" height="74" rx="12" fill="#FEF8EC" stroke="#B4690E" stroke-width="2.6"/>
+      <text x="853" y="133" text-anchor="middle" class="symbol-label amber">D<tspan baseline-shift="sub" font-size="15">F</tspan></text>
+      <text x="853" y="159" text-anchor="middle" class="tiny-label">原始数据</text>
     </g>
 
+    <!-- Stage 2: Destination-Specific Processing & Cross-Border Data Flows -->
     <g data-stage-min="2">
-      <rect x="345" y="92" width="114" height="100" rx="16" fill="#F0ECFA" stroke="#6956A6" stroke-width="3"/>
-      <path d="M371 120 h62 M371 138 h48 M371 156 h57" stroke="#6956A6" stroke-width="5" stroke-linecap="round"/>
-      <text x="402" y="218" text-anchor="middle" class="node-label">加工劳动</text>
-      <line x1="317" y1="142" x2="342" y2="142" stroke="#6956A6" stroke-width="5" marker-end="url(#arrow-violet)"/>
+      <rect x="344" y="92" width="114" height="96" rx="14" fill="#EEF8F6" stroke="#0F766E" stroke-width="2.8"/>
+      <path d="M370 119 h62 M370 137 h48 M370 155 h56" stroke="#0F766E" stroke-width="4.5" stroke-linecap="round"/>
+      <text x="401" y="213" text-anchor="middle" class="node-label">数据商加工</text>
+      <line x1="314" y1="140" x2="340" y2="140" stroke="#0F766E" stroke-width="4.5" marker-end="url(#arrow-teal)"/>
 
-      <rect x="661" y="92" width="114" height="100" rx="16" fill="#F0ECFA" stroke="#6956A6" stroke-width="3"/>
-      <path d="M687 120 h62 M687 138 h48 M687 156 h57" stroke="#6956A6" stroke-width="5" stroke-linecap="round"/>
-      <text x="718" y="218" text-anchor="middle" class="node-label">加工劳动</text>
-      <line x1="803" y1="142" x2="778" y2="142" stroke="#6956A6" stroke-width="5" marker-end="url(#arrow-violet)"/>
+      <rect x="662" y="92" width="114" height="96" rx="14" fill="#EEF8F6" stroke="#0F766E" stroke-width="2.8"/>
+      <path d="M688 119 h62 M688 137 h48 M688 155 h56" stroke="#0F766E" stroke-width="4.5" stroke-linecap="round"/>
+      <text x="719" y="213" text-anchor="middle" class="node-label">数据商加工</text>
+      <line x1="806" y1="140" x2="780" y2="140" stroke="#0F766E" stroke-width="4.5" marker-end="url(#arrow-teal)"/>
 
-      <path d="M455 112 C535 52 585 52 665 112" fill="none" stroke="#6956A6" stroke-width="4" stroke-dasharray="8 7" marker-end="url(#arrow-violet)"/>
-      <path d="M665 174 C585 244 535 244 455 174" fill="none" stroke="#6956A6" stroke-width="4" stroke-dasharray="8 7" marker-end="url(#arrow-violet)"/>
-      <text x="560" y="72" text-anchor="middle" class="tiny-label violet">面向 F 的工作数据  φ<tspan baseline-shift="sub" font-size="13">HF</tspan></text>
-      <text x="560" y="238" text-anchor="middle" class="tiny-label violet">面向 H 的工作数据  φ<tspan baseline-shift="sub" font-size="13">FH</tspan></text>
+      <path d="M458 116 C528 74 592 74 662 116" fill="none" stroke="#0F766E" stroke-width="3.6" stroke-dasharray="8 6" marker-end="url(#arrow-teal)"/>
+      <path d="M662 164 C592 206 528 206 458 164" fill="none" stroke="#0F766E" stroke-width="3.6" stroke-dasharray="8 6" marker-end="url(#arrow-teal)"/>
+      <text x="560" y="64" text-anchor="middle" class="tiny-label teal">跨境工作数据 φ<tspan baseline-shift="sub" font-size="12">HF</tspan>（H→F）</text>
+      <text x="560" y="226" text-anchor="middle" class="tiny-label teal">跨境工作数据 φ<tspan baseline-shift="sub" font-size="12">FH</tspan>（F→H）</text>
     </g>
 
+    <!-- Stage 3: Firm-Level Data Stock Accumulation -->
     <g data-stage-min="3">
-      <g transform="translate(340,270)">
-        <ellipse cx="62" cy="0" rx="60" ry="18" fill="#DDE7F0" stroke="#193B58" stroke-width="3"/>
-        <rect x="2" y="0" width="120" height="52" fill="#DDE7F0" stroke="#193B58" stroke-width="3"/>
-        <ellipse cx="62" cy="52" rx="60" ry="18" fill="#CAD9E6" stroke="#193B58" stroke-width="3"/>
-        <text x="62" y="36" text-anchor="middle" class="symbol-label navy">Φ<tspan baseline-shift="sub" font-size="16">H</tspan></text>
+      <g transform="translate(339,264)">
+        <ellipse cx="62" cy="52" rx="60" ry="15" fill="#EFE3EC" stroke="#6E1B57" stroke-width="2.6"/>
+        <rect x="2" y="14" width="120" height="38" fill="#F7F2F6" stroke="none"/>
+        <line x1="2" y1="14" x2="2" y2="52" stroke="#6E1B57" stroke-width="2.6"/>
+        <line x1="122" y1="14" x2="122" y2="52" stroke="#6E1B57" stroke-width="2.6"/>
+        <ellipse cx="62" cy="14" rx="60" ry="15" fill="#FFFFFF" stroke="#6E1B57" stroke-width="2.6"/>
+        <text x="62" y="51" text-anchor="middle" class="symbol-label nankai">Φ<tspan baseline-shift="sub" font-size="14">H</tspan></text>
       </g>
-      <text x="402" y="358" text-anchor="middle" class="node-label">企业数据存量</text>
-      <line x1="402" y1="220" x2="402" y2="258" stroke="#193B58" stroke-width="5" marker-end="url(#arrow-navy)"/>
+      <text x="401" y="356" text-anchor="middle" class="node-label">企业数据存量</text>
+      <line x1="401" y1="220" x2="401" y2="258" stroke="#6E1B57" stroke-width="4.2" marker-end="url(#arrow-nankai)"/>
 
-      <g transform="translate(656,270)">
-        <ellipse cx="62" cy="0" rx="60" ry="18" fill="#DDE7F0" stroke="#193B58" stroke-width="3"/>
-        <rect x="2" y="0" width="120" height="52" fill="#DDE7F0" stroke="#193B58" stroke-width="3"/>
-        <ellipse cx="62" cy="52" rx="60" ry="18" fill="#CAD9E6" stroke="#193B58" stroke-width="3"/>
-        <text x="62" y="36" text-anchor="middle" class="symbol-label navy">Φ<tspan baseline-shift="sub" font-size="16">F</tspan></text>
+      <g transform="translate(657,264)">
+        <ellipse cx="62" cy="52" rx="60" ry="15" fill="#EFE3EC" stroke="#6E1B57" stroke-width="2.6"/>
+        <rect x="2" y="14" width="120" height="38" fill="#F7F2F6" stroke="none"/>
+        <line x1="2" y1="14" x2="2" y2="52" stroke="#6E1B57" stroke-width="2.6"/>
+        <line x1="122" y1="14" x2="122" y2="52" stroke="#6E1B57" stroke-width="2.6"/>
+        <ellipse cx="62" cy="14" rx="60" ry="15" fill="#FFFFFF" stroke="#6E1B57" stroke-width="2.6"/>
+        <text x="62" y="51" text-anchor="middle" class="symbol-label nankai">Φ<tspan baseline-shift="sub" font-size="14">F</tspan></text>
       </g>
-      <text x="718" y="358" text-anchor="middle" class="node-label">企业数据存量</text>
-      <line x1="718" y1="220" x2="718" y2="258" stroke="#193B58" stroke-width="5" marker-end="url(#arrow-navy)"/>
+      <text x="719" y="356" text-anchor="middle" class="node-label">企业数据存量</text>
+      <line x1="719" y1="220" x2="719" y2="258" stroke="#6E1B57" stroke-width="4.2" marker-end="url(#arrow-nankai)"/>
     </g>
 
+    <!-- Stage 4: Differentiated Goods Trade -->
     <g data-stage-min="4">
-      <path d="M468 315 C530 278 590 278 652 315" fill="none" stroke="#193B58" stroke-width="7" marker-end="url(#arrow-navy)"/>
-      <path d="M652 340 C590 375 530 375 468 340" fill="none" stroke="#193B58" stroke-width="7" marker-end="url(#arrow-navy)"/>
-      <text x="560" y="296" text-anchor="middle" class="tiny-label navy">差异化商品贸易</text>
-      <text x="560" y="374" text-anchor="middle" class="tiny-label navy">反向商品贸易</text>
+      <path d="M466 306 C528 286 592 286 654 306" fill="none" stroke="#1E4E8C" stroke-width="5.5" marker-end="url(#arrow-blue)"/>
+      <path d="M654 334 C592 354 528 354 466 334" fill="none" stroke="#1E4E8C" stroke-width="5.5" marker-end="url(#arrow-blue)"/>
+      <text x="560" y="278" text-anchor="middle" class="tiny-label blue">差异化商品出口</text>
+      <text x="560" y="374" text-anchor="middle" class="tiny-label blue">双向商品贸易</text>
     </g>
   </svg>
   <div class="stage-controls" role="group" aria-label="模型阶段">
-    <button type="button" data-stage-show="1">1 原始数据</button>
-    <button type="button" data-stage-show="2">2 目的地加工</button>
-    <button type="button" data-stage-show="3">3 企业积累</button>
-    <button type="button" data-stage-show="4">4 商品贸易</button>
+    <button type="button" data-stage-show="1">1 原始数据生成</button>
+    <button type="button" data-stage-show="2">2 目的地加工与跨境流</button>
+    <button type="button" data-stage-show="3">3 企业存量积累</button>
+    <button type="button" data-stage-show="4">4 双向商品贸易</button>
   </div>
 </div>
 ```

@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bellman 方程数值值函数迭代（VFI）交互演示</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px 20px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      min-width: 0;
+    }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    h1 { margin: 0 0 4px 0; font-size: 20px; font-weight: 600; color: #0f172a; }
+    h2 { margin: 0; font-size: 14px; font-weight: 600; color: #0f172a; }
+    .subtitle { margin: 0; font-size: 13px; color: #475569; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.15s ease, background-color 0.15s ease;
+    }
+    .btn:hover { opacity: 0.88; }
+    .btn-primary { background: #2563eb; border-color: #2563eb; color: #ffffff; }
+    .btn-secondary { background: #0f766e; border-color: #0f766e; color: #ffffff; }
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 14px;
+    }
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px 24px;
+      font-size: 12px;
+    }
+    .slider-item { display: flex; flex-direction: column; gap: 4px; }
+    .slider-label { display: flex; justify-content: space-between; color: #475569; }
+    .slider-val { font-weight: 600; color: #0f172a; }
+    input[type="range"] { width: 100%; height: 6px; accent-color: #2563eb; cursor: pointer; }
+    select {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .gridn-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding-top: 2px; }
+    .gridn-btn {
+      padding: 4px 0;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .gridn-btn.active { background: #2563eb; border-color: #2563eb; color: #ffffff; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kpi-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #64748b; gap: 6px; }
+    .kpi-val { font-size: 20px; font-weight: 600; color: #0f172a; }
+    .kpi-val-sm { font-size: 13px; font-weight: 600; color: #0f172a; padding-top: 2px; }
+    .badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #475569;
+      white-space: nowrap;
+    }
+    .badge-primary { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; }
+    .badge-success { border-color: #16a34a; background: #f0fdf4; color: #15803d; }
+    .badge-warning { border-color: #d97706; background: #fffbeb; color: #b45309; }
+    .badge-error { border-color: #dc2626; background: #fef2f2; color: #b91c1c; }
+    .charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .chart-note { font-size: 12px; color: #64748b; }
+    .seg-tabs { display: inline-flex; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; }
+    .seg-tab {
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      border: none;
+      background: #f8fafc;
+      color: #475569;
+      cursor: pointer;
+    }
+    .seg-tab.active { background: #2563eb; color: #ffffff; }
+    canvas { display: block; width: 100%; height: 320px; }
+    .crosshair { cursor: crosshair; }
+    .guide-text { margin: 8px 0 0 0; font-size: 13px; color: #475569; line-height: 1.65; }
+    @media (max-width: 1024px) {
+      .charts-grid { grid-template-columns: 1fr; }
+      .sliders-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      body { padding: 12px; }
+      .sliders-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header class="card">
+      <div class="header-top">
+        <div>
+          <h1>Bellman 方程数值值函数迭代（VFI）交互演示</h1>
+          <p class="subtitle">
+            以本论文企业数据存量动态规划为原型：
+            <span class="mono" style="color:#0f172a;">
+              V(Φ) = max<sub>φ ≥ 0</sub> { π<sup>op</sup>(Φ) − qφ − F<sub>fix</sub>·1<sub>{φ&gt;0}</sub> + β V(Φ') }
+            </span>，其中
+            <span class="mono" style="color:#0f172a;">Φ' = (1 − δ<sub>Φ</sub>)Φ + φ</span>
+          </p>
+        </div>
+        <button id="btnResetDefaults" class="btn">恢复当前场景默认参数</button>
+      </div>
+
+      <div id="scenarioTabs" class="btn-row" style="margin-top: 12px;" role="tablist">
+        <button data-preset="concave_irrev" class="btn preset-btn">场景 1：凹收益 + 不可逆约束</button>
+        <button data-preset="fixed_cost_ss" class="btn preset-btn">场景 2：固定采购成本 (S,s)</button>
+        <button data-preset="repair_1a" class="btn preset-btn">场景 3：第 15 章方案 1A 有界服务</button>
+        <button data-preset="ccwz_convex" class="btn preset-btn">场景 4：第 14 章原论文凸陷阱 (θ=4/3)</button>
+      </div>
+    </header>
+
+    <!-- Controls -->
+    <section class="card">
+      <div class="controls-top">
+        <div class="btn-row">
+          <button id="btnStep1" class="btn btn-primary">单步迭代 (+1)</button>
+          <button id="btnStep5" class="btn btn-secondary">快进 (+5)</button>
+          <button id="btnPlay" class="btn">自动播放</button>
+          <button id="btnConverge" class="btn">一键收敛</button>
+          <button id="btnResetV0" class="btn">重置 V<sup>(0)</sup></button>
+        </div>
+        <div class="btn-row" style="font-size: 12px;">
+          <span style="color:#475569;">初始猜值：</span>
+          <select id="initGuessSelect">
+            <option value="zero">V(0) ≡ 0</option>
+            <option value="high">V(0) ≡ 15 (从上方收敛)</option>
+            <option value="wave">V(0) = 波浪形猜值</option>
+          </select>
+          <label style="display:flex; align-items:center; gap:6px; color:#475569; cursor:pointer; user-select:none;">
+            <input id="chkShowLimit" type="checkbox" checked style="accent-color:#2563eb; cursor:pointer;" />
+            显示不动点参考线 V*(Φ)
+          </label>
+        </div>
+      </div>
+
+      <div class="sliders-grid">
+        <div class="slider-item">
+          <div class="slider-label">
+            <label for="slBeta">贴现因子 β（压缩系数上限）</label>
+            <span id="valBeta" class="mono slider-val">0.90</span>
+          </div>
+          <input id="slBeta" type="range" min="0.50" max="0.96" step="0.01" value="0.90" />
+        </div>
+
+        <div class="slider-item">
+          <div class="slider-label">
+            <label for="slDelta">数据折旧率 δ<sub>Φ</sub></label>
+            <span id="valDelta" class="mono slider-val">0.15</span>
+          </div>
+          <input id="slDelta" type="range" min="0.05" max="0.35" step="0.01" value="0.15" />
+        </div>
+
+        <div class="slider-item">
+          <div class="slider-label">
+            <label for="slQ">数据购买单价 q</label>
+            <span id="valQ" class="mono slider-val">2.10</span>
+          </div>
+          <input id="slQ" type="range" min="0.50" max="3.00" step="0.02" value="2.10" />
+        </div>
+
+        <div class="slider-item">
+          <div class="slider-label">
+            <label for="slFfix">固定采购成本 F<sub>fix</sub>（触发 (S,s) 跃迁）</label>
+            <span id="valFfix" class="mono slider-val">0.00</span>
+          </div>
+          <input id="slFfix" type="range" min="0.00" max="0.60" step="0.02" value="0.00" />
+        </div>
+
+        <div class="slider-item">
+          <div class="slider-label">
+            <label for="slProbe">显微镜检验状态 Φ<sub>i</sub>（也可直接点击图 1 / 图 3）</label>
+            <span id="valProbe" class="mono slider-val">0.50</span>
+          </div>
+          <input id="slProbe" type="range" min="0" max="60" step="1" value="11" />
+        </div>
+
+        <div class="slider-item">
+          <div class="slider-label">
+            <span>状态空间离散网格点数 N</span>
+            <span id="valGridN" class="mono slider-val">61 点</span>
+          </div>
+          <div id="gridNButtons" class="gridn-group">
+            <button data-n="21" class="mono gridn-btn">21</button>
+            <button data-n="41" class="mono gridn-btn">41</button>
+            <button data-n="61" class="mono gridn-btn">61</button>
+            <button data-n="81" class="mono gridn-btn">81</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI Strip -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span>当前迭代步数 k</span>
+          <span id="kpiStatusBadge" class="badge">初始猜值</span>
+        </div>
+        <div id="kpiStep" class="mono kpi-val">k = 0</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span>步间一致范数偏差 ||V<sup>(k)</sup> − V<sup>(k−1)</sup>||<sub>∞</sub></span>
+        </div>
+        <div id="kpiDiff" class="mono kpi-val">—</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span>实测压缩比 d<sub>k</sub> / d<sub>k−1</sub> vs 上限 β</span>
+        </div>
+        <div id="kpiRatio" class="mono kpi-val">—</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span>状态 Φ<sub>i</sub> 极值策略</span>
+          <span id="kpiRegimeTag" class="badge">—</span>
+        </div>
+        <div id="kpiAction" class="mono kpi-val-sm">—</div>
+      </div>
+    </section>
+
+    <!-- Charts -->
+    <section class="charts-grid">
+      <div class="card">
+        <div class="chart-head">
+          <h2>1. 值函数迭代轨迹 V<sup>(0)</sup> → V<sup>(k)</sup>(Φ)</h2>
+          <span class="chart-note">点击曲线可切换检验点 Φ<sub>i</sub></span>
+        </div>
+        <canvas id="cvValue" class="crosshair"></canvas>
+      </div>
+
+      <div class="card">
+        <div class="chart-head">
+          <h2>2. 单点 Bellman 右端寻优显微镜 W(Φ'; Φ<sub>i</sub>)</h2>
+          <span id="rhsPreviewNote" class="chart-note">寻找极大值点 Φ'*(Φ<sub>i</sub>)</span>
+        </div>
+        <canvas id="cvMicro"></canvas>
+      </div>
+
+      <div class="card">
+        <div class="chart-head">
+          <h2>3. 副产物：策略函数（Policy Function）</h2>
+          <div class="seg-tabs">
+            <button id="tabPolNext" class="seg-tab active">下期存量 Φ'*(Φ)</button>
+            <button id="tabPolBuy" class="seg-tab">当期采购 φ*(Φ)</button>
+          </div>
+        </div>
+        <canvas id="cvPolicy" class="crosshair"></canvas>
+      </div>
+
+      <div class="card">
+        <div class="chart-head">
+          <h2>4. 压缩映射收敛速度与 30 期动态路径</h2>
+          <div class="seg-tabs">
+            <button id="tabConvErr" class="seg-tab active">误差对数收敛曲线</button>
+            <button id="tabSimPath" class="seg-tab">30 期动态模拟</button>
+          </div>
+        </div>
+        <canvas id="cvConvSim"></canvas>
+      </div>
+    </section>
+
+    <!-- Mechanism Guide -->
+    <section class="card">
+      <div class="chart-head" style="margin-bottom:0;">
+        <h2 id="guideTitle">当前场景数理结构与读图要点</h2>
+        <span id="guideDiag" class="mono chart-note"></span>
+      </div>
+      <p id="guideBody" class="guide-text"></p>
+    </section>
+
+  </div>
+
+<script>
+(() => {
+  'use strict';
+
+  const PHI_MIN = 0.05;
+  const PHI_MAX = 2.50;
+  const MAX_HISTORY = 450;
+
+  const PRESETS = {
+    concave_irrev: {
+      label: '场景 1：凹收益 + 不可逆约束',
+      mode: 'pow',
+      Ce: 1.0,
+      theta: 0.55,
+      beta: 0.90,
+      delta: 0.15,
+      q: 2.10,
+      Ffix: 0.00,
+      N: 61,
+      probeTarget: 0.50,
+      guideTitle: '场景 1：严格凹单期收益 + 不可逆投资约束 (φ ≥ 0)',
+      guideDesc: (st) => `单期经营毛利 π^op(Φ) = Φ^0.55 严格凹。固定 δ_Φ 与 q 下，无约束内点 Euler 稳态为 Φ* ≈ ${st.focRoot.toFixed(3)}，使用者成本 u_Φ = ${st.uPhi.toFixed(4)}。当期初存量 Φ_i > Φ*/(1 − δ_Φ) ≈ ${st.kinkPhi ? st.kinkPhi.toFixed(3) : '—'} 时，企业想卖数据套现但受不可逆约束 φ ≥ 0 阻挡，策略函数出现明显折点：右手边贴合零采购折旧线 Φ' = (1 − δ_Φ)Φ，图 2 极大值自动落在不可行区边界的“无采购延续点”上。`
+    },
+    fixed_cost_ss: {
+      label: '场景 2：固定采购成本与 (S,s) 阶跃策略',
+      mode: 'pow',
+      Ce: 1.0,
+      theta: 0.55,
+      beta: 0.90,
+      delta: 0.15,
+      q: 2.10,
+      Ffix: 0.22,
+      N: 61,
+      probeTarget: 0.50,
+      guideTitle: '场景 2：固定采购成本 F_fix > 0 诱发非凸选择与 (S,s) 脉冲采购',
+      guideDesc: (st) => `只要当期采购量 φ > 0，就需额外支付固定调整成本 F_fix = ${st.p.Ffix.toFixed(2)}。该非光滑固定成本让传统 Euler 一阶条件在区间中段失效。数值值函数迭代直接在图 2 对“支付固定成本后跳回高存量 S”与“零采购自然折旧”比较总现值：当 Φ < s 时一口气补仓至目标存量 S，当 Φ ≥ s 时进入不作为区间（φ* = 0），切到图 4“30 期动态模拟”可看到周期性的锯齿形补库脉冲。`
+    },
+    repair_1a: {
+      label: '场景 3：第 15 章方案 1A 有界有效数据服务',
+      mode: 'repair_1a',
+      alpha: 1 / 3,
+      e: 5.0,
+      xi: 1.0,
+      kappa: 1.8,
+      phiBar: 0.50,
+      gBar: 1.0,
+      Ce: 0.50,
+      beta: 0.90,
+      delta: 0.15,
+      q: 1.24,
+      Ffix: 0.00,
+      N: 61,
+      probeTarget: 0.50,
+      guideTitle: '场景 3：第 15 章方案 1A 有界数据服务 g(Φ) = ḡ exp{(ξ/κ)[1 − (Φ/Φ̄)^(−κ)]}',
+      guideDesc: (st) => `将原始幂函数替换为状态依赖弹性 ε_g(Φ) = ξ(Φ/Φ̄)^(−κ)（这里 ξ=1.0, κ=1.8, Φ̄=0.50, α(e−1)=4/3）。虽然局部仍保留非竞争与资本增强机制，但随着数据存量累积，边际信息增益递减并趋于有限上界 lim_{Φ→∞} g(Φ) = exp(1/1.8) ≈ 1.743。当 u_Φ=${st.uPhi.toFixed(4)}、q=${st.p.q.toFixed(2)} 时，内点稳态 Φ* ≈ ${st.focRoot ? st.focRoot.toFixed(3) : '—'} 满足凹性阈值 κ > α(e−1)ε_g(Φ*) − 1 且稳态净收益 h(Φ*) = ${st.hAtFoc !== null ? st.hAtFoc.toFixed(3) : '—'} > 0，VFI 平滑收敛到唯一有限不动点。`
+    },
+    ccwz_convex: {
+      label: '场景 4：第 14 章检验一原论文凸陷阱 (θ=4/3)',
+      mode: 'pow',
+      Ce: 0.25,
+      theta: 4 / 3,
+      beta: 0.90,
+      delta: 0.15,
+      q: 1.28,
+      Ffix: 0.00,
+      N: 61,
+      probeTarget: 1.00,
+      guideTitle: '场景 4：第 14 章检验一原论文开放基准 θ = αξ(m − 1) = 4/3 > 1 的严格凸陷阱',
+      guideDesc: (st) => `在 θ = 4/3 > 1 的超线性规模报酬下，单期净收益函数 h(Φ) = C_e Φ^θ − u_Φ q Φ 对所有 Φ > 0 严格凸（h''(Φ) > 0）。把显微镜滑块移到原论文 Euler 一阶条件稳态根 Φ̄ ≈ ${st.focRoot ? st.focRoot.toFixed(3) : '—'}（图 2 竖直虚线），可以看到一阶条件驻点位于整条 Bellman 右端曲线的谷底。全局极大化要么直接跳向网格右边界 Φ_max（在无限网格下发散至 +∞），要么在单价 q 较高时跌向零采购停购路径。`
+    }
+  };
+
+  const state = {
+    presetKey: 'concave_irrev',
+    params: { ...PRESETS.concave_irrev },
+    initMode: 'zero',
+    showLimit: true,
+    policyTab: 'next',
+    convTab: 'err',
+    probeIdx: 11,
+    grid: new Float64Array(61),
+    history: [],
+    limitRes: null,
+    playing: false,
+    playTimer: null
+  };
+
+  function makeGrid(N) {
+    const g = new Float64Array(N);
+    const step = (PHI_MAX - PHI_MIN) / (N - 1);
+    for (let i = 0; i < N; i++) g[i] = PHI_MIN + i * step;
+    return g;
+  }
+
+  function interp1(grid, V, x) {
+    const N = grid.length;
+    if (x <= grid[0]) return V[0];
+    if (x >= grid[N - 1]) return V[N - 1];
+    const pos = (x - grid[0]) / (grid[1] - grid[0]);
+    const i0 = Math.floor(pos);
+    const i1 = Math.min(N - 1, i0 + 1);
+    const w = pos - i0;
+    return V[i0] * (1 - w) + V[i1] * w;
+  }
+
+  function piOp(phi, p) {
+    if (p.mode === 'repair_1a') {
+      const ratio = phi / p.phiBar;
+      const g = p.gBar * Math.exp((p.xi / p.kappa) * (1 - Math.pow(ratio, -p.kappa)));
+      return p.Ce * Math.pow(g, p.alpha * (p.e - 1));
+    }
+    return p.Ce * Math.pow(phi, p.theta);
+  }
+
+  function buildInitialV(grid, initMode) {
+    const N = grid.length;
+    const V0 = new Float64Array(N);
+    if (initMode === 'high') {
+      V0.fill(15.0);
+    } else if (initMode === 'wave') {
+      for (let i = 0; i < N; i++) {
+        V0[i] = 6.0 + 4.0 * Math.sin(3.0 * grid[i]) + 1.5 * grid[i];
+      }
+    }
+    return V0;
+  }
+
+  function evalSingleStateRHS(phi, grid, Vprev, p) {
+    const N = grid.length;
+    const pi = piOp(phi, p);
+    const phiCoast = Math.max(PHI_MIN, (1 - p.delta) * phi);
+    const wCoast = pi + p.beta * interp1(grid, Vprev, phiCoast);
+    let bestW = wCoast;
+    let bestPhiNext = phiCoast;
+    let bestBuy = 0;
+    let isCoast = 1;
+
+    const wCurve = new Float64Array(N);
+    const feasible = new Uint8Array(N);
+
+    for (let j = 0; j < N; j++) {
+      const pj = grid[j];
+      if (pj <= (1 - p.delta) * phi + 1e-9) {
+        feasible[j] = 0;
+        wCurve[j] = NaN;
+        continue;
+      }
+      feasible[j] = 1;
+      const phiBuy = pj - (1 - p.delta) * phi;
+      const w = pi - p.q * phiBuy - p.Ffix + p.beta * Vprev[j];
+      wCurve[j] = w;
+      if (w > bestW + 1e-12) {
+        bestW = w;
+        bestPhiNext = pj;
+        bestBuy = phiBuy;
+        isCoast = 0;
+      }
+    }
+    return { bestW, bestPhiNext, bestBuy, isCoast, phiCoast, wCoast, wCurve, feasible };
+  }
+
+  function bellmanStep(grid, Vprev, p) {
+    const N = grid.length;
+    const Vnext = new Float64Array(N);
+    const phiNext = new Float64Array(N);
+    const buy = new Float64Array(N);
+    const coast = new Uint8Array(N);
+
+    for (let i = 0; i < N; i++) {
+      const r = evalSingleStateRHS(grid[i], grid, Vprev, p);
+      Vnext[i] = r.bestW;
+      phiNext[i] = r.bestPhiNext;
+      buy[i] = r.bestBuy;
+      coast[i] = r.isCoast;
+    }
+
+    let diff = 0;
+    for (let i = 0; i < N; i++) {
+      const d = Math.abs(Vnext[i] - Vprev[i]);
+      if (d > diff) diff = d;
+    }
+    return { V: Vnext, phiNext, buy, coast, diff };
+  }
+
+  function solveToLimit(grid, p, initMode) {
+    let V = buildInitialV(grid, initMode);
+    let last = null;
+    let k = 0;
+    for (k = 1; k <= 400; k++) {
+      last = bellmanStep(grid, V, p);
+      V = last.V;
+      if (last.diff < 1e-7) break;
+    }
+    return { ...last, k };
+  }
+
+  function computeFocDiagnostics(p) {
+    const uPhi = 1 / p.beta - 1 + p.delta;
+    let focRoot = null;
+    let hAtFoc = null;
+    let kinkPhi = null;
+
+    if (p.mode === 'pow') {
+      if (Math.abs(p.theta - 1) > 1e-9) {
+        const ratio = (p.theta * p.Ce) / (uPhi * p.q);
+        if (ratio > 0) {
+          focRoot = Math.pow(ratio, 1 / (1 - p.theta));
+          hAtFoc = piOp(focRoot, p) - uPhi * p.q * focRoot;
+          if (p.theta < 1) kinkPhi = focRoot / (1 - p.delta);
+        }
+      }
+    } else if (p.mode === 'repair_1a') {
+      const f = (phi) => {
+        const epsG = p.xi * Math.pow(phi / p.phiBar, -p.kappa);
+        return p.alpha * (p.e - 1) * (epsG / phi) * piOp(phi, p) - uPhi * p.q;
+      };
+      let lo = null, hi = null;
+      const steps = 120;
+      let prevX = 0.05, prevF = f(prevX);
+      for (let s = 1; s <= steps; s++) {
+        const curX = 0.05 + (5.0 - 0.05) * (s / steps);
+        const curF = f(curX);
+        if (prevF > 0 && curF <= 0) {
+          lo = prevX;
+          hi = curX;
+        }
+        prevX = curX;
+        prevF = curF;
+      }
+      if (lo !== null && hi !== null) {
+        for (let it = 0; it < 50; it++) {
+          const mid = 0.5 * (lo + hi);
+          if (f(mid) > 0) lo = mid; else hi = mid;
+        }
+        focRoot = 0.5 * (lo + hi);
+        hAtFoc = piOp(focRoot, p) - uPhi * p.q * focRoot;
+        kinkPhi = focRoot / (1 - p.delta);
+      }
+    }
+    return { uPhi, focRoot, hAtFoc, kinkPhi, p };
+  }
+
+  function rebuildAll(preserveProbe = true) {
+    stopPlay();
+    const p = state.params;
+    const oldPhi = preserveProbe && state.grid.length ? state.grid[Math.min(state.probeIdx, state.grid.length - 1)] : p.probeTarget;
+    state.grid = makeGrid(p.N);
+
+    let bestIdx = 0;
+    let bestDist = Infinity;
+    for (let i = 0; i < state.grid.length; i++) {
+      const d = Math.abs(state.grid[i] - oldPhi);
+      if (d < bestDist) { bestDist = d; bestIdx = i; }
+    }
+    state.probeIdx = bestIdx;
+
+    const V0 = buildInitialV(state.grid, state.initMode);
+    const step0Policy = bellmanStep(state.grid, V0, p);
+    state.history = [{
+      V: V0,
+      phiNext: step0Policy.phiNext,
+      buy: step0Policy.buy,
+      coast: step0Policy.coast,
+      diff: null
+    }];
+
+    state.limitRes = solveToLimit(state.grid, p, state.initMode);
+    syncControlsUI();
+    renderAll();
+  }
+
+  function advanceSteps(count) {
+    const p = state.params;
+    for (let s = 0; s < count; s++) {
+      const curr = state.history[state.history.length - 1];
+      if (curr.diff !== null && curr.diff < 1e-7) break;
+      const nxt = bellmanStep(state.grid, curr.V, p);
+      state.history.push(nxt);
+      if (state.history.length > MAX_HISTORY) {
+        state.history = [state.history[0]].concat(state.history.slice(-(MAX_HISTORY - 1)));
+      }
+      if (nxt.diff < 1e-7) break;
+    }
+    renderAll();
+  }
+
+  function stepSingle() { advanceSteps(1); }
+
+  function runToConvergence() {
+    stopPlay();
+    const p = state.params;
+    let safety = 0;
+    while (safety < 350) {
+      const curr = state.history[state.history.length - 1];
+      if (curr.diff !== null && curr.diff < 1e-6) break;
+      const nxt = bellmanStep(state.grid, curr.V, p);
+      state.history.push(nxt);
+      if (state.history.length > MAX_HISTORY) {
+        state.history = [state.history[0]].concat(state.history.slice(-(MAX_HISTORY - 1)));
+      }
+      safety++;
+      if (nxt.diff < 1e-6) break;
+    }
+    renderAll();
+  }
+
+  function togglePlay() {
+    if (state.playing) {
+      stopPlay();
+    } else {
+      state.playing = true;
+      document.getElementById('btnPlay').textContent = '暂停播放';
+      state.playTimer = setInterval(() => {
+        const curr = state.history[state.history.length - 1];
+        if (curr.diff !== null && curr.diff < 1e-6) { stopPlay(); return; }
+        advanceSteps(1);
+      }, 160);
+    }
+  }
+
+  function stopPlay() {
+    state.playing = false;
+    if (state.playTimer) { clearInterval(state.playTimer); state.playTimer = null; }
+    const btn = document.getElementById('btnPlay');
+    if (btn) btn.textContent = '自动播放';
+  }
+
+  const THEME = {
+    fg: '#0f172a',
+    muted: '#64748b',
+    border: '#e2e8f0',
+    c1: '#2563eb',
+    c2: '#0d9488',
+    c3: '#d97706',
+    c4: '#7c3aed',
+    c5: '#dc2626',
+    success: '#16a34a',
+    warning: '#d97706',
+    error: '#dc2626'
+  };
+
+  function setupCanvas(canvas) {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(300, Math.round(rect.width));
+    const h = Math.max(240, Math.round(rect.height || 320));
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    return { ctx, w, h };
+  }
+
+  function niceRange(minV, maxV, padFrac = 0.08) {
+    if (!Number.isFinite(minV) || !Number.isFinite(maxV)) return [0, 1];
+    if (Math.abs(maxV - minV) < 1e-6) return [minV - 1, maxV + 1];
+    const span = maxV - minV;
+    return [minV - span * padFrac, maxV + span * padFrac];
+  }
+
+  function drawAxes(ctx, pad, w, h, xMin, xMax, yMin, yMax, xLabel, yLabel, xTicks = 5, yTicks = 5) {
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+    const toX = (x) => pad.l + ((x - xMin) / (xMax - xMin)) * pw;
+    const toY = (y) => pad.t + (1 - (y - yMin) / (yMax - yMin)) * ph;
+
+    ctx.strokeStyle = THEME.border;
+    ctx.lineWidth = 1;
+    ctx.font = '12px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.fillStyle = THEME.muted;
+
+    for (let i = 0; i <= yTicks; i++) {
+      const yv = yMin + (i / yTicks) * (yMax - yMin);
+      const py = toY(yv);
+      ctx.beginPath();
+      ctx.moveTo(pad.l, py);
+      ctx.lineTo(w - pad.r, py);
+      ctx.stroke();
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(Math.abs(yv) >= 100 ? yv.toFixed(0) : yv.toFixed(2), pad.l - 6, py);
+    }
+
+    for (let i = 0; i <= xTicks; i++) {
+      const xv = xMin + (i / xTicks) * (xMax - xMin);
+      const px = toX(xv);
+      ctx.beginPath();
+      ctx.moveTo(px, pad.t);
+      ctx.lineTo(px, h - pad.b);
+      ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillText(xv.toFixed(2), px, h - pad.b + 6);
+    }
+
+    ctx.strokeStyle = THEME.muted;
+    ctx.beginPath();
+    ctx.moveTo(pad.l, pad.t);
+    ctx.lineTo(pad.l, h - pad.b);
+    ctx.lineTo(w - pad.r, h - pad.b);
+    ctx.stroke();
+
+    ctx.fillStyle = THEME.fg;
+    ctx.font = '12px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText(xLabel, pad.l + pw / 2, h - 2);
+
+    ctx.save();
+    ctx.translate(14, pad.t + ph / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.fillText(yLabel, 0, 0);
+    ctx.restore();
+
+    return { toX, toY, pw, ph };
+  }
+
+  function drawLine(ctx, xs, ys, toX, toY, color, width = 2, dash = []) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.setLineDash(dash);
+    ctx.beginPath();
+    let started = false;
+    for (let i = 0; i < xs.length; i++) {
+      if (!Number.isFinite(ys[i])) { started = false; continue; }
+      const px = toX(xs[i]), py = toY(ys[i]);
+      if (!started) { ctx.moveTo(px, py); started = true; }
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function renderChart1() {
+    const cv = document.getElementById('cvValue');
+    const { ctx, w, h } = setupCanvas(cv);
+    const pad = { l: 54, r: 16, t: 24, b: 38 };
+    const grid = state.grid;
+    const hist = state.history;
+    const curr = hist[hist.length - 1];
+
+    let yMin = Infinity, yMax = -Infinity;
+    const scanArr = (arr) => {
+      for (let i = 0; i < arr.length; i++) {
+        if (arr[i] < yMin) yMin = arr[i];
+        if (arr[i] > yMax) yMax = arr[i];
+      }
+    };
+    scanArr(hist[0].V);
+    scanArr(curr.V);
+    if (state.showLimit && state.limitRes) scanArr(state.limitRes.V);
+    [yMin, yMax] = niceRange(yMin, yMax, 0.08);
+
+    const ax = drawAxes(ctx, pad, w, h, PHI_MIN, PHI_MAX, yMin, yMax, '期初数据存量 Φ', '价值 V(Φ)');
+    cv._ax = ax; cv._pad = pad;
+
+    const milestones = new Set([0, 1, 2, 4, 8, 15, 30, 60]);
+    for (let idx = 0; idx < hist.length - 1; idx++) {
+      if (milestones.has(idx) || idx >= hist.length - 5) {
+        const alpha = idx === 0 ? 0.45 : (0.14 + 0.35 * ((idx + 1) / hist.length));
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        drawLine(ctx, grid, hist[idx].V, ax.toX, ax.toY, idx === 0 ? THEME.muted : THEME.c2, 1.5, idx === 0 ? [4, 3] : []);
+        ctx.restore();
+      }
+    }
+
+    if (state.showLimit && state.limitRes) {
+      drawLine(ctx, grid, state.limitRes.V, ax.toX, ax.toY, THEME.c3, 2, [6, 4]);
+    }
+    drawLine(ctx, grid, curr.V, ax.toX, ax.toY, THEME.c1, 2.8);
+
+    const px = ax.toX(grid[state.probeIdx]);
+    const py = ax.toY(curr.V[state.probeIdx]);
+    ctx.save();
+    ctx.strokeStyle = THEME.c5;
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath();
+    ctx.moveTo(px, pad.t);
+    ctx.lineTo(px, h - pad.b);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = THEME.c5;
+    ctx.beginPath();
+    ctx.arc(px, py, 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.font = '12px sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    let lx = pad.l + 8, ly = pad.t + 2;
+    ctx.fillStyle = THEME.c1;
+    ctx.fillText(`— V(${hist.length - 1})`, lx, ly);
+    if (state.showLimit) {
+      ctx.fillStyle = THEME.c3;
+      ctx.fillText('--- 收敛不动点 V*', lx + 64, ly);
+    }
+    ctx.fillStyle = THEME.muted;
+    ctx.fillText('... 历史迭代', lx + (state.showLimit ? 186 : 64), ly);
+  }
+
+  function renderChart2() {
+    const cv = document.getElementById('cvMicro');
+    const { ctx, w, h } = setupCanvas(cv);
+    const pad = { l: 54, r: 16, t: 24, b: 38 };
+    const grid = state.grid;
+    const hist = state.history;
+    const p = state.params;
+
+    const k = hist.length - 1;
+    const prevV = k === 0 ? hist[0].V : hist[k - 1].V;
+    document.getElementById('rhsPreviewNote').textContent =
+      k === 0 ? '预览第 1 步寻优：基于 V(0)' : `基于 V(${k - 1}) 求解第 ${k} 步`;
+
+    const phi = grid[state.probeIdx];
+    const rhs = evalSingleStateRHS(phi, grid, prevV, p);
+    const focDiag = computeFocDiagnostics(p);
+
+    let yMin = rhs.wCoast, yMax = rhs.wCoast;
+    for (let j = 0; j < grid.length; j++) {
+      if (rhs.feasible[j]) {
+        if (rhs.wCurve[j] < yMin) yMin = rhs.wCurve[j];
+        if (rhs.wCurve[j] > yMax) yMax = rhs.wCurve[j];
+      }
+    }
+    [yMin, yMax] = niceRange(yMin, yMax, 0.14);
+
+    const ax = drawAxes(ctx, pad, w, h, PHI_MIN, PHI_MAX, yMin, yMax, "候选下期存量 Φ'", "单步总价值 W(Φ'; Φ_i)");
+
+    const coastX = ax.toX(rhs.phiCoast);
+    ctx.save();
+    ctx.fillStyle = THEME.error;
+    ctx.globalAlpha = 0.10;
+    ctx.fillRect(pad.l, pad.t, Math.max(0, coastX - pad.l), ax.ph);
+    ctx.restore();
+
+    if (coastX - pad.l > 54) {
+      ctx.fillStyle = THEME.error;
+      ctx.font = '12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('不可行区 (φ<0)', (pad.l + coastX) / 2, pad.t + 26);
+    }
+
+    ctx.save();
+    ctx.strokeStyle = THEME.error;
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    ctx.moveTo(coastX, pad.t);
+    ctx.lineTo(coastX, h - pad.b);
+    ctx.stroke();
+    ctx.restore();
+
+    if (focDiag.focRoot !== null && focDiag.focRoot >= PHI_MIN && focDiag.focRoot <= PHI_MAX) {
+      const fx = ax.toX(focDiag.focRoot);
+      ctx.save();
+      ctx.strokeStyle = THEME.c4;
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(fx, pad.t);
+      ctx.lineTo(fx, h - pad.b);
+      ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = THEME.c4;
+      ctx.font = '12px sans-serif';
+      ctx.textAlign = fx > w - 95 ? 'right' : 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText(`Euler根 Φ̄=${focDiag.focRoot.toFixed(2)}`, fx + (fx > w - 95 ? -4 : 4), pad.t + 2);
+    }
+
+    drawLine(ctx, grid, rhs.wCurve, ax.toX, ax.toY, THEME.c1, 2.2);
+    ctx.fillStyle = THEME.c1;
+    for (let j = 0; j < grid.length; j += 2) {
+      if (!rhs.feasible[j]) continue;
+      ctx.beginPath();
+      ctx.arc(ax.toX(grid[j]), ax.toY(rhs.wCurve[j]), 2.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    const cy = ax.toY(rhs.wCoast);
+    ctx.fillStyle = THEME.c3;
+    ctx.beginPath();
+    ctx.moveTo(coastX, cy - 6);
+    ctx.lineTo(coastX + 6, cy);
+    ctx.lineTo(coastX, cy + 6);
+    ctx.lineTo(coastX - 6, cy);
+    ctx.closePath();
+    ctx.fill();
+
+    const optX = ax.toX(rhs.bestPhiNext);
+    const optY = ax.toY(rhs.bestW);
+    ctx.strokeStyle = THEME.success;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(optX, optY, 8, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = THEME.success;
+    ctx.beginPath();
+    ctx.arc(optX, optY, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.font = '12px sans-serif';
+    ctx.textAlign = optX > w - 110 ? 'right' : 'left';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText(`极大值 Φ'*=${rhs.bestPhiNext.toFixed(2)}`, optX + (optX > w - 110 ? -10 : 10), Math.max(pad.t + 20, optY - 8));
+  }
+
+  function renderChart3() {
+    const cv = document.getElementById('cvPolicy');
+    const { ctx, w, h } = setupCanvas(cv);
+    const pad = { l: 54, r: 16, t: 24, b: 38 };
+    const grid = state.grid;
+    const p = state.params;
+    const curr = state.history[state.history.length - 1];
+
+    if (state.policyTab === 'next') {
+      const ax = drawAxes(ctx, pad, w, h, PHI_MIN, PHI_MAX, PHI_MIN, PHI_MAX, '期初存量 Φ', "下期最优存量 Φ'*(Φ)");
+      cv._ax = ax; cv._pad = pad;
+
+      drawLine(ctx, [PHI_MIN, PHI_MAX], [PHI_MIN, PHI_MAX], ax.toX, ax.toY, THEME.muted, 1.3, [5, 4]);
+      drawLine(ctx, [PHI_MIN, PHI_MAX], [Math.max(PHI_MIN, (1 - p.delta) * PHI_MIN), (1 - p.delta) * PHI_MAX], ax.toX, ax.toY, THEME.c3, 1.5, [3, 3]);
+
+      if (state.showLimit && state.limitRes) {
+        drawLine(ctx, grid, state.limitRes.phiNext, ax.toX, ax.toY, THEME.c2, 1.5, [6, 4]);
+      }
+      drawLine(ctx, grid, curr.phiNext, ax.toX, ax.toY, THEME.c1, 2.6);
+
+      const px = ax.toX(grid[state.probeIdx]);
+      const py = ax.toY(curr.phiNext[state.probeIdx]);
+      ctx.fillStyle = THEME.c5;
+      ctx.beginPath();
+      ctx.arc(px, py, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.font = '12px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = THEME.c1;
+      ctx.fillText("— Φ'*(Φ)", pad.l + 8, pad.t + 2);
+      ctx.fillStyle = THEME.muted;
+      ctx.fillText('--- 45°稳态线', pad.l + 76, pad.t + 2);
+      ctx.fillStyle = THEME.c3;
+      ctx.fillText('··· (1−δ)Φ 折旧线', pad.l + 168, pad.t + 2);
+    } else {
+      let yMax = 0.4;
+      for (let i = 0; i < grid.length; i++) if (curr.buy[i] > yMax) yMax = curr.buy[i];
+      if (state.showLimit && state.limitRes) {
+        for (let i = 0; i < grid.length; i++) if (state.limitRes.buy[i] > yMax) yMax = state.limitRes.buy[i];
+      }
+      yMax *= 1.12;
+      const ax = drawAxes(ctx, pad, w, h, PHI_MIN, PHI_MAX, 0, yMax, '期初存量 Φ', '当期最优采购量 φ*(Φ)');
+      cv._ax = ax; cv._pad = pad;
+
+      for (let i = 0; i < grid.length - 1; i++) {
+        if (curr.coast[i]) {
+          const x0 = ax.toX(grid[i]), x1 = ax.toX(grid[i + 1]);
+          ctx.save();
+          ctx.fillStyle = THEME.c3;
+          ctx.globalAlpha = 0.12;
+          ctx.fillRect(x0, pad.t, x1 - x0 + 0.5, ax.ph);
+          ctx.restore();
+        }
+      }
+
+      if (state.showLimit && state.limitRes) {
+        drawLine(ctx, grid, state.limitRes.buy, ax.toX, ax.toY, THEME.c2, 1.5, [6, 4]);
+      }
+      drawLine(ctx, grid, curr.buy, ax.toX, ax.toY, THEME.c1, 2.6);
+
+      const px = ax.toX(grid[state.probeIdx]);
+      const py = ax.toY(curr.buy[state.probeIdx]);
+      ctx.fillStyle = THEME.c5;
+      ctx.beginPath();
+      ctx.arc(px, py, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.font = '12px sans-serif';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = THEME.c3;
+      ctx.fillText('底色区：φ* = 0 不采购区间', w - pad.r - 6, pad.t + 2);
+    }
+  }
+
+  function renderChart4() {
+    const cv = document.getElementById('cvConvSim');
+    const { ctx, w, h } = setupCanvas(cv);
+    const pad = { l: 54, r: 16, t: 24, b: 38 };
+    const hist = state.history;
+    const p = state.params;
+
+    if (state.convTab === 'err') {
+      const ks = [];
+      const logs = [];
+      for (let i = 1; i < hist.length; i++) {
+        if (hist[i].diff !== null && hist[i].diff > 0) {
+          ks.push(i);
+          logs.push(Math.log10(Math.max(1e-10, hist[i].diff)));
+        }
+      }
+      if (ks.length === 0) {
+        const ax = drawAxes(ctx, pad, w, h, 0, 20, -7, 1, '迭代步数 k', 'log10 ||V(k) − V(k−1)||∞');
+        ctx.fillStyle = THEME.muted;
+        ctx.font = '13px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('点击上方“单步迭代 (+1)”开始记录收敛误差', pad.l + ax.pw / 2, pad.t + ax.ph / 2);
+        return;
+      }
+
+      const xMax = Math.max(10, ks[ks.length - 1] + 2);
+      let yMin = -7.2, yMax = Math.max(0.5, Math.ceil(logs[0]) + 0.3);
+      for (const lv of logs) { if (lv - 0.4 < yMin) yMin = lv - 0.4; if (lv + 0.3 > yMax) yMax = lv + 0.3; }
+
+      const ax = drawAxes(ctx, pad, w, h, 1, xMax, yMin, yMax, '迭代步数 k', 'log10 步间偏差', 5, 5);
+      const slopeLineY = ks.map((kv) => logs[0] + (kv - ks[0]) * Math.log10(p.beta));
+      drawLine(ctx, ks, slopeLineY, ax.toX, ax.toY, THEME.c3, 1.8, [6, 4]);
+      drawLine(ctx, ks, logs, ax.toX, ax.toY, THEME.c1, 2.6);
+
+      ctx.font = '12px sans-serif';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = THEME.c1;
+      ctx.fillText('— 实测 log10 误差', w - pad.r - 6, pad.t + 2);
+      ctx.fillStyle = THEME.c3;
+      ctx.fillText(`--- 理论斜率 log10(β=${p.beta.toFixed(2)})`, w - pad.r - 6, pad.t + 18);
+    } else {
+      const curr = hist[hist.length - 1];
+      const T = 30;
+      const ts = [], phis = [], buys = [];
+      let phi = state.grid[state.probeIdx];
+      for (let t = 0; t <= T; t++) {
+        ts.push(t);
+        phis.push(phi);
+        const r = evalSingleStateRHS(phi, state.grid, curr.V, p);
+        buys.push(r.bestBuy);
+        phi = r.bestPhiNext;
+      }
+
+      const ax = drawAxes(ctx, pad, w, h, 0, T, 0, PHI_MAX, '模拟期数 t（起点 Φ_0 = 选中 Φ_i）', '存量 Φ_t 与当期采购 φ_t', 6, 5);
+      const barW = Math.max(3, ax.pw / (T + 2) * 0.55);
+      ctx.save();
+      ctx.fillStyle = THEME.c2;
+      ctx.globalAlpha = 0.45;
+      for (let t = 0; t <= T; t++) {
+        if (buys[t] > 1e-6) {
+          const bx = ax.toX(t) - barW / 2;
+          const by = ax.toY(Math.min(PHI_MAX, buys[t]));
+          const by0 = ax.toY(0);
+          ctx.fillRect(bx, by, barW, by0 - by);
+        }
+      }
+      ctx.restore();
+
+      drawLine(ctx, ts, phis, ax.toX, ax.toY, THEME.c1, 2.5);
+      ctx.fillStyle = THEME.c1;
+      for (let t = 0; t <= T; t++) {
+        ctx.beginPath();
+        ctx.arc(ax.toX(t), ax.toY(phis[t]), 2.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.font = '12px sans-serif';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = THEME.c1;
+      ctx.fillText('— 数据存量路径 Φ_t', w - pad.r - 6, pad.t + 2);
+      ctx.fillStyle = THEME.c2;
+      ctx.fillText('█ 当期采购脉冲 φ_t', w - pad.r - 6, pad.t + 18);
+    }
+  }
+
+  function updateKPIsAndGuide() {
+    const hist = state.history;
+    const k = hist.length - 1;
+    const curr = hist[k];
+    const p = state.params;
+
+    document.getElementById('kpiStep').textContent = `k = ${k}`;
+    const badge = document.getElementById('kpiStatusBadge');
+    if (k === 0) {
+      badge.textContent = '初始猜值';
+      badge.className = 'badge';
+    } else if (curr.diff !== null && curr.diff < 1e-6) {
+      badge.textContent = '已收敛';
+      badge.className = 'badge badge-success';
+    } else {
+      badge.textContent = '迭代逼近中';
+      badge.className = 'badge badge-primary';
+    }
+
+    document.getElementById('kpiDiff').textContent = curr.diff === null ? '—' : curr.diff.toExponential(3);
+
+    if (k >= 2 && hist[k - 1].diff > 1e-12) {
+      const ratio = curr.diff / hist[k - 1].diff;
+      document.getElementById('kpiRatio').textContent = `${ratio.toFixed(4)} ≤ ${p.beta.toFixed(2)}`;
+    } else {
+      document.getElementById('kpiRatio').textContent = `理论上限 ≤ ${p.beta.toFixed(2)}`;
+    }
+
+    const phi = state.grid[state.probeIdx];
+    const phiNext = curr.phiNext[state.probeIdx];
+    const buyAmt = curr.buy[state.probeIdx];
+    const isCoast = curr.coast[state.probeIdx] === 1;
+    document.getElementById('kpiAction').textContent =
+      `Φ=${phi.toFixed(2)} → Φ'=${phiNext.toFixed(2)} (φ=${buyAmt.toFixed(2)})`;
+
+    const rTag = document.getElementById('kpiRegimeTag');
+    if (isCoast) {
+      rTag.textContent = p.Ffix > 0 ? '不作为区间 φ=0' : '不可逆约束 φ=0';
+      rTag.className = 'badge badge-warning';
+    } else if (phiNext >= PHI_MAX - 1e-6) {
+      rTag.textContent = '触及网格上界';
+      rTag.className = 'badge badge-error';
+    } else if (p.Ffix > 0) {
+      rTag.textContent = '(S,s) 跃迁采购';
+      rTag.className = 'badge badge-success';
+    } else {
+      rTag.textContent = '内点积极采购';
+      rTag.className = 'badge badge-success';
+    }
+
+    const preset = PRESETS[state.presetKey];
+    const diag = computeFocDiagnostics(p);
+    document.getElementById('guideTitle').textContent = preset.guideTitle;
+    document.getElementById('guideDiag').textContent =
+      `u_Φ = ${diag.uPhi.toFixed(4)} | ${diag.focRoot ? `FOC根 Φ̄ = ${diag.focRoot.toFixed(3)}` : '无内点 FOC 根'}`;
+    document.getElementById('guideBody').textContent = preset.guideDesc(diag);
+  }
+
+  function renderAll() {
+    updateKPIsAndGuide();
+    renderChart1();
+    renderChart2();
+    renderChart3();
+    renderChart4();
+  }
+
+  function syncControlsUI() {
+    const p = state.params;
+    document.getElementById('slBeta').value = p.beta.toFixed(2);
+    document.getElementById('valBeta').textContent = p.beta.toFixed(2);
+    document.getElementById('slDelta').value = p.delta.toFixed(2);
+    document.getElementById('valDelta').textContent = p.delta.toFixed(2);
+    document.getElementById('slQ').value = p.q.toFixed(2);
+    document.getElementById('valQ').textContent = p.q.toFixed(2);
+    document.getElementById('slFfix').value = p.Ffix.toFixed(2);
+    document.getElementById('valFfix').textContent = p.Ffix.toFixed(2);
+
+    const slProbe = document.getElementById('slProbe');
+    slProbe.max = String(p.N - 1);
+    slProbe.value = String(state.probeIdx);
+    document.getElementById('valProbe').textContent = state.grid[state.probeIdx].toFixed(2);
+    document.getElementById('valGridN').textContent = `${p.N} 点`;
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.className = btn.dataset.preset === state.presetKey ? 'btn btn-primary preset-btn' : 'btn preset-btn';
+    });
+
+    document.querySelectorAll('.gridn-btn').forEach((btn) => {
+      btn.className = Number(btn.dataset.n) === p.N ? 'mono gridn-btn active' : 'mono gridn-btn';
+    });
+
+    document.getElementById('tabPolNext').className = state.policyTab === 'next' ? 'seg-tab active' : 'seg-tab';
+    document.getElementById('tabPolBuy').className = state.policyTab === 'buy' ? 'seg-tab active' : 'seg-tab';
+    document.getElementById('tabConvErr').className = state.convTab === 'err' ? 'seg-tab active' : 'seg-tab';
+    document.getElementById('tabSimPath').className = state.convTab === 'sim' ? 'seg-tab active' : 'seg-tab';
+  }
+
+  function handleCanvasClick(ev, cv) {
+    if (!cv._ax) return;
+    const rect = cv.getBoundingClientRect();
+    const cx = ev.clientX - rect.left;
+    const phiClick = PHI_MIN + ((cx - cv._pad.l) / cv._ax.pw) * (PHI_MAX - PHI_MIN);
+    if (phiClick < PHI_MIN - 0.05 || phiClick > PHI_MAX + 0.05) return;
+    let bestIdx = 0, bestD = Infinity;
+    for (let i = 0; i < state.grid.length; i++) {
+      const d = Math.abs(state.grid[i] - phiClick);
+      if (d < bestD) { bestD = d; bestIdx = i; }
+    }
+    state.probeIdx = bestIdx;
+    syncControlsUI();
+    renderAll();
+  }
+
+  document.querySelectorAll('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.presetKey = btn.dataset.preset;
+      state.params = { ...PRESETS[state.presetKey] };
+      rebuildAll(false);
+    });
+  });
+
+  document.getElementById('btnResetDefaults').addEventListener('click', () => {
+    state.params = { ...PRESETS[state.presetKey] };
+    rebuildAll(false);
+  });
+
+  document.getElementById('btnStep1').addEventListener('click', stepSingle);
+  document.getElementById('btnStep5').addEventListener('click', () => advanceSteps(5));
+  document.getElementById('btnPlay').addEventListener('click', togglePlay);
+  document.getElementById('btnConverge').addEventListener('click', runToConvergence);
+  document.getElementById('btnResetV0').addEventListener('click', () => rebuildAll(true));
+
+  document.getElementById('initGuessSelect').addEventListener('change', (e) => {
+    state.initMode = e.target.value;
+    rebuildAll(true);
+  });
+
+  document.getElementById('chkShowLimit').addEventListener('change', (e) => {
+    state.showLimit = e.target.checked;
+    renderAll();
+  });
+
+  const bindSlider = (id, key) => {
+    document.getElementById(id).addEventListener('input', (e) => {
+      state.params[key] = parseFloat(e.target.value);
+      rebuildAll(true);
+    });
+  };
+  bindSlider('slBeta', 'beta');
+  bindSlider('slDelta', 'delta');
+  bindSlider('slQ', 'q');
+  bindSlider('slFfix', 'Ffix');
+
+  document.getElementById('slProbe').addEventListener('input', (e) => {
+    state.probeIdx = parseInt(e.target.value, 10);
+    syncControlsUI();
+    renderAll();
+  });
+
+  document.querySelectorAll('.gridn-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.params.N = parseInt(btn.dataset.n, 10);
+      rebuildAll(true);
+    });
+  });
+
+  document.getElementById('tabPolNext').addEventListener('click', () => {
+    state.policyTab = 'next'; syncControlsUI(); renderAll();
+  });
+  document.getElementById('tabPolBuy').addEventListener('click', () => {
+    state.policyTab = 'buy'; syncControlsUI(); renderAll();
+  });
+  document.getElementById('tabConvErr').addEventListener('click', () => {
+    state.convTab = 'err'; syncControlsUI(); renderAll();
+  });
+  document.getElementById('tabSimPath').addEventListener('click', () => {
+    state.convTab = 'sim'; syncControlsUI(); renderAll();
+  });
+
+  document.getElementById('cvValue').addEventListener('click', (e) => handleCanvasClick(e, e.currentTarget));
+  document.getElementById('cvPolicy').addEventListener('click', (e) => handleCanvasClick(e, e.currentTarget));
+
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(() => renderAll());
+    ro.observe(document.body);
+  } else {
+    window.addEventListener('resize', renderAll);
+  }
+
+  rebuildAll(false);
+  advanceSteps(3);
+})();
+</script>
+</body>
+</html>

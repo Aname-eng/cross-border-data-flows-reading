@@ -3,12 +3,30 @@ project:
   output-dir: _render
   render:
     - index.qmd
+    - extensions.qmd
 
 resources:
+  - assets/nankai-logo.png
   - assets/bounded-service.svg
+  - assets/extension-routes.svg
+  - assets/firm-profit-coasting.svg
+  - assets/paradigm-matrix.svg
   - assets/table2-intervals.svg
   - assets/theta-regimes.svg
   - assets/source/ccwz-calibration-table.png
+  - assets/source/ccwz-table1-calibration.png
+  - assets/source/ccwz-table2-intervals.png
+  - assets/source/ccwz-fig1-welfare-levels.png
+  - assets/source/ccwz-fig2-welfare-gains.png
+  - assets/source/ccwz-fig3-welfare-decomp.png
+  - assets/source/ccwz-fig4-asymmetric-gaps.png
+  - assets/source/ccwz-fig5-optimal-policy.png
+  - assets/source/ccwz-fig6-policy-welfare.png
+  - assets/source/ccwz-fig7-irf-productivity.png
+  - assets/source/ccwz-fig8-irf-privacy.png
+  - assets/source/ccwz-fig9-irf-datacost.png
+  - assets/source/ccwz-fig10-irf-asymmetric.png
+  - assets/source/ccwz-fig11-irf-depreciation.png
   - stage.js
 
 format:
@@ -19,7 +37,7 @@ format:
     title-slide: false
     width: 1280
     height: 720
-    margin: 0.025
+    margin: 0.02
     center: false
     controls: true
     controls-layout: edges
@@ -39,11 +57,10 @@ format:
     menu: false
     preview-links: auto
     scrollable: false
-    auto-stretch: true
+    auto-stretch: false
     pdf-separate-fragments: false
     html-math-method: mathjax
     include-after-body: includes/after-body.html
-    output-file: index.html
 
 execute:
   enabled: false

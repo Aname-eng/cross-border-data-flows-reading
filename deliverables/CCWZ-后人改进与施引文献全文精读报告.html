@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCWZ (2023/2025) 后人改进路线、施引文献精读与模型演进对比报告</title>
+<style>
+  :root {
+    --ink: #1e293b;
+    --muted: #475569;
+    --light: #64748b;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --primary: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --accent: #7c3aed;
+    --accent-soft: #f5f3ff;
+    --teal: #0f766e;
+    --teal-soft: #f0fdfa;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --red: #b91c1c;
+    --red-soft: #fef2f2;
+    --green: #15803d;
+    --green-soft: #f0fdf4;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.72;
+    font-size: 15px;
+  }
+  header.hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #0f766e 100%);
+    color: #fff;
+    padding: 36px 24px 28px;
+    border-bottom: 4px solid #38bdf8;
+  }
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  header.hero h1 {
+    margin: 0 0 10px;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  header.hero p.subtitle {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 14px;
+    max-width: 980px;
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .hero-badge {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.24);
+    color: #f8fafc;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+  }
+  nav.topnav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 6px rgba(15, 23, 42, 0.05);
+  }
+  nav.topnav .nav-inner {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  nav.topnav a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 6px;
+    transition: all 0.15s;
+  }
+  nav.topnav a:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  main { padding: 26px 0 60px; }
+  section.module {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 26px 28px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+  section.module h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    color: #0f172a;
+    border-left: 4px solid var(--primary);
+    padding-left: 12px;
+  }
+  section.module h3 {
+    margin: 22px 0 10px;
+    font-size: 16.5px;
+    color: #1e293b;
+  }
+  p.lead {
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+    gap: 16px;
+    margin-top: 14px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(430px, 1fr));
+    gap: 16px;
+    margin-top: 14px;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .card.blue { background: var(--primary-soft); border-color: #bfdbfe; }
+  .card.purple { background: var(--accent-soft); border-color: #ddd6fe; }
+  .card.teal { background: var(--teal-soft); border-color: #99f6e4; }
+  .card.amber { background: var(--amber-soft); border-color: #fde68a; }
+  .card.green { background: var(--green-soft); border-color: #bbf7d0; }
+  .card.red { background: var(--red-soft); border-color: #fecaca; }
+  .card h4 { margin: 0 0 8px; font-size: 15.5px; color: #0f172a; }
+  .card p, .card li { font-size: 13.8px; color: #334155; }
+  .tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .tag.blue { background: #dbeafe; color: #1e40af; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal { background: #ccfbf1; color: #115e59; }
+  .tag.amber { background: #fef3c7; color: #92400e; }
+  .tag.green { background: #dcfce7; color: #166534; }
+  .tag.red { background: #fee2e2; color: #991b1b; }
+  .tag.gray { background: #e2e8f0; color: #334155; }
+  .callout {
+    border-left: 4px solid var(--primary);
+    background: var(--primary-soft);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0;
+    font-size: 14px;
+    color: #1e293b;
+  }
+  .callout.warn {
+    border-left-color: var(--amber);
+    background: var(--amber-soft);
+  }
+  .callout.teal {
+    border-left-color: var(--teal);
+    background: var(--teal-soft);
+  }
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-top: 12px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.4px;
+  }
+  th, td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  tbody tr:hover { background: #f8fafc; }
+  td.yes { color: #15803d; font-weight: 600; }
+  td.no { color: #64748b; }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 12px 0;
+    padding: 12px 14px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .filter-bar input[type="search"] {
+    flex: 1 1 260px;
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 13.5px;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-btn {
+    padding: 6px 12px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    border-radius: 7px;
+    font-size: 12.8px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .filter-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .paper-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
+    gap: 16px;
+    margin-top: 12px;
+  }
+  .paper-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    background: #fff;
+  }
+  .paper-card h4 {
+    margin: 4px 0 6px;
+    font-size: 15.2px;
+    color: #0f172a;
+  }
+  .paper-meta {
+    font-size: 12.6px;
+    color: var(--light);
+    margin-bottom: 8px;
+  }
+  .paper-card ul { margin: 6px 0 0 18px; padding: 0; }
+  .paper-card li { font-size: 13.5px; color: #334155; margin-bottom: 5px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.3px; }
+  ul.compact { margin: 6px 0 0 18px; padding: 0; }
+  ul.compact li { margin-bottom: 5px; font-size: 13.8px; }
+  footer.license-note {
+    margin-top: 24px;
+    padding: 16px 20px;
+    background: #f1f5f9;
+    border-radius: 8px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  @media print {
+    nav.topnav, .filter-bar { display: none; }
+    section.module { break-inside: avoid; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <h1>CCWZ (2023/2025) 后人改进路线、施引文献精读与模型演进对比报告</h1>
+    <p class="subtitle">基准靶标：Qing Chang, Lin William Cong, Liyong Wang &amp; Longtian Zhang (2023 初稿 / 2025 年 3 月修订版), <em>Production, Trade, and Cross-Border Data Flows</em> (NBER Working Paper No. 31416)</p>
+    <div class="badge-row">
+      <span class="hero-badge">全景精读规模：30 篇独立全文论文（29 篇后 CCWZ 与施引研究 + 1 篇前置国际隐私贸易基准）</span>
+      <span class="hero-badge">语种与渠道：知网核心期刊 7 篇 + SSRN / ScienceDirect / Wiley / OECD / Cambridge / Bocconi / ETH / ANU</span>
+      <span class="hero-badge">覆盖 30 篇可获取全文；另列明 2 篇 SSRN 在审下架条目</span>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav">
+  <div class="nav-inner">
+    <a href="#sec-overview">1. 改进全景总览</a>
+    <a href="#sec-matrix">2. 硬伤修复与假设突破矩阵</a>
+    <a href="#sec-routes">3. 五条演进路线精读卡片</a>
+    <a href="#sec-table">4. 全部 30 篇文献交互对比总表</a>
+    <a href="#sec-handoff">5. 组会衔接、下架说明与完整台账</a>
+  </div>
+</nav>
+
+<main class="container">
+
+<!-- ==================== 模块 1 ==================== -->
+<section class="module" id="sec-overview">
+  <h2>1. 后 CCWZ 改进全景总览</h2>
+  <p class="lead">对 2023–2026 年引用及延续 CCWZ 的 29 篇独立后继全文（并对照 CCWZ 之前的国际隐私贸易基准 Chen, Hua &amp; Maskus 2021）逐页核读显示：后继研究保留了 CCWZ “原始数据—加工转化—非竞争性复用—跨境贸易政策均衡”的基本问题意识，但沿四条主线对其数学技术隐患和高度简化的两国二元基准进行了系统改造。</p>
+
+  <div class="grid-4">
+    <div class="card blue">
+      <span class="tag blue">路线一 · 技术闭合与作者自修</span>
+      <h4>解决凸发散与加成失真</h4>
+      <p>王永进等 (2024《经济研究》) 显式证明正利润有界不等式 0 &lt; (1 − <i>β</i>)<i>γ</i>(<i>σ</i> − 1) &lt; 1（Page 6）；王立勇、常清等 (2026《经济研究》) 将 CCWZ 迁入 Eaton–Kortum 完全竞争最低到岸价模型，消除嵌套 CES 五倍加成跳变；Dubus et al. (2026) 用自由进入 VES 改写曲率与协定方向。</p>
+    </div>
+    <div class="card teal">
+      <span class="tag teal">路线二 · 多国多行业结构扩容</span>
+      <h4>突破两国两部门限制</h4>
+      <p>王永进等 (2024/2025) 从三国拓展至 38 国 44 行业，识别区域协定对非成员的“以邻为壑”与“正向溢出”分化；王立勇等 (2026) 写成 <i>N</i> 国 EK 一般均衡；王小琳等 (2026) 与 OECD–WTO (2025) 分别落到 49 经济体×24 部门与 20 区域×14 部门全球 CGE。</p>
+    </div>
+    <div class="card purple">
+      <span class="tag purple">路线三 · 机制重塑与摩擦拓展</span>
+      <h4>重写隐私成本与金融/空间</h4>
+      <p>Zhang (2025) 用工具性时间成本（DPP）取代外生隐私负效用；Xie &amp; Zhang (2024/2026) 与 Chang, Wu &amp; Zhang (2024) 引入生产者数据与自然数据；SSRN 6448667 引入 BGG 金融加速器；SSRN 7124186 构建“东数西算”动态量化空间均衡；Sun (2026) 证明知情同意优于禁售。</p>
+    </div>
+    <div class="card amber">
+      <span class="tag amber">路线四 · 多维实证因果落地</span>
+      <h4>从纯模拟迈向大样本识别</h4>
+      <p>王立勇等 (2026) 用 119 国面板与海底光缆 IV 验证增长效应；严兵、王云开 (2026《经济研究》) 揭示中国监管引致上游海外外移、下游回流；Gao et al. (2025) 识别“AI 主权”采纳分化；Quan (2023/2025)、陈颖等 (2025)、Ferracane et al. (2026)、Ciampa (2026) 补全应用/海缆/规则谱证据。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 模块 2 ==================== -->
+<section class="module" id="sec-matrix">
+  <h2>2. CCWZ 结构硬伤与简化假设 vs 后人改写路径对照矩阵</h2>
+  <p class="lead">下表逐一对齐 CCWZ (NBER w31416) 原文存在的四项数学结构隐患及五项建模简化边界，标明 2024–2026 年后继文献各自采取的具体修正或绕开方法（全部页码出自各原文页面）。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>CCWZ 原模型限制或技术隐患</th>
+          <th>原模型具体表现</th>
+          <th>后人文献采用的修复或绕开策略</th>
+          <th>代表文献与精确出处</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>隐患 1：单企业动态凸发散</strong><br>(<i>θ</i> = <i>αξ</i>(<i>e</i> − 1) &gt; 1)</td>
+          <td>无上界幂函数 <i>Φ</i><sup><i>ξ</i></sup> 配线性无限采购，使稳态系利润极小点且封闭净利润为负（−17.85%）</td>
+          <td>① 改用工业数据外部规模与严格正利润不等式；② 行业层外部规模经济，单企业按边际成本均衡采购；③ 人力资本/R&amp;D 规模报酬不变（CRS）边界与有界资本份额（含负人口增长界）；④ 垄断竞争固定/可变弹性自由进入均衡</td>
+          <td>王永进等 (2024《经济研究》, Page 6: 0 &lt; (1 − <i>β</i>)<i>γ</i>(<i>σ</i> − 1) &lt; 1)；王永进等 (2025《金融研究》, Page 8–10)；Chang, Wu &amp; Zhang (2024, Page 47–49: <i>ζ</i> &lt; 1 − 2<i>θ</i>)；Chang, Cong, Fang &amp; Zhang (2025, Page 23: <i>θ</i> ≤ 0.3)；Xie &amp; Zhang (2026 SJE, Page 34: 1 − <i>α</i><sub><i>y</i></sub><i>ξ</i> − <i>ζ</i> &gt; 0)；Mao, Sun &amp; Zeng (2026, Page 11)；Dubus et al. (2026, Page 19–24)</td>
+        </tr>
+        <tr>
+          <td><strong>隐患 2：开放嵌套 CES 加成跳变</strong><br>(<i>ρ</i> = 21 丢弃，净加成 5% → 25%)</td>
+          <td>求导前提前代入对称价格 <i>P</i><sub><i>i</i>,<i>t</i></sub> = 1 抹去品种弹性，开放下垄断扭曲放大为 5 倍</td>
+          <td>① 采用 Eaton–Kortum 完全竞争最低到岸价，不存在垄断加成跳变；② 显式区分行业层与品种层弹性并设相等（<i>ρ</i> = <i>θ</i> = 5）或单层 Dixit–Stiglitz；③ 用自由进入 VES 显式内生化曲率变加成</td>
+          <td>王立勇等 (2026《经济研究》, Page 5–6)；SSRN 7124186 (2026, Page 19)；Dubus et al. (2026, Page 5, 19–24)；Mao, Sun &amp; Zeng (2026, Page 26–32)</td>
+        </tr>
+        <tr>
+          <td><strong>隐患 3：壁垒楔子宏观漏出</strong><br>(CA<sub><i>H</i></sub> + CA<sub><i>F</i></sub> = −Δ<sub>leak</sub> &lt; 0)</td>
+          <td><i>d</i><sub><i>P</i></sub>, <i>d</i><sub><i>D</i></sub> 既未返还家庭也未作为冰山成本消耗，引致 Figure 5(b) 零壁垒角点偏置</td>
+          <td>① 假定数据跨境无类比冰山成本，仅保留标准商品贸易冰山成本 <i>d</i><sub><i>ij</i></sub>；② 用物理服务器合规配额与固定合规/存储成本显式消耗真实资源；③ CGE 中拆分 50% 可变冰山成本与 50% 固定运营成本并闭合全球贸易平衡</td>
+          <td>王立勇等 (2026《经济研究》, Page 6 脚注①)；Kässi &amp; Lehdonvirta (2026, Page 13)；OECD &amp; WTO (2025, Page 28, 49)；王小琳等 (2026, Page 17)</td>
+        </tr>
+        <tr>
+          <td><strong>隐患 4：不对称单位权重风险分担</strong><br>((<i>C</i><sup>*</sup>/<i>C</i>)<sup>−<i>σ</i></sup> = <i>P</i><sup>*</sup>)</td>
+          <td>在无完备证券市场下暗含高 <i>ξ</i> 国向低 <i>ξ</i> 国永久消费净转移</td>
+          <td>① 采用标准多国逐期贸易平衡或带央行/财政转移的国内区域收支平衡方程；② 静态无证券跨国模型直接通过贸易逆差等于零闭合</td>
+          <td>王永进等 (2024, Page 4–7)；王立勇等 (2026《经济研究》, Page 5–6)；陈刚等 (2026, Page 11 式 47)；SSRN 7124186 (2026, Eq. 34–36)</td>
+        </tr>
+        <tr>
+          <td><strong>简化 5：两国两部门单维架构</strong></td>
+          <td>无法讨论区域协议第三方外溢、产业链关联或全球分配差异</td>
+          <td>扩展为三国博弈、<i>N</i> 国 EK 一般均衡、38 国 44 行业或 49 国 24 部门投入产出网络，以及东西部统一市场空间均衡</td>
+          <td>王永进等 (2024, Page 4；2025, Page 8)；王立勇等 (2026《经济研究》, Page 5–8)；王小琳等 (2026, Page 17)；OECD &amp; WTO (2025, Page 62–63)；SSRN 7124186 (2026, Page 10–18)</td>
+        </tr>
+        <tr>
+          <td><strong>简化 6：二元政策开关 𝕀 ∈ {0, 1}</strong></td>
+          <td>只有“完全禁止”与“仅加固定门槛成本”的粗糙对照</td>
+          <td>构建 0–9 十级法律监管连续谱、50 项条款广度/深度指标、四档本地化与 12 支柱 65 指标（DTID）以及连续开放度与“保障换信任（WTP）”权衡</td>
+          <td>陈颖等 (2025, Page 4, 10–12)；Ferracane et al. (2026, Page 7–10, 19–21)；OECD &amp; WTO (2025, Page 17–33)；Dubus et al. (2026, Page 19)；Sun (2026, Page 1, 30)</td>
+        </tr>
+        <tr>
+          <td><strong>简化 7：消费单源与“内在隐私负效用”</strong></td>
+          <td>假定原始数据仅出自消费副产品，且不耗费现实生产时间即可供给</td>
+          <td>① 改用“工具性数字隐私保护时间成本（DPP）”替换内在负效用；② 引入生产者工业数据（IIoT）与自然/AI 合成数据及跨类型 CES；③ 结合内生生育率（突破“空星球”陷阱）与个体消费绑定隐私乘数</td>
+          <td>Zhang (2025, Page 2, 4–5)；Chang, Wu &amp; Zhang (2024, Page 11–18)；Chang, Cong, Fang &amp; Zhang (2025, Page 14–20)；Xie &amp; Zhang (2026 SJE, Page 1–13, 28–29)；Mao, Sun &amp; Zeng (2026, Page 6–7)</td>
+        </tr>
+        <tr>
+          <td><strong>简化 8：代表性无金融摩擦企业</strong></td>
+          <td>无法分析模型融资条件、模型采纳主权分化与数据入表</td>
+          <td>引入数据密集度异质企业、BGG 金融加速器溢价与数据资产入表抵押；追踪生成式 AI 模型主权风险隔离</td>
+          <td>SSRN 6448667 (Page 13–26, 35–40)；Gao et al. (2025, Page 11–26)</td>
+        </tr>
+        <tr>
+          <td><strong>简化 9：缺乏微观/跨国因果实证检验</strong></td>
+          <td>依赖参数数值校准演示机理，缺少真实数据与政策冲击检验</td>
+          <td>打通 119 国带宽/光缆 IV、203 国十级监管强度面板、中国 30 省数据要素成本法测度（含双门槛）、A 股 3.18 万条 FactSet 供应链 DID、4,883 个应用与美企分部财报、158 国数据中心选址与海缆 PPML</td>
+          <td>王立勇等 (2026《经济研究》, Page 9–17)；严兵、王云开 (2026《经济研究》, Page 8–20)；Chu, Chen &amp; Yang (2025, Page 6–15)；Quan (2023/2025, Page 8–33)；陈颖等 (2025, Page 9–14)；Ciampa (2026, Page 14–36)；Kässi &amp; Lehdonvirta (2026)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== 模块 3 ==================== -->
+<section class="module" id="sec-routes">
+  <h2>3. 五条演进路线全文精读卡片（精确页码出处）</h2>
+  <p class="lead">按学术谱系分组整理 22 篇核心全文精读卡片（含前置国际隐私贸易基准），并与其余 8 篇相关后期文献交叉对照，共构成 30 篇独立文献全景。</p>
+
+  <h3>3.1 路线 A：CCWZ 作者团队及其直接理论扩展</h3>
+  <div class="paper-grid">
+    <div class="paper-card">
+      <span class="tag blue">直接引用 CCWZ · CNKI 全文</span>
+      <h4>1. 王立勇、常清、黄京磊、张龙天 (2026《经济研究》第 2 期)</h4>
+      <div class="paper-meta">《数据跨境流动与经济增长：理论框架与经验证据》 | 第 119–141 页（23 页）</div>
+      <ul>
+        <li><strong>与 CCWZ 关联（Page 2–3, 21）</strong>：由 CCWZ 三位作者直接推动。指出 Chang et al. (2023) 与王永进等 (2024) 受限于两/三国模型，提出“双重非竞争性”（本地非竞争 + 国际非竞争）并将其嵌入 Eaton–Kortum 多国多部门一般均衡。</li>
+        <li><strong>理论改进（Page 4–9）</strong>：设 <i>N</i> 国最终品对连续统中间品在全球按 EK 最低到岸价采购，出口概率 <i>π</i><sub><i>ij</i></sub> 含技术水平 <i>T</i><sub><i>i</i></sub> 与商品贸易成本 <i>d</i><sub><i>ij</i></sub>；数据中介沿用 CCWZ 两阶段加工 <i>φ</i><sub><i>ij</i></sub> = <i>B</i><sub><i>i</i></sub> <i>D</i><sub><i>i</i></sub><sup><i>γ</i></sup> <i>l</i><sub><i>ij</i></sub><sup>1 − <i>γ</i></sup>，跨国工作数据经连续 CES 合成为 <i>Φ</i><sub><i>i</i></sub> 并假定数据流无“冰山成本”（Page 6 脚注①），消除 CCWZ 加成跳变与壁垒漏出。</li>
+        <li><strong>实证与定量发现（Page 11–17）</strong>：以 119 国 2010–2022 年面板验证，国际带宽对实际人均 GDP 系数为 3.699<sup>***</sup>（N=957）；可交付服务出口与进口系数分别为 1.607<sup>***</sup> 与 2.395<sup>***</sup>（进口带动更强）；以 TeleGeography 海底光缆作 IV 得 3.749<sup>**</sup>（F=23.581）；×技术水平正显著（0.115<sup>***</sup>）、×贸易成本负显著（−0.231<sup>***</sup>），且数据流动显著抬高非劳动力要素收入份额（0.157<sup>***</sup>）。</li>
+      </ul>
+    </div>
+
+    <div class="paper-card">
+      <span class="tag blue">直接引用 CCWZ · SSRN 4248918</span>
+      <h4>2. Chang, Wu &amp; Zhang (2024, SSRN Working Paper)</h4>
+      <div class="paper-meta"><em>Endogenous Growth and Human Capital Accumulation in a Data Economy</em> | 69 页</div>
+      <ul>
+        <li><strong>与 CCWZ 关联（Page 7, 19, 41）</strong>：常清、张龙天与武孟涛合作，明确指出自身探索单国封闭内生增长互补 CCWZ 的国际贸易视角（Page 7），同时主动舍弃中间品垄断定价改用完全竞争引擎（Page 19）。</li>
+        <li><strong>模型核心改进（Page 11–26, 47–49）</strong>：构建人力资本积累驱动 <i>ḣ</i> = <i>h</i><sup><i>ζ</i></sup> <i>d</i><sub><i>p</i></sub><sup><i>θ</i></sup> <i>u</i><sup>1 − <i>θ</i></sup> <i>L</i> − <i>nh</i> 的动态模型，并对比<strong>生产者数据（IIoT）</strong>与<strong>消费者数据</strong>。证明 BGP 存在且无凸发散的严格边界为 0 &lt; <i>ζ</i> &lt; 1 − 2<i>θ</i>（Page 47–49），且分散均衡与社会计划者完全重合（Page 24）。</li>
+        <li><strong>定量与转移动态（Page 10, 21–38）</strong>：65 国面板显示数字增加值对人均产出与人力资本分别有 0.318<sup>***</sup> 与 0.022<sup>**</sup> 关联；生产者数据 BGP 增速 <i>g</i><sub><i>P</i></sub><sup>*</sup> = <i>n</i>/(1 − <i>ζ</i> − 2<i>θ</i>) 高于消费者数据；通过逆向打靶法求解四维微分系统转移动态，发现数据重要度 <i>θ</i> 过高触发“自吸收效应”挤出教育劳动，去趋势人力资本在 <i>θ</i> ≈ 0.15 处达峰。</li>
+      </ul>
+    </div>
+
+    <div class="paper-card">
+      <span class="tag blue">直接引用 CCWZ · CNKI 全文</span>
+      <h4>3. 王永进、谢芳、王文斌 (2024《经济研究》第 9 期)</h4>
+      <div class="paper-meta">《跨境数据流动政策的福利效应：制约因素与跨国协调》 | 第 99–117 页（19 页）</div>
+      <ul>
+        <li><strong>与 CCWZ 关联（Page 1, 3, 18）</strong>：作者称 CCWZ 为直接前置文献，并将 CCWZ 的商业数据外部中间商改为<strong>工业数据企业自加工</strong>（<i>φ</i><sub><i>i</i></sub> = <i>B</i><sub><i>i</i></sub> <i>D</i><sub><i>i</i></sub><sup><i>β</i></sup> (<i>l</i><sub><i>i</i></sub><sup><i>D</i></sup>)<sup>1 − <i>β</i></sup>），用 Krugman–Chaney 垄断竞争捕捉规模报酬递增，拓展为三国（C, E, U）模型。</li>
+        <li><strong>解决技术隐患（Page 5–6）</strong>：采用固定加成 <i>σ</i>/(<i>σ</i> − 1) 回避五倍加成跳变，并给出保证企业正利润的显式边界条件 0 &lt; (1 − <i>β</i>)<i>γ</i>(<i>σ</i> − 1) &lt; 1（Page 6）。</li>
+        <li><strong>核心量化结果（Page 7–16）</strong>：揭示产业数字化深度 <i>γ</i> 决定区域协定外溢方向（低 <i>γ</i> 时“以邻为壑”、高 <i>γ</i> 时正向溢出）；E、U 禁流下 C 单边开放在 <i>γ</i> = 0.1 时使 C 福利降 0.13%、U 升 2.95%，而 <i>γ</i> = 0.5 时分别升 5.29% 与 22.9%；若 E、U 随后跟进开放，C 与 U 福利进一步再增 36.02% 与 17.34%，证明多边政策互补性。</li>
+      </ul>
+    </div>
+
+    <div class="paper-card">
+      <span class="tag blue">直接引用 CCWZ · CNKI 全文</span>
+      <h4>4. 王立勇、常清、张龙天、黄京磊 (2026《中央财经大学学报》第 7 期)</h4>
+      <div class="paper-meta">《数据跨境流动的经济效应和治理》 | 第 5–15 页（15 页）</div>
+      <ul>
+        <li><strong>谱系定位（Page 3, 5）</strong>：在综述国内研究与跨境数据流动理论演进时，将 Jones &amp; Tonetti (2020) 界定为“横向非竞争性”、Cong 等 (2021, 2022) 界定为“纵向非竞争性”，将 Chang 等 (2023) 与王立勇等 (2026《经济研究》) 定位为“国际非竞争性”。</li>
+        <li><strong>指出下一步突破方向（Page 7–12）</strong>：梳理美式（内外有别）、欧式（GDPR 充分性认定）与中俄印规制规则及 6 项主要协定（Page 9 表 1），明确指出后继研究须建立微宏观“数据收益 vs 隐私安全外溢”统一权衡框架、采用 API 调用与云数据中心及 LLM 训练数据等超越宽带的真实流量测度，并量化中国出境安全评估规则的合规代价。</li>
+      </ul>
+    </div>
+
+    <div class="paper-card">
+      <span class="tag blue">直接引用 CCWZ · SSRN 5062219</span>
+      <h4>5. Chang, Cong, Fang &amp; Zhang (2025, SSRN 5062219)</h4>
+      <div class="paper-meta"><em>Data Economy to the Rescue of Our Empty Planet?</em> | 59 页</div>
+      <ul>
+        <li><strong>与 CCWZ 关联（Page 20, 35）</strong>：由 CCWZ 三位作者与方汉明合作，引用 CCWZ 说明数据在企业、时间与跨国层面的非竞争性，并新增<strong>跨家庭人力资本积累的非竞争性</strong>（Eq. 14）；封闭单国竞争模型设 <i>θ</i> ≤ (1 − <i>ζ</i>)/(<i>σ</i><sub><i>P</i></sub> + <i>σ</i><sub><i>D</i></sub>) = 0.3（Page 23）以保证 BGP 指数 <i>Γ</i> 有限收敛、规避凸发散，同时因工资计入数据边际贡献使厂商净利润 <i>π</i><sub><i>t</i></sub> = −<i>p</i><sub><i>D</i>,<i>t</i></sub><i>D</i><sub><i>t</i></sub> &lt; 0，由家庭收入转移闭合（Page 45–47）。</li>
+        <li><strong>人口负增长“空星球”机制（Page 1, 13–32, 52）</strong>：将无隐私成本的生产者数据 <i>D</i><sub><i>t</i></sub> 嵌入 Jones (2022) 内生生育率模型：人口扩张通过中介出清 <i>p</i><sub><i>b</i>,<i>D</i>,<i>t</i></sub> = <i>p</i><sub><i>D</i>,<i>t</i></sub><i>L</i><sub><i>t</i></sub> 摊薄人均用数成本、抬高人力资本回报进而释放育儿时间；在基准校准（<i>θ</i> = 0.2）下，最优配置的低稳态人口增速降至 −0.80%（低于竞争均衡 −0.41%）且呈局部不稳定，而高稳态 <i>n</i><sup>*</sup> = +1.46%、<i>g</i><sub><i>y</i></sub><sup>*</sup> = +1.46% 呈鞍点稳定，故切换到计划者最优配置无需额外扭曲性生育补贴即可自发收拢向高增长“扩张宇宙”路径。</li>
+      </ul>
+    </div>
+
+    <div class="paper-card">
+      <span class="tag blue">直接引用 CCWZ · SJE 2026 正式发表版</span>
+      <h4>6. Xie &amp; Zhang (2026, Scandinavian Journal of Economics)</h4>
+      <div class="paper-meta"><em>From consumption to production: a generalized model of growth for the data economy</em> | 49 页 · DOI: 10.1111/sjoe.70056</div>
+      <ul>
+        <li><strong>与 CCWZ 关联及定稿增量（Page 2 注 1, 5, 48）</strong>：在 2024 年预印本基础上，2026 SJE 正式版新增指出无关个人隐私的生产者数据可以在跨境数据流动中成为主导数据类型（Page 2 注 1），把<strong>消费数据、生产者数据与自然/AI 合成数据</strong>的三元 CES 复合器前置为模型主干（Page 6–20），以自由进入 R&amp;D 前沿配合 1 − <i>α</i><sub><i>y</i></sub><i>ξ</i> − <i>ζ</i> &gt; 0（Page 34）彻底规避单企业凸发散并维持固定中间品加成。</li>
+        <li><strong>替代弹性区间与新定量检验（Page 27–29, 34, 37–46）</strong>：给出三类数据增速逆转精确条件（含 AI 算法效率 <i>g</i><sub><i>A</i></sub>），证明 <i>ε</i> &gt; 1 时经济跃迁至生产者数据主导的高增长体制（基准 <i>g</i><sup>*</sup> = 0.20 vs <i>ε</i> &lt; 1 时 <i>g</i><sup>*</sup> ≈ 0.0182）；新增 §4.3 比较静态显示 0 &lt; <i>ε</i> &lt; 1 时隐私成本 <i>σ</i> 上升反推高增速而 <i>ε</i> &gt; 1 时完全不敏感（Page 37–40）；新增 §4.6 逆向打靶过渡动态显示 <i>ε</i> = 2 因有效溢出高（<i>ζ</i> + <i>α</i><sub><i>y</i></sub><i>ξ</i> = 0.9）而收敛较缓（半衰期约 34 期 vs <i>ε</i> = 0.5 的 21 期，Page 44–46）。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>3.2 路线 B：国际多国多部门 CGE、数字贸易理论图谱与跨国隐私前置基准</h3>
+  <div class="paper-grid">
+    <div class="paper-card">
+      <span class="tag blue">直接引用 CCWZ · Wiley CWE 2025</span>
+      <h4>7. Wang &amp; Wang (2025, China &amp; World Economy)</h4>
+      <div class="paper-meta"><em>Trade Theories in the Digital Age</em> | Vol. 33(2), pp. 1–40 · DOI: 10.1111/cwe.12581</div>
+      <ul>
+        <li><strong>对 CCWZ 与团队后继的理论定位（Page 4, 24–31）</strong>：构建“核心（大数据/内容）—基础设施（软硬件）—外围（电商/数字化）”三层数字贸易理论图谱，把 CCWZ (<em>Chang et al., 2023</em>) 定位为跨境数据流动一般均衡首个基准模型（Page 29–30），同时归纳数据的局部规模报酬递增（local IRS）、双向外部性等属性（Page 25–29）。</li>
+        <li><strong>算力鸿沟与中介市场结构补充（Page 29–31）</strong>：在对照 CCWZ 后，综述王永进合作团队的 <em>Wang et al. (2024a)</em>（引入<strong>数据中介垄断 vs 垄断竞争</strong>与<strong>算力鸿沟</strong>：原始数据跨境优于禁流，数据中介垄断国征收更高最优/纳什关税，提升数据算力正溢出他国并提高自身关税议价权）与 <em>Wang et al. (2024b)</em>（2024《经济研究》三国模型）。同时汇总寡头混合竞争、自动化要素逆转与双边系统产品过度关税传导等前瞻研究议程（Page 8–24, 31–32）。</li>
+      </ul>
+    </div>
+
+    <div class="paper-card">
+      <span class="tag gray">CCWZ 前置国际隐私贸易基准 · ScienceDirect JIE</span>
+      <h4>8. Chen, Hua &amp; Maskus (2021, Journal of International Economics)</h4>
+      <div class="paper-meta"><em>International protection of consumer data</em> | Vol. 132, 103517（21 页）</div>
+      <ul>
+        <li><strong>前置基准视角（Page 1–15）</strong>：发表于 CCWZ 之前（2021 年），从微观产业组织—贸易博弈切入跨国消费者隐私保护：母国跨国垄断企业在两国售货并按凹函数 <i>r</i>(<i>x</i>) 变现消费数据，企业承诺透明度为 <i>θ</i> ∈ [0, 1]，外国比本国更关注隐私（<i>τ</i> &gt; 1）。</li>
+        <li><strong>与 CCWZ 互补的核心结论（Page 6–14）</strong>：价格对数据收入的替代率 <i>ρ</i><sub><i>r</i></sub><sup><i>j</i></sup> 由需求曲率 <i>m</i>''(<i>u</i>) 决定——当 <i>m</i>''(<i>u</i>) &lt; 0 时提高透明度反在 <i>θ</i> ≥ 1 − <i>x</i><sup><i>o</i></sup> 后损害全球福利（Proposition 2, Page 9–10）；单边非合作规制下高隐私敏感国上限 <i>σ</i><sub><i>F</i></sub><sup>*</sup> 绑定全球（Proposition 3, Page 11–12）且诱发跨国企业支付固定成本 <i>k</i> 进行过度数据本地化（<i>k</i><sub>2</sub> &gt; <i>k</i><sub>1</sub>，Proposition 4, Page 14）；数值算例 4 显示国际协调相对单边规制可提高全球福利 23%（Page 12）。</li>
+      </ul>
+    </div>
+
+    <div class="paper-card">
+      <span class="tag teal">全球多区域 CGE · 开放全文</span>
+      <h4>9. OECD &amp; WTO (2025, 8 月修订版)</h4>
+      <div class="paper-meta"><em>Economic Implications of Data Regulation: Balancing Openness and Trust</em> | 64 页</div>
+      <ul>
+        <li><strong>方法升级（Page 17–30, 54–63）</strong>：联合 85 份跨国企业问卷（数据管理平均占总成本 11%）、OECD TiVA + DSTRI 引力估计（全样本 Border × DSTRI = −8.964<sup>***</sup>，数字可交付服务 −13.28<sup>***</sup>）与含 Melitz 异质企业的 WTO Global Trade Model（GTAP v11，20 区域 × 14 部门，拆分出独立“数据管理/ICT”中间部门）。</li>
+        <li><strong>双向权衡建模（Page 20–24, 32）</strong>：显式同时刻画合规带来的 50% 可变 + 50% 固定贸易成本，与数据保护保障提升消费者支付意愿（WTP +12.5%–13.5%）的信任红利；仅本地存储使管理成本升 16%，叠加禁流升 55%。</li>
+        <li><strong>情景测算（Page 9–10, 30–38）</strong>：完全无监管虽降贸易成本但破坏信任（WTP −3.35%），导致全球出口降 2.12%、实际 GDP 降 0.91%；推动各国向附保障的开放基准趋同（Moving to the middle）使全球出口增 3.60%、实际 GDP 增 1.77%（低收入国增幅约 5%）；全球个案审批危机与全面本地化禁流分别令全球实际 GDP 下挫 4.53% 与 4.63%。</li>
+      </ul>
+    </div>
+
+    <div class="paper-card">
+      <span class="tag teal">TAPED 规则 + SEM + CGE · CNKI 全文</span>
+      <h4>10. 王小琳、张素、宋中炜、夏炎、杨翠红 (2026《计量经济学报》)</h4>
+      <div class="paper-meta">《数字贸易规则升级的福利效应及其跨国分配差异: 基于全球一般均衡模型的测算》 | 43 页</div>
+      <ul>
+        <li><strong>理论与数据融合（Page 14–19, 30–35）</strong>：基于 2023 版 TAPED 编码 4 维度 50 项条款构造规则广度与深度，再以 59,018 家 BVD–Osiris 全球企业估算 OP–TFP 并通过 SEM 测算规则升级经由直接渠道与 GVC 前/后向参与度传导的弹性（广度与深度直接系数分别为 0.0490<sup>***</sup> 与 0.0430<sup>***</sup>，Page 18 表 4），嵌入 49 经济体×24 部门 CAS–RED 全球 CGE（嵌套中国省际 MRIO）。</li>
+        <li><strong>政策反事实测算（Page 19–23, 36–41）</strong>：将 RCEP 数字条款广度与深度升级至 CPTPP 水平后，2022 年全球加权福利在直接渠道分别提升 0.1681% 与 0.1756%，中国实际 GDP 分别增长 0.7170% 与 0.7482%、福利增 0.6421% 与 0.6704%；而部分非 RCEP 成员出现负外部性溢出。与 CCWZ 相比实现了从规则条文到全球多国投入产出网络的实证锚定。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>3.3 路线 C：理论机制重写（工具性隐私、非位似 VES、BGG 金融加速器与统一空间市场）</h3>
+  <div class="paper-grid">
+    <div class="paper-card">
+      <span class="tag purple">直接引用 CCWZ · SSRN 5990515</span>
+      <h4>11. Zhang (2025, University of Auckland)</h4>
+      <div class="paper-meta"><em>Time Cost of Digital Privacy Protection and Data-Driven Innovation</em> | 26 页</div>
+      <ul>
+        <li><strong>直接批判并改写 CCWZ 隐私设定（Page 2, 4–5）</strong>：点名指出 CCWZ (2025) 等“内在隐私观”把隐私当作偏好中的抽象负效用，假定数据供给边际经济成本为零。Zhang 改为<strong>工具性隐私保护时间成本（DPP）</strong>：家庭出售消费副产品数据 <i>d</i><sub><i>t</i></sub> ≤ <i>κc</i><sub><i>t</i></sub> 需消耗时间 <i>d</i><sub><i>t</i></sub>/(<i>ηZ</i><sub><i>t</i></sub>)，无套利给出完美弹性数据价格 <i>p</i><sub><i>s</i>,<i>t</i></sub> = <i>w</i><sub><i>t</i></sub>/(<i>ηZ</i><sub><i>t</i></sub>)（Eq. 3），中介以 <i>p</i><sub><i>b</i>,<i>t</i></sub> = <i>p</i><sub><i>s</i>,<i>t</i></sub>/<i>N</i> 售予 <i>N</i> 个熊彼特创新者，有效研发时间线性决定增长率（Eq. 18）。</li>
+        <li><strong>内生化数字素养与平台安全博弈（Page 11–21）</strong>：发现市场随 DPP 效率 <i>η</i> 所处区间不同，会由“过度创新”（商业窃取主导）反转为“创新不足”，可用最优专利宽度或比例税/补贴 <i>τ</i><sup>*</sup> 纠偏；进一步内生化家庭数字素养投入 <i>R</i><sub><i>H</i></sub> 与平台数据安全努力 <i>R</i><sub><i>I</i></sub>，证明两者存在<strong>策略替代性</strong>（平台提高安全效率会挤出家庭隐私防范投入，Page 19–20）。</li>
+      </ul>
+    </div>
+
+    <div class="paper-card">
+      <span class="tag purple">直接引用 CCWZ · SSRN 5861683</span>
+      <h4>12. Zeng, Sun &amp; Mao / Mao, Sun &amp; Zeng (2026, SSRN 5861683)</h4>
+      <div class="paper-meta"><em>Data as a Production Factor with Market Expansion: Welfare and Distortions</em> | 44 页</div>
+      <ul>
+        <li><strong>与 CCWZ 关联与结构绕开（Page 3 脚注 1, 6–11, 26–32）</strong>：将 CCWZ 列为国内扭曲影响贸易收益的研究参照，采用单层垄断竞争自由进入与非位似加性可分偏好 <i>u</i>(<i>x</i>) = <i>x</i><sup><i>ρ</i></sup> − <i>κx</i>（并扩展至一般 VES 效用，Page 26–30），正利润正则条件 1 − <i>χ</i> − <i>γχ</i> &gt; 0 消除发散问题，内生可变加成随市场规模 <i>L</i> 连续变化。</li>
+        <li><strong>新扭曲识别（Page 12–25, 32）</strong>：将隐私直接绑定单个品种消费 <i>x</i><sub><i>i</i></sub>，在传统“占取效应”和“商业窃取效应”外分离出第三项<strong>数据降本扭曲效应</strong>；证明大市场规模下经济增速渐近阶 <i>O</i>(<i>L</i><sup>1 − <i>ρ</i> + <i>χ</i>/(1 − <i>χ</i> − <i>γχ</i>)</sup>) 严格高于无数据经济，当个性化收益精准抵消非竞争降本扭曲（中性临界点 <i>κ</i><sub>0</sub> &lt; 0，Eq. 30）或采用有界边际效用 VES 偏好时，大市场极限下分散均衡收敛于社会最优（Page 30–31）。</li>
+      </ul>
+    </div>
+
+    <div class="paper-card">
+      <span class="tag purple">直接引用 CCWZ · SSRN 6448667</span>
+      <h4>13. SSRN Preprint 6448667 (Scholar 题录 Ma &amp; Wang 2026，正文匿名双盲稿)</h4>
+      <div class="paper-meta"><em>Who Controls the Data, Who Controls the Money? Corporate Financing in the AI Era</em> | 49 页</div>
+      <ul>
+        <li><strong>与 CCWZ 关联（Page 2, 45）</strong>：借用 CCWZ 家庭供原数—研发转工作数据的两步结构，将同质无摩擦企业拓展为<strong>数据密集型（<i>d</i>）与非数据密集型（<i>n</i>）异质企业 + BGG 金融加速器 DSGE</strong>，并以 2016–2024 年中国 A 股 31,819 条公司观测实证（OLS −0.0032<sup>**</sup>、邮电 IV −0.0030<sup>**</sup>）确认 AI 采纳仅显著缓解数据密集型企业融资约束（Page 8–12）。</li>
+        <li><strong>金融摩擦与数据政策非对称效应（Page 26–40）</strong>：贝叶斯估计杠杆溢价弹性后模拟显示：AI 冲击改善数据密集型企业净值并压低其溢价，同时因原数涨价轻微挤出非数据密集型企业；允许工作数据入表作抵押（<i>κ</i><sub><i>φ</i></sub> = 0.1）会扩大两类企业融资差距；在 20% 税率下，相较家庭售数税与企业用数税，<strong>企业产数税</strong>重点打击数据密集型企业融资条件（Page 36–40）。</li>
+      </ul>
+    </div>
+
+    <div class="paper-card">
+      <span class="tag purple">直接引用 CCWZ · SSRN 7124186</span>
+      <h4>14. SSRN Preprint 7124186 (Scholar 题录 Lin &amp; Mao 2026，正文匿名双盲稿)</h4>
+      <div class="paper-meta"><em>Data Nonrivalry and Growth Potential in a Unified Market</em> | 36 页</div>
+      <ul>
+        <li><strong>与 CCWZ 关联与突破（Page 4, 14, 30）</strong>：直接引用 CCWZ (2023) 构建首个显式包含数据非竞争性的两地区动态量化空间均衡（QSE），涵盖可迁移工人、不可迁移企业家、双资本积累（物质 <i>k</i> 与工作数据资本 <i>Φ</i>，折旧 <i>δ</i><sub><i>Φ</i></sub> = 0.15）以及东—西财政转移支付；基准保持品种与地区替代弹性相等（<i>ρ</i> = <i>θ</i> = 5），规避加成跳变。</li>
+        <li><strong>空间非对称与摩擦测算（Page 22–33）</strong>：全国统一数据市场令零利润数据中介自发迁往低工资西部，面向全国同时以低于边际成本价格供数（“东数西算”），稳态拉升全国 GDP 1.64%、福利 0.69%，东部数据资本激增 54.44% 且加工数据售价降 33.20%；反事实测得当中介引入 33.3% 垄断利润率（<i>ϖ</i> = 0.5）时，统一市场 GDP 由 90.68 跌至 89.37，明显削弱统一红利。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>3.4 路线 D 与 E：大样本微观实证、供应链重塑、物理基础设施与本土制度格局</h3>
+  <div class="paper-grid">
+    <div class="paper-card">
+      <span class="tag green">直接引用 CCWZ · AEA / Columbia</span>
+      <h4>15. Quan (2023 工作论文 / 2025 哥伦比亚大学博士论文第 1–2 章)</h4>
+      <div class="paper-meta"><em>Tracing Out International Data Flow: The Value of Data and Privacy</em> | 88 页（博士论文第 1–2 章同源）</div>
+      <ul>
+        <li><strong>核心设计（Page 6, 8–47）</strong>：将 CCWZ 归为数据要素生产文献后，利用欧盟 GDPR 自然实验匹配 Lightcast 招聘、Compustat 10-K 地理分部、USPTO 专利及 Google Play 4,883 个跨境应用与 LinkedIn 履历，实证揭示单边监管的跨境外溢并校准动态两国一般均衡模型。</li>
+        <li><strong>精确定量结论（Page 1, 20–32, 50–58）</strong>：GDPR 使数据密集型美企欧盟销售占比下降 1.335 个百分点（约 8%）、数据员工增速慢 0.121<sup>**</sup>；应用日均评分在欧盟跌 −0.082<sup>***</sup> 且溢出至美国市场（−0.017<sup>***</sup>），欧盟广告投诉增 +0.259<sup>***</sup>；模型校准（<i>η</i> = 0.348, <i>γ</i> = 0.571, <i>δ</i> = 0.482）显示 GDPR 使隐私敏感群数字福利升 18.6%，但欧盟与美国总体数字福利分别净降 4.05% 与 1.37%。</li>
+      </ul>
+    </div>
+
+    <div class="paper-card">
+      <span class="tag green">企业供应链实证 · CNKI 全文</span>
+      <h4>16. 严兵、王云开 (2026《经济研究》第 1 期)</h4>
+      <div class="paper-meta">《数据跨境流动监管与企业供应链转移》 | 第 143–166 页（24 页）</div>
+      <ul>
+        <li><strong>方法与衔接（Page 2–3, 8–13）</strong>：引用基于 CCWZ 拓展的王永进等 (2024)，利用 2015–2023 年中国 31,789 条 A 股非 ST 上市企业—年观测与 FactSet 供应链匹配数据，以 2021 年中国《数据安全法》《个人信息保护法》为主冲击（并用 OECD 软件投资指标 <i>SI</i> × <i>Post</i> 作 IV）。</li>
+        <li><strong>核心机制发现（Page 11–20）</strong>：中国监管规范化引发企业供应链上下游反向调整——<strong>海外供应商比例显著上升约 3 个百分点（0.029<sup>***</sup>），海外客户比例下降约 4 个百分点（−0.041<sup>***</sup>）</strong>；机制源于海外客户侧合规管理与营业成本上升（0.370<sup>*</sup> / 0.361<sup>**</sup>），以及境内供应商竞争压低企业勒纳指数、促使企业深化海外供应依赖（0.080<sup>*</sup>）；省级长途光缆密度与研发能力显著缓解海外客户流失。</li>
+      </ul>
+    </div>
+
+    <div class="paper-card">
+      <span class="tag green">直接引用 CCWZ · SSRN 5952978</span>
+      <h4>17. Gao, Jiang, Ren, Wang &amp; Wu (2025, SSRN 5952978)</h4>
+      <div class="paper-meta"><em>AI Sovereignty</em> | 72 页</div>
+      <ul>
+        <li><strong>与 CCWZ 关联（Page 6, 23）</strong>：直接引用 CCWZ (2023/2025) 论证国家数据安全与 AI 泄漏风险如何塑造跨国技术扩散壁垒；突破 CCWZ 同质代表性企业设定，构建融合国企、管制行业、专利中美脱钩与股价暴露的 <code>SovIndex</code> 主权指数，结合 3,656 家 A 股公司 28,822 条互动平台 AI 问答检验 ChatGPT 与 DeepSeek R1 冲击（Page 8–19）。</li>
+        <li><strong>关键分化（Page 18–27, 45–54）</strong>：高主权暴露企业显著回避外国大模型（ChatGPT 冲击 −0.062<sup>**</sup>）转而加速采纳国产大模型（DeepSeek +0.063<sup>**</sup>），且这一现象在低竞争行业、高管具政治关联与高数据泄漏诉讼风险企业中尤为突出；同时采纳中外双模型企业内部呈现明显的低风险场景隔离（+0.267<sup>**</sup>），市场对高主权企业公告采纳 DeepSeek 给出显著高于 GPT 的 1.2 个百分点 3 日超额收益（CAR）。</li>
+      </ul>
+    </div>
+
+    <div class="paper-card">
+      <span class="tag green">十级监管谱系实证 · CNKI 全文</span>
+      <h4>18. 陈颖、薛澜、高宇宁 (2025《国际贸易问题》第 11 期)</h4>
+      <div class="paper-meta">《数据跨境流动监管与数字服务贸易——基于跨国面板数据的实证分析》 | 第 115–133 页（19 页）</div>
+      <ul>
+        <li><strong>政策细化突破（Page 2–12, 15）</strong>：引用王永进等 (2024)，手工编码 2006–2023 年全球 203 个经济体官方法律文本构造 <strong>0–9 十级监管强度连续谱</strong>（<i>N</i> = 1,440），以欧盟 GDPR 出台时滞作 IV（第一阶段 F = 23.61）并结合 WTO 数字可交付服务贸易进行多期 DID 与强度 DID。</li>
+        <li><strong>倒 U 型监管曲线（Page 11–14）</strong>：建立有效法律监管本身正向促进数字服务出口（0.2878<sup>***</sup>，约 +33.35%）与进口（0.2144<sup>***</sup>，约 +23.89%）；强度二次项显著为负（出口一次项 0.1783<sup>***</sup>、二次项 −0.0243<sup>***</sup>），证实监管效率在“充分性认定或适当保障措施”处达峰，优于放任无监管与极端事前审批/禁传；该特征在高收入、WTO 成员与计算机/信息等高数据依赖服务中显著。</li>
+      </ul>
+    </div>
+
+    <div class="paper-card">
+      <span class="tag green">直接引用 CCWZ · World Trade Review</span>
+      <h4>19. Ferracane, González Ugarte &amp; Rogaler (2026, World Trade Review)</h4>
+      <div class="paper-meta"><em>Global Trends in Digital Trade Policies and Practices: Evidence from the DTID</em> | 第 127–151 页（25 页）</div>
+      <ul>
+        <li><strong>全球政策测度库（Page 1, 7–25）</strong>：在讨论数据跨境对国际交易的重要性时引用 CCWZ（Page 7 脚注 32），发布覆盖 146 经济体、12 政策支柱、65 项指标、逾 6,600 条措施的 DTID 数据库（含逾 5,000 项限制性与 1,600 项促进性规则），大幅扩展了对发展中国家及断网/屏蔽实践的覆盖。</li>
+        <li><strong>数据政策细拆（Page 15, 19–23）</strong>：中国、印度与印尼的总体限制性规则条目居全球前列（分别为 110、82、74 项）；针对跨境数据流动细拆为 141 项有条件流动机制、106 项本地处理要求、44 项本地存储要求与 18 项本地基础设施要求，并统计 51 国已在 FTA 中签署数据自由流动约束承诺。</li>
+      </ul>
+    </div>
+
+    <div class="paper-card">
+      <span class="tag green">直接引用 CCWZ · Bocconi BAFFI</span>
+      <h4>20. Ciampa (2026, Bocconi University BAFFI Working Paper)</h4>
+      <div class="paper-meta"><em>Subsea Cables, Digital Connectivity, and Bilateral Trade</em> | 62 页</div>
+      <ul>
+        <li><strong>物理层基础设施补全（Page 3, 5, 14–31, 48）</strong>：引用 CCWZ (2023/2025) 列证数字交易摩擦的重要性（Page 5），从承载全球 99% 以上跨洋流量的海底光缆入手，匹配 TeleGeography 2005–2019 年 RFS 光缆与 CEPII 303,324 条双边贸易观测，以 Dijkstra 算法构造 4 跳网络暴露边界以消除 SUTVA 溢出偏误。</li>
+        <li><strong>引力因果估计（Page 34–43）</strong>：PPML 异质性稳健交错 DiD 显示，忽略网络溢出时会低估效应（不显著 0.0267），控制 4 跳暴露后新海缆直连显著拉升双边货物贸易 5.6%（0.0556<sup>***</sup>），第三方间接暴露国对亦增 5.04%（0.0504<sup>***</sup>），远距离伙伴获益更显著（× log Dist = 0.0408<sup>***</sup>），事前未暴露国对提升达 7.71%。</li>
+      </ul>
+    </div>
+
+    <div class="paper-card">
+      <span class="tag amber">中国贸易韧性与模板模拟 · CNKI 全文</span>
+      <h4>21. 陈刚、张磊、谈晓文 (2026《经济理论与经济管理》第 1 期)</h4>
+      <div class="paper-meta">《我国数据跨境流动的制度型开放路径选择：基于贸易条件与韧性视角的研究》 | 第 79–100 页（22 页）</div>
+      <ul>
+        <li><strong>方法特征（Page 3–18）</strong>：未直接引用 CCWZ，将全球 196 经济体划分为美式（15 国）、欧式（49 国）与发展中国家三类数据监管模板，构建 4 要素 × 4 部门动态结构贸易模型并采用 5,000 次自助法的间接推断 Wald 检验通过样本拟合（<i>p</i> = 0.438 &gt; 0.05）。</li>
+        <li><strong>贸易韧性与摩擦启示（Page 15–18）</strong>：面对 1% 负向需求冲击，对发展中国家模板贸易韧性更稳（仅降 0.46%，低于美式 −0.64% 与欧式 −0.53%）；同时靠拢美/欧而疏远发展中国家模板会恶化贸易条件（−0.27% / −0.09%）；若遭遇信息服务业出口价跌 10% 的极端摩擦，总福利跌 8.52%、信息服务业产出萎缩 51.38% 而高技能工资下挫 29.96%。</li>
+      </ul>
+    </div>
+
+    <div class="paper-card">
+      <span class="tag green">直接引用 CCWZ · ScienceDirect TP 2025</span>
+      <h4>22. Chu, Chen &amp; Yang (2025, Telecommunications Policy)</h4>
+      <div class="paper-meta"><em>Impact of data factor and data integration on economic development: Empirical insights from China</em> | Vol. 49, 103004（18 页）</div>
+      <ul>
+        <li><strong>与 CCWZ 关联及微观落地（Page 3–8, 17）</strong>：直接引用 CCWZ (2023) 说明全球数据分布不均可能扭曲贸易（Page 3），在此之上把 Acemoglu &amp; Restrepo (2018a) 任务模型扩展为传统、新兴与数字三类企业（TFP 内生决定于后两类比重 <i>I</i><sub>1</sub>, <i>I</i><sub>2</sub>，Eq. 7），并在中国 30 省份 2012–2021 年面板（<i>N</i> = 300）上，采用行业-职业-CFPS 工时工资法核算新生成数据要素价值（<code>ln value de</code>）及融合要素 <code>lndigl</code>, <code>lndigk</code>（Page 6–8）。</li>
+        <li><strong>非线性门槛与机制发现（Page 8–15）</strong>：双向固定效应下 <code>ln value de</code> 对实际人均 GDP 弹性为 0.0298<sup>***</sup>（多组 IV 验证为正，Page 8–10）；面板门槛检验识别出双门槛（<i>θ</i><sub>1</sub> = 38.1158，<i>θ</i><sub>2</sub> = 75.5496），弹性随要素积累由 0.0263 递增至 0.0385<sup>**</sup>（Page 11–12）；数字劳动 <code>lndigl</code>（0.1157<sup>***</sup>）、数字资本 <code>lndigk</code>（0.0656<sup>**</sup>）及 <code>lntfp</code> 中介回归均显著为正（0.0904<sup>**</sup>，Page 13–15）。另须客观注意原文 Table 6 第(6)列存在弱工具变量（KP rk F = 3.379），且 Table 10 区域分组省数（合计 27 省）与脚注 6 界定（30 省）及个别显著性星号与标准误比值存在内部口径差异（Page 10, 13–14）。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout teal">
+    <strong>与既有精读后期文献联动（路线 B/C/D 的另外 8 篇后期全文，连同上文 22 篇共构成 30 篇完整对照）：</strong>
+    ① <strong>王永进、王文斌、谢芳 (2025《金融研究》)</strong> 直接引用 CCWZ 并落到 38 国 44 行业量化反制，测出 GDPR 降欧盟福利 0.37%、全球降 0.17%；
+    ② <strong>Wang, Xie &amp; Zhou (2026, ANU Press Ch.9)</strong> 联合中国 30 省多维市场失灵与外部关税协调；
+    ③ <strong>Dubus et al. (2026, ETH)</strong> 引入自由进入 VES，证实高进入成本下国际协定需避免数据过度开放；
+    ④ <strong>Kässi &amp; Lehdonvirta (2026)</strong> 用 158 国事件研究发现 GDPR 压缩总算力并推高下游本地数据中心开业率 49%；
+    ⑤ <strong>Lee (2025)</strong> 嵌入多国 R&amp;D 增长并量化隐私负效用下增速上升 0.09% 却伴随福利下降 12.26%；
+    ⑥ <strong>Ito &amp; Tomiura (2025)</strong> 识别日本企业涉外集数次年 TFP 升 5%–6%；
+    ⑦ <strong>Sun (2026)</strong> 证明相关性隐私下知情同意优于禁止数据收集与放任出售；
+    ⑧ <strong>Zhao et al. (2026)</strong> 测绘 1,386 个 LLM 商业数据节点并揭示仅 5.4% 边跨越中美边界。
+  </div>
+</section>
+
+<!-- ==================== 模块 4 ==================== -->
+<section class="module" id="sec-table">
+  <h2>4. 全部 30 篇后 CCWZ 施引文献及前置基准交互对比总表</h2>
+  <p class="lead">支持按作者、标题或核心关键词实时检索，或点击分类按钮筛选不同研究路线。</p>
+
+  <div class="filter-bar">
+    <input type="search" id="searchTable" placeholder="输入关键词筛选（如：王立勇、隐私、海缆、GDPR、VES、金融、BGP、供应链、空星球）...">
+    <div class="btn-group" id="catBtns">
+      <button class="filter-btn active" data-cat="all">全部 30 篇</button>
+      <button class="filter-btn" data-cat="coauthor">CCWZ 作者后续</button>
+      <button class="filter-btn" data-cat="trade">多国贸易与 CGE</button>
+      <button class="filter-btn" data-cat="theory">机制与空间/金融</button>
+      <button class="filter-btn" data-cat="empirical">实证与政策数据库</button>
+      <button class="filter-btn" data-cat="cn">中文核心期刊</button>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table id="compareTable">
+      <thead>
+        <tr>
+          <th>文献与发表状态</th>
+          <th>语种 / 路线</th>
+          <th>是否直引 CCWZ</th>
+          <th>方法或模型骨架</th>
+          <th>相对 CCWZ 的关键增量与核心定量证据</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-cat="coauthor trade empirical cn">
+          <td><strong>王立勇、常清、黄京磊、张龙天 (2026)</strong><br><span class="mono">《经济研究》第 2 期 (23p)</span></td>
+          <td>中文 / 作者延续</td>
+          <td class="yes">是 (p.2, 3, 21)</td>
+          <td>Eaton–Kortum <i>N</i> 国 GE + 119 国面板与海底光缆 IV</td>
+          <td>扩为 <i>N</i> 国、取消加成跳变与数据冰山成本；带宽对 GDP 3.699<sup>***</sup>（光缆 IV 3.749<sup>**</sup>），进口大于出口，抬高非劳动份额（p.4–17）。</td>
+        </tr>
+        <tr data-cat="coauthor theory">
+          <td><strong>Chang, Wu &amp; Zhang (2024)</strong><br><span class="mono">SSRN 4248918 (69p)</span></td>
+          <td>英文 / 作者延续</td>
+          <td class="yes">是 (p.7, 41)</td>
+          <td>内生增长 + 人力资本积累 + 逆向打靶转移动态</td>
+          <td>区分生产者/消费者数据；完全竞争与严格正增长边界 <i>ζ</i> &lt; 1 − 2<i>θ</i>；<i>θ</i> ≈ 0.15 达去趋势极值（p.11–38, 47–49）。</td>
+        </tr>
+        <tr data-cat="coauthor empirical cn">
+          <td><strong>王立勇、常清、张龙天、黄京磊 (2026)</strong><br><span class="mono">《中央财经大学学报》第 7 期 (15p)</span></td>
+          <td>中文 / 作者综述</td>
+          <td class="yes">是 (p.3, 5, 12)</td>
+          <td>文献综述 + 美欧中三套规则与国际协定比较</td>
+          <td>归纳“国际非竞争性”定位，提出超越宽带的微观流量、API 与 AI 训练数据测度及收益—安全统一框架议程（p.3–12）。</td>
+        </tr>
+        <tr data-cat="coauthor theory">
+          <td><strong>Chang, Cong, Fang &amp; Zhang (2025)</strong><br><span class="mono">SSRN 5062219 (59p)</span></td>
+          <td>英文 / 作者延续</td>
+          <td class="yes">是 (p.20, 35)</td>
+          <td>生产者数据 + 人力资本积累 + Jones 内生生育率</td>
+          <td>规模摊薄人均用数价使计划者高稳态（+1.46%）鞍点稳定、低稳态（−0.80%）失稳，无需生育补贴即可脱离“空星球”（p.14–31）。</td>
+        </tr>
+        <tr data-cat="trade">
+          <td><strong>Wang &amp; Wang (2025)</strong><br><span class="mono">China &amp; World Economy 33(2) (40p)</span></td>
+          <td>英文 / 数字贸易图谱</td>
+          <td class="yes">是 (p.24, 29, 34)</td>
+          <td>三层七支理论图谱 + 算力鸿沟与中介垄断梳理</td>
+          <td>定位 CCWZ 为跨境数据 GE 基准，综述算力鸿沟与中介市场结构补充（<em>Wang et al., 2024a</em>）、混合寡头与过度关税传导（p.25–31）。</td>
+        </tr>
+        <tr data-cat="trade theory">
+          <td><strong>Chen, Hua &amp; Maskus (2021)</strong><br><span class="mono">J. Int. Economics 132 (21p)</span></td>
+          <td>英文 / 前置国际隐私基准</td>
+          <td class="no">前置文献 (2021)</td>
+          <td>两国跨国垄断 + 透明度 <i>θ</i> + 非合作上限博弈</td>
+          <td>揭示 <i>m</i>''(<i>u</i>) &lt; 0 时提高透明度反伤福利（p.9）；高敏感国规制诱发过度本地化（<i>k</i><sub>2</sub> &gt; <i>k</i><sub>1</sub>），协调可增全球福利 23%（p.12–14）。</td>
+        </tr>
+        <tr data-cat="trade cn">
+          <td><strong>王永进、谢芳、王文斌 (2024)</strong><br><span class="mono">《经济研究》第 9 期 (19p)</span></td>
+          <td>中文 / 贸易与协定</td>
+          <td class="yes">是 (p.1, 3, 18)</td>
+          <td>三国 Krugman–Chaney 工业自加工数据 GE</td>
+          <td>显式正利润条件 0 &lt; (1 − <i>β</i>)<i>γ</i>(<i>σ</i> − 1) &lt; 1；证明低 <i>γ</i> 引发“以邻为壑”与多边跟进开放的 36.02% 互补增幅（p.5–16）。</td>
+        </tr>
+        <tr data-cat="trade cn">
+          <td><strong>王永进、王文斌、谢芳 (2025)</strong><br><span class="mono">《金融研究》第 9 期 (既有)</span></td>
+          <td>中文 / 贸易与反制</td>
+          <td class="yes">是</td>
+          <td>38 国 44 行业 Caliendo–Parro 外部规模经济</td>
+          <td>避开凸发散，测得 GDPR 降欧盟福利 0.37%、全球降 0.17%，分析产业扶持与数据规模弹性倒 U 型与反制策略（p.8–15）。</td>
+        </tr>
+        <tr data-cat="trade">
+          <td><strong>Dubus, Köthenbürger, Parenti &amp; Ushchev (2026)</strong><br><span class="mono">ETH Zürich WP (既有)</span></td>
+          <td>英文 / 理论重构</td>
+          <td class="yes">是 (p.5)</td>
+          <td>多国垄断竞争自由进入 + 可变替代弹性 (VES)</td>
+          <td>引入需求曲率与连续开放度，推翻 CES 下无协调外部性结论，论证高进入成本下须协同约束过度开放（p.19–24）。</td>
+        </tr>
+        <tr data-cat="trade">
+          <td><strong>OECD &amp; WTO (2025)</strong><br><span class="mono">OECD/WTO Report (64p)</span></td>
+          <td>英文 / 全球 CGE</td>
+          <td class="no">未直接引用</td>
+          <td>85 企问卷 + DSTRI 引力 + 20 区域×14 部门 Melitz GTM</td>
+          <td>同时纳入成本与信任 WTP：无监管 GDP −0.91%，全面本地化禁流 −4.63%，保障趋同开放 GDP +1.77%、出口 +3.60%（p.9–38）。</td>
+        </tr>
+        <tr data-cat="trade cn">
+          <td><strong>王小琳等 (2026)</strong><br><span class="mono">《计量经济学报》(43p)</span></td>
+          <td>中文 / 全球 CGE</td>
+          <td class="no">未直接引用</td>
+          <td>50 项 TAPED 广度/深度 + 5.9 万企 SEM + 49 国 CGE</td>
+          <td>RCEP 升至 CPTPP 广/深度使中国实际 GDP 增 0.7170% / 0.7482%、福利增 0.6421% / 0.6704%（p.16–23）。</td>
+        </tr>
+        <tr data-cat="trade">
+          <td><strong>Wang, Xie &amp; Zhou (2026)</strong><br><span class="mono">ANU Press Ch.9 (既有)</span></td>
+          <td>英文 / 多区域均衡</td>
+          <td class="yes">引用数据框架</td>
+          <td>30 省×多维市场失灵（含垄断、隐私与环境）+ 开放贸易协定</td>
+          <td>协同内部垄断/隐私/碳失灵与对外开放关税，碳税结合数据经济可实现 3.589% 净福利增幅（p.13–49）。</td>
+        </tr>
+        <tr data-cat="trade cn">
+          <td><strong>陈刚、张磊、谈晓文 (2026)</strong><br><span class="mono">《经济理论与经济管理》(22p)</span></td>
+          <td>中文 / 贸易韧性</td>
+          <td class="no">未直接引用</td>
+          <td>4 要素×4 部门结构贸易模型 + 间接推断 Wald 检验</td>
+          <td>196 国分三模板；验证样本拟合（<i>p</i> = 0.438），对发展中模板贸易韧性 −0.46% 优于美欧（−0.64% / −0.53%）（p.14–18）。</td>
+        </tr>
+        <tr data-cat="theory">
+          <td><strong>Zhang (2025)</strong><br><span class="mono">SSRN 5990515 (26p)</span></td>
+          <td>英文 / 理论重构</td>
+          <td class="yes">是 (p.2, 22)</td>
+          <td>时间机会成本 DPP + 熊彼特质量阶梯 + 素养安全博弈</td>
+          <td>明确替代 CCWZ 内在负效用假设；揭示平台安全效率提升会诱使家庭数字素养下降的策略替代（p.4–20）。</td>
+        </tr>
+        <tr data-cat="theory">
+          <td><strong>Mao, Sun &amp; Zeng (2026)</strong><br><span class="mono">SSRN 5861683 (44p)</span></td>
+          <td>英文 / 理论重构</td>
+          <td class="yes">是 (p.3, 42)</td>
+          <td>非位似 VES + 个体消费隐私项 + 自由进入市场扩张</td>
+          <td>正则条件 1 − <i>χ</i> − <i>γχ</i> &gt; 0；分离第三项“数据降本扭曲”，证明有界边际效用下大市场渐近收敛最优（p.11–32）。</td>
+        </tr>
+        <tr data-cat="theory">
+          <td><strong>SSRN Preprint 6448667 (Ma &amp; Wang 2026 匿名稿)</strong><br><span class="mono">SSRN 6448667 (49p)</span></td>
+          <td>英文 / 金融加速器</td>
+          <td class="yes">是 (p.2, 45)</td>
+          <td>31,819 企观测 + 异质企业工作数据与 BGG 金融摩擦 DSGE</td>
+          <td>AI 降融资约束（IV −0.0030<sup>**</sup>）限数据密集企业；数据入表放大融资优势，企业产数税着重收紧高密集企业融资（p.8–40）。</td>
+        </tr>
+        <tr data-cat="theory">
+          <td><strong>SSRN Preprint 7124186 (Lin &amp; Mao 2026 匿名稿)</strong><br><span class="mono">SSRN 7124186 (36p)</span></td>
+          <td>英文 / 空间均衡</td>
+          <td class="yes">是 (p.4, 14, 30)</td>
+          <td>东西部两区动态 QSE + 非竞争“东数西算” + 转移支付</td>
+          <td>中介西迁使全国 GDP +1.64%、福利 +0.69%，东部数据价降 33.20%；33.3% 中介加成会压低 GDP 至 89.37（p.22–33）。</td>
+        </tr>
+        <tr data-cat="theory">
+          <td><strong>Lee (2025)</strong><br><span class="mono">KIEP WP 25-02 (既有)</span></td>
+          <td>英文 / 多国 R&amp;D 增长</td>
+          <td class="yes">引用数据积累</td>
+          <td>多国 R&amp;D 半内生增长 + 不完全折旧数据存量</td>
+          <td>数据隐私负效用下，参数 <i>φ</i> = 0.3 虽推高增速至 0.09%，却令福利下降 12.26%（p.33–35）。</td>
+        </tr>
+        <tr data-cat="coauthor theory">
+          <td><strong>Xie &amp; Zhang (2026)</strong><br><span class="mono">Scandinavian J. of Economics (49p)</span></td>
+          <td>英文 / 多源内生增长</td>
+          <td class="yes">是 (p.2 注 1, p.5, 48)</td>
+          <td>消费 + 生产者 + 自然/AI 合成三源数据 CES 增长模型</td>
+          <td>正式版加注无隐私生产者数据主导跨境流（p.2），含 AI 合成数据增速逆转、<i>σ</i> 分区反常响应及 34 期慢收敛动力学（p.28–46）。</td>
+        </tr>
+        <tr data-cat="theory">
+          <td><strong>Sun (2026)</strong><br><span class="mono">arXiv:2606.15947v1 (既有)</span></td>
+          <td>英文 / 微观信息设计</td>
+          <td class="no">微观规则互补</td>
+          <td>跨期序列购买 + 不完美相关偏好贝叶斯劝说</td>
+          <td>非完全正相关推翻 Calzolari–Pavan 全隐私基准；知情同意机制福利上同时优于禁止采集与放任出售（p.1, 14, 30）。</td>
+        </tr>
+        <tr data-cat="empirical">
+          <td><strong>Quan (2023/2025)</strong><br><span class="mono">AEA / Columbia (88p/167p)</span></td>
+          <td>英文 / 实证+校准 GE</td>
+          <td class="yes">是 (p.6, 63)</td>
+          <td>10-K 分部 + 4,883 应用 + Lightcast + 动态两国 GE</td>
+          <td>GDPR 令美数企欧盟营收降 1.335pp，应用评分欧盟 −0.082<sup>***</sup> 且溢出美区 −0.017<sup>***</sup>；欧盟/美数字福利 −4.05% / −1.37%（p.20–58）。</td>
+        </tr>
+        <tr data-cat="empirical cn">
+          <td><strong>严兵、王云开 (2026)</strong><br><span class="mono">《经济研究》第 1 期 (24p)</span></td>
+          <td>中文 / 微观供应链</td>
+          <td class="no">引王永进等 (2024)</td>
+          <td>31,789 企 FactSet 供应链 DID + OECD SI 软件 IV</td>
+          <td>2021 中国数据法规使海外供应商比重升 0.029<sup>***</sup>、海外客户比重降 −0.041<sup>***</sup>；光缆密度显著稳住海外客户（p.12–20）。</td>
+        </tr>
+        <tr data-cat="empirical">
+          <td><strong>Gao, Jiang, Ren, Wang &amp; Wu (2025)</strong><br><span class="mono">SSRN 5952978 (72p)</span></td>
+          <td>英文 / AI 主权实证</td>
+          <td class="yes">是 (p.6, 23, 29)</td>
+          <td>3,656 企 28,822 条 IIPs 问答 + 主权 PCA + DID</td>
+          <td>高主权暴露降 GPT 采纳 −0.062<sup>**</sup>、升 DeepSeek +0.063<sup>**</sup>；伴低风险场景隔离（+0.267<sup>**</sup>）与 +1.2pp CAR 溢价（p.18–27）。</td>
+        </tr>
+        <tr data-cat="empirical cn">
+          <td><strong>陈颖、薛澜、高宇宁 (2025)</strong><br><span class="mono">《国际贸易问题》第 11 期 (19p)</span></td>
+          <td>中文 / 跨国面板</td>
+          <td class="no">引王永进等 (2024)</td>
+          <td>203 经济体 0–9 十级强度编码 + GDPR 时滞 IV (N=1,440)</td>
+          <td>建规促出口 +0.2878<sup>***</sup>、进口 +0.2144<sup>***</sup>；强度呈倒 U 型（二次项 −0.0243<sup>***</sup>），峰值处于充分性/保障机制（p.11–14）。</td>
+        </tr>
+        <tr data-cat="empirical">
+          <td><strong>Ferracane, Ugarte &amp; Rogaler (2026)</strong><br><span class="mono">World Trade Review (25p)</span></td>
+          <td>英文 / 政策数据库</td>
+          <td class="yes">是 (p.7 注 32)</td>
+          <td>DTID 146 经济体×12 支柱×65 指标（逾 6,600 条规则）</td>
+          <td>细拆 141 项有条件流动、106 项本地处理、44 项本地存储与 18 项本地设施要求；51 国入 FTA 数据自由承诺（p.15–21）。</td>
+        </tr>
+        <tr data-cat="empirical">
+          <td><strong>Ciampa (2026)</strong><br><span class="mono">Bocconi BAFFI (62p)</span></td>
+          <td>英文 / 基础设施引力</td>
+          <td class="yes">是 (p.5, 48)</td>
+          <td>TeleGeography 海底光缆 + CEPII PPML + 4 跳网络暴露</td>
+          <td>控制间接溢出后，新海缆直连提升双边货物贸易 5.6%（0.0556<sup>***</sup>）、弱化距离阻力 0.0408<sup>***</sup>（p.34–43）。</td>
+        </tr>
+        <tr data-cat="empirical">
+          <td><strong>Kässi &amp; Lehdonvirta (2026)</strong><br><span class="mono">SSRN 7429402 (既有)</span></td>
+          <td>英文 / 算力地理</td>
+          <td class="yes">是</td>
+          <td>158 国事件研究 + 合规配额理论补充</td>
+          <td>GDPR 类跨境限制在压缩全球总算力的同时，使下游受限经济体本土数据中心开业率高出 49%（p.2, 13, 28）。</td>
+        </tr>
+        <tr data-cat="empirical">
+          <td><strong>Ito &amp; Tomiura (2025)</strong><br><span class="mono">RIETI DP 25-E-125 (既有)</span></td>
+          <td>英文 / 企业生产率</td>
+          <td class="yes">引用国际背景</td>
+          <td>日本企业微观涉外数据收集调查 + PSM 匹配</td>
+          <td>验证涉外跨境数据采集在企业微观层面次年显著抬升 TFP 5%–6%（p.17–19）。</td>
+        </tr>
+        <tr data-cat="empirical">
+          <td><strong>Zhao, Long &amp; Brintrup (2026)</strong><br><span class="mono">arXiv:2612.15301v1 (既有)</span></td>
+          <td>英文 / AI 供应链</td>
+          <td class="no">领域拓展补充</td>
+          <td>1,386 个 LLM 商业数据节点有向供应链网络测绘</td>
+          <td>量化暴露中美数据供应链脱钩（仅 5.4% 边跨越边界）与头部标注商结构性集中风险（p.28–33）。</td>
+        </tr>
+        <tr data-cat="empirical">
+          <td><strong>Chu, Chen &amp; Yang (2025)</strong><br><span class="mono">Telecomm. Policy 49 (18p)</span></td>
+          <td>英文 / 中国省域实证</td>
+          <td class="yes">是 (p.3, 17)</td>
+          <td>三类企业任务模型 + 30 省面板 + 双门槛与 TFP 中介</td>
+          <td>成本法数据价值弹性 0.0298<sup>***</sup>，双门槛（38.12 / 75.55）后升至 0.0385<sup>**</sup>，TFP 显著（0.0904<sup>**</sup>）；须留意部分 IV/口径细节（p.8–15）。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== 模块 5 ==================== -->
+<section class="module" id="sec-handoff">
+  <h2>5. 组会收尾建议、待补充文献清单与来源台账</h2>
+
+  <div class="callout">
+    <strong>组会第 3 人 3 分钟收尾汇报串联建议：</strong>在讲完原讲解讲义第 14–15 章的四项数学漏洞与修复路径之后，可用三句话引出后人改进脉络：
+    ① <strong>数学修补端</strong>：王永进等 (2024/2025)、王立勇等 (2026《经济研究》) 与 Dubus et al. (2026) 分别用正利润约束、EK 最低价竞争、外部规模经济和自由进入 VES 修补了 CCWZ 的凸发散与五倍加成失真，并拓展至三国及 <i>N</i> 国世界；
+    ② <strong>机理升级端</strong>：Zhang (2025) 把虚构的隐私负效用改为时间成本，Xie &amp; Zhang (2024/2026) 与 SSRN 6448667/7124186 接入工业数据、BGG 金融摩擦和“东数西算”空间分工；
+    ③ <strong>现实检验端</strong>：王立勇等 (2026)、严兵和王云开 (2026)、Gao et al. (2025)、Quan (2023/2025)、陈颖等 (2025) 与 Ciampa (2026) 用真实带宽、海缆、供应链和 AI 采纳大样本补全了原论文缺少的因果证据。
+  </div>
+
+  <h3>5.1 平台在审或已下架文献记录（仅余 2 篇）</h3>
+  <p class="lead">SSRN 5062219、Wang &amp; Wang (2025)、Xie &amp; Zhang (2026 SJE 正式版)、Chen, Hua &amp; Maskus (2021) 与 Chu, Chen &amp; Yang (2025) 均已纳入全文精读；以下 2 项 SSRN 条目因平台标注在审或应要求下架而暂无法获取全文：</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>作者、年份与题目</th>
+          <th>平台状态说明</th>
+          <th>直接访问链接</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Chang, Wang &amp; Zhang (2023) <em>The Production Effects of Cross-Border Data Flows</em></td><td>SSRN 页面提示在审或已应作者/平台要求下架（无下载按钮）</td><td><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4544922" target="_blank">SSRN 4544922</a></td></tr>
+        <tr><td>2</td><td>Dong et al. (2026) SSRN Working Paper 7180188</td><td>SSRN 页面提示在审或已下架（无下载按钮）</td><td><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7180188" target="_blank">SSRN 7180188</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>5.2 核心精读卡片文献明细与在线来源 URL（共 22 项，含 Quan 博士论文同源双稿）</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>作者与题目</th>
+          <th>页数</th>
+          <th>采集来源</th>
+          <th>原始在线 URL / 标识</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>王立勇、常清、黄京磊、张龙天 (2026《经济研究》)《数据跨境流动与经济增长：理论框架与经验证据》</td><td>23</td><td>知网（CNKI）</td><td><a href="https://kns.cnki.net/kns8s/defaultresult/index" target="_blank">中国知网检索库</a></td></tr>
+        <tr><td>2</td><td>王永进、谢芳、王文斌 (2024《经济研究》)《跨境数据流动政策的福利效应：制约因素与跨国协调》</td><td>19</td><td>知网（CNKI）</td><td><a href="https://kns.cnki.net/kns8s/defaultresult/index" target="_blank">中国知网检索库</a></td></tr>
+        <tr><td>3</td><td>王立勇、常清、张龙天、黄京磊 (2026《中央财经大学学报》)《数据跨境流动的经济效应和治理》</td><td>15</td><td>知网（CNKI）</td><td>DOI: 10.19681/j.cnki.jcufe.2026.07.010</td></tr>
+        <tr><td>4</td><td>王小琳、张素、宋中炜、夏炎、杨翠红 (2026《计量经济学报》)《数字贸易规则升级的福利效应及其跨国分配差异》</td><td>43</td><td>知网（CNKI）</td><td>DOI: 10.12012/CJoE2026-0341</td></tr>
+        <tr><td>5</td><td>严兵、王云开 (2026《经济研究》)《数据跨境流动监管与企业供应链转移》</td><td>24</td><td>知网（CNKI）</td><td><a href="https://kns.cnki.net/kns8s/defaultresult/index" target="_blank">中国知网检索库</a></td></tr>
+        <tr><td>6</td><td>陈刚、张磊、谈晓文 (2026《经济理论与经济管理》)《我国数据跨境流动的制度型开放路径选择》</td><td>22</td><td>知网（CNKI）</td><td><a href="https://kns.cnki.net/kns8s/defaultresult/index" target="_blank">中国知网检索库</a></td></tr>
+        <tr><td>7</td><td>陈颖、薛澜、高宇宁 (2025《国际贸易问题》)《数据跨境流动监管与数字服务贸易》</td><td>19</td><td>知网（CNKI）</td><td>DOI: 10.13510/j.cnki.jit.2025.11.011</td></tr>
+        <tr><td>8</td><td>Zeng, Sun &amp; Mao (2026) <em>Data as a Production Factor with Market Expansion</em></td><td>44</td><td>SSRN</td><td><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5861683" target="_blank">SSRN 5861683</a></td></tr>
+        <tr><td>9</td><td>Chang, Wu &amp; Zhang (2024) <em>Endogenous Growth and Human Capital Accumulation in a Data Economy</em></td><td>69</td><td>SSRN</td><td><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4248918" target="_blank">SSRN 4248918</a></td></tr>
+        <tr><td>10</td><td>Gao, Jiang, Ren, Wang &amp; Wu (2025) <em>AI Sovereignty</em></td><td>72</td><td>SSRN</td><td><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5952978" target="_blank">SSRN 5952978</a></td></tr>
+        <tr><td>11</td><td>Zhang (2025) <em>Time Cost of Digital Privacy Protection and Data-Driven Innovation</em></td><td>26</td><td>SSRN</td><td><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5990515" target="_blank">SSRN 5990515</a></td></tr>
+        <tr><td>12</td><td>SSRN Preprint 6448667 (匿名稿 / Scholar 题录 Ma &amp; Wang 2026)</td><td>49</td><td>SSRN</td><td><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6448667" target="_blank">SSRN 6448667</a></td></tr>
+        <tr><td>13</td><td>SSRN Preprint 7124186 (匿名稿 / Scholar 题录 Lin &amp; Mao 2026)</td><td>36</td><td>SSRN</td><td><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7124186" target="_blank">SSRN 7124186</a></td></tr>
+        <tr><td>14</td><td>Quan (2023 AEA / 2025 Columbia PhD Ch.1–2) <em>Tracing Out International Data Flow</em></td><td>88 / 167</td><td>AEA / Columbia</td><td><a href="https://www.aeaweb.org/conference/2024/program/paper/B9kFziH8" target="_blank">AEA</a> / <a href="https://academiccommons.columbia.edu/doi/10.7916/mhpt-m497/download" target="_blank">Columbia</a></td></tr>
+        <tr><td>15</td><td>Ferracane, González Ugarte &amp; Rogaler (2026) <em>Global Trends in Digital Trade Policies</em></td><td>25</td><td>Cambridge Core</td><td><a href="https://www.cambridge.org/core/journals/world-trade-review/article/global-trends-in-digital-trade-policies-and-practices-evidence-from-the-digital-trade-integration-database/F89A800B8C3E2F75E0F9F76C6BC32728" target="_blank">World Trade Review</a></td></tr>
+        <tr><td>16</td><td>Ciampa (2026) <em>Subsea Cables, Digital Connectivity, and Bilateral Trade</em></td><td>62</td><td>Bocconi BAFFI</td><td><a href="https://baffi.unibocconi.eu/sites/default/files/media/publication/thesis%20CIAMPA_%202026.pdf" target="_blank">Bocconi PDF</a></td></tr>
+        <tr><td>17</td><td>OECD &amp; WTO (2025) <em>Economic Implications of Data Regulation: Balancing Openness and Trust</em></td><td>64</td><td>OECD Publishing</td><td><a href="https://doi.org/10.1787/aa285504-en" target="_blank">DOI: 10.1787/aa285504-en</a></td></tr>
+        <tr><td>18</td><td>Chang, Cong, Fang &amp; Zhang (2025) <em>Data Economy to the Rescue of Our Empty Planet?</em></td><td>59</td><td>SSRN / 人工补充</td><td><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5062219" target="_blank">SSRN 5062219</a></td></tr>
+        <tr><td>19</td><td>Wang &amp; Wang (2025) <em>Trade Theories in the Digital Age</em></td><td>40</td><td>Wiley / 人工补充</td><td><a href="https://onlinelibrary.wiley.com/doi/abs/10.1111/cwe.12581" target="_blank">DOI: 10.1111/cwe.12581</a></td></tr>
+        <tr><td>20</td><td>Xie &amp; Zhang (2026) <em>From consumption to production: a generalized model of growth for the data economy</em></td><td>49</td><td>Wiley SJE / 人工补充</td><td><a href="https://onlinelibrary.wiley.com/doi/abs/10.1111/sjoe.70056" target="_blank">DOI: 10.1111/sjoe.70056</a></td></tr>
+        <tr><td>21</td><td>Chen, Hua &amp; Maskus (2021) <em>International protection of consumer data</em></td><td>21</td><td>ScienceDirect JIE / 人工补充</td><td><a href="https://doi.org/10.1016/j.jinteco.2021.103517" target="_blank">DOI: 10.1016/j.jinteco.2021.103517</a></td></tr>
+        <tr><td>22</td><td>Chu, Chen &amp; Yang (2025) <em>Impact of data factor and data integration on economic development</em></td><td>18</td><td>ScienceDirect TP / 人工补充</td><td><a href="https://doi.org/10.1016/j.telpol.2025.103004" target="_blank">DOI: 10.1016/j.telpol.2025.103004</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="license-note">
+    <strong>学术使用与平台合规提示：</strong>本报告全部定量数字、公式表达与机制对比均核自各论文原始全文；两篇 SSRN 双盲预印本（6448667 与 7124186）均注明未经同行评审。继续使用 OpenAlex（<a href="https://help.openalex.org/" target="_blank">https://help.openalex.org/</a>）、arXiv（<a href="https://info.arxiv.org/help/api/index.html" target="_blank">https://info.arxiv.org/help/api/index.html</a>）、知网及各英文数据库论文时，请遵循各平台服务条款与对应论文版权许可。
+  </footer>
+</section>
+
+</main>
+
+<script>
+  const searchInput = document.getElementById('searchTable');
+  const catBtns = document.querySelectorAll('#catBtns .filter-btn');
+  const rows = document.querySelectorAll('#compareTable tbody tr');
+  let activeCat = 'all';
+
+  function filterRows() {
+    const q = (searchInput.value || '').trim().toLowerCase();
+    rows.forEach(tr => {
+      const cats = (tr.getAttribute('data-cat') || '').split(' ');
+      const txt = (tr.textContent || '').toLowerCase();
+      const catOk = (activeCat === 'all') || cats.includes(activeCat);
+      const qOk = (!q) || txt.includes(q);
+      tr.style.display = (catOk && qOk) ? '' : 'none';
+    });
+  }
+
+  catBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      catBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCat = btn.getAttribute('data-cat');
+      filterRows();
+    });
+  });
+
+  searchInput.addEventListener('input', filterRows);
+</script>
+</body>
+</html>

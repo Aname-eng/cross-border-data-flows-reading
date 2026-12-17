@@ -1,9 +1,10 @@
 (() => {
   const COLORS = {
-    coral: "#D06449",
-    teal: "#177C7B",
-    green: "#3C8A66",
-    gold: "#D6A23D",
+    red: "#B42318",
+    blue: "#1E4E8C",
+    green: "#1B6B46",
+    amber: "#B4690E",
+    nankai: "#6E1B57",
   };
 
   function setStage(root, stage) {
@@ -20,8 +21,9 @@
   }
 
   function initStages() {
+    const isPrint = window.location.search.includes("print-pdf");
     document.querySelectorAll(".explorable-stage").forEach((root) => {
-      setStage(root, root.dataset.stageInitial || 1);
+      setStage(root, isPrint ? 4 : (root.dataset.stageInitial || 1));
       root.querySelectorAll("[data-stage-show]").forEach((button) => {
         button.addEventListener("click", () => setStage(root, button.dataset.stageShow));
       });
@@ -46,17 +48,29 @@
     const path = explorer.querySelector("[data-theta-path]");
     const point = explorer.querySelector("[data-theta-point]");
     const label = explorer.querySelector("[data-theta-label]");
-    const xMin = 0.001, xMax = 2.5, yMin = -1.2, yMax = 8;
+    const xMin = 0.001, xMax = 2.5, yMin = -1.2, yMax = 8.0;
     const sx = (x) => 70 + ((x - xMin) / (xMax - xMin)) * 720;
-    const sy = (y) => 255 - ((Math.max(yMin, Math.min(yMax, y)) - yMin) / (yMax - yMin)) * 215;
+    const sy = (y) => 255 - ((y - yMin) / (yMax - yMin)) * 219;
     const commands = [];
-    for (let i = 0; i <= 220; i += 1) {
-      const x = xMin + ((xMax - xMin) * i) / 220;
+    let prevX = xMin, prevY = -xMin + Math.pow(xMin, theta);
+    for (let i = 0; i <= 260; i += 1) {
+      const x = xMin + ((xMax - xMin) * i) / 260;
       const y = -x + Math.pow(x, theta);
-      commands.push(`${i === 0 ? "M" : "L"}${sx(x).toFixed(1)},${sy(y).toFixed(1)}`);
+      if (y > yMax) {
+        if (i > 0 && prevY <= yMax) {
+          const t = (yMax - prevY) / (y - prevY);
+          const cx = prevX + t * (x - prevX);
+          commands.push(`L${sx(cx).toFixed(1)},${sy(yMax).toFixed(1)}`);
+        }
+        break;
+      }
+      const clampedY = Math.max(yMin, y);
+      commands.push(`${commands.length === 0 ? "M" : "L"}${sx(x).toFixed(1)},${sy(clampedY).toFixed(1)}`);
+      prevX = x;
+      prevY = y;
     }
     path.setAttribute("d", commands.join(" "));
-    const color = theta > 1.0001 ? COLORS.coral : theta < 0.9999 ? COLORS.green : COLORS.gold;
+    const color = theta > 1.0001 ? COLORS.red : theta < 0.9999 ? COLORS.green : COLORS.amber;
     path.setAttribute("stroke", color);
 
     if (theta > 1.0001) {
@@ -64,13 +78,14 @@
       const yStar = -xStar + Math.pow(xStar, theta);
       point.setAttribute("cx", sx(xStar));
       point.setAttribute("cy", sy(yStar));
+      point.setAttribute("fill", COLORS.nankai);
       point.style.opacity = "1";
-      label.textContent = `θ=${theta.toFixed(2)}：正根是谷底，尾部向上`;
+      label.textContent = `θ = ${theta.toFixed(2)} > 1：FOC 正根为极小值，尾部向上发散`;
     } else {
       point.style.opacity = "0";
       label.textContent = theta < 0.9999
-        ? `θ=${theta.toFixed(2)}：线性成本控制尾部`
-        : "θ=1：结论取决于收益与成本系数";
+        ? `θ = ${theta.toFixed(2)} < 1：线性成本控制尾部`
+        : "θ = 1：取决于收益与成本系数比较";
     }
     label.setAttribute("fill", color);
     explorer.querySelector("[data-xi-output]").textContent = xi.toFixed(2);

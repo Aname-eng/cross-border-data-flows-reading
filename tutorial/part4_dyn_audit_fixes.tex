@@ -1,0 +1,1292 @@
+% ==============================================================================
+% 下篇进阶与改错：稳态福利与消费等价、对数线性化动态、四项模型硬伤检验与逐式修复
+% 模块文件：tutorial/part4_dyn_audit_fixes.tex
+% ==============================================================================
+
+\section{稳态福利分解、参与约束与消费等价}\label{sec:wp-welfare}
+
+在完成封闭经济均衡（第~\ref{sec:wp-closed}--\ref{sec:wp-closed-ss}~章）与两国开放经济及其五种制度切换（第~\ref{sec:wp-open}--\ref{sec:wp-regimes}~章）的求解后，原论文第~3.2~节转入跨制度的稳态福利比较。本章从贴现无穷级数出发，逐式推导恒定稳态福利、两制度福利差分的三项分解、Table~2 两类可行区间的精确定义，以及规避负效用比率陷阱的消费等价变动公式。
+
+\subsection{无穷贴现级数与两制度福利差分三项分解}
+
+由原论文式~(1)，代表性家庭在确定性路径下的终身效用为
+\begin{equation}\label{eq:lifetime-u}
+  U_0 = \sum_{t=0}^{\infty} \beta^t u_t,
+  \qquad
+  u_t = \frac{C_t^{1-\sigma}}{1-\sigma}
+        - \Omega\frac{N_t^{1+\eta}}{1+\eta}
+        - \Pi(1 + b\Ind)\pi_t D_t^2,
+\end{equation}
+其中 $0 < \beta < 1$、$\sigma > 0$（$\sigma = 1$ 时消费项取对数 $\ln C_t$）、$\eta > 0$，且出口隐私指示量 $\Ind \in \{0, 1\}$ 在该国允许向外国出口工作数据时取~$1$，禁止数据出口时取~$0$。
+\sourceref{NBER WP 31416，§2.1 式~(1)（p.~6）与 §3.2（p.~15–21）。}
+
+\begin{stepbox}{步骤 1：由等比级数推出恒定稳态福利 $\bar U = \bar u/(1-\beta)$}
+考虑前 $T+1$ 期贴现因子的部分和 $S_T \equiv \sum_{t=0}^{T} \beta^t = 1 + \beta + \beta^2 + \cdots + \beta^T$。将两边同乘 $\beta$ 得
+\[
+  \beta S_T = \beta + \beta^2 + \cdots + \beta^T + \beta^{T+1}.
+\]
+两式相减，中间项逐一抵消：
+\[
+  (1 - \beta)S_T = 1 - \beta^{T+1}
+  \;\Longrightarrow\;
+  S_T = \frac{1 - \beta^{T+1}}{1 - \beta}.
+\]
+因 $0 < \beta < 1$，当 $T \to \infty$ 时 $\beta^{T+1} \to 0$，于是
+\begin{equation}\label{eq:geom-beta}
+  \sum_{t=0}^{\infty} \beta^t = \frac{1}{1 - \beta}.
+\end{equation}
+在确定性稳态下，消费、总劳动、原始数据供给与隐私冲击均恒定在 $(\bar C, \bar N, \bar D, \bar\pi)$，每期单期效用恒为
+\begin{equation}\label{eq:ss-flow-u}
+  \bar u = \frac{\bar C^{1-\sigma}}{1-\sigma}
+           - \Omega\frac{\bar N^{1+\eta}}{1+\eta}
+           - \Pi(1 + b\Ind)\bar\pi\bar D^2.
+\end{equation}
+将常数 $\bar u$ 提到无穷级数之外，即得恒定稳态终身福利：
+\begin{equation}\label{eq:ss-welfare}
+  \bar U = \sum_{t=0}^{\infty} \beta^t \bar u = \frac{\bar u}{1 - \beta}.
+\end{equation}
+\stepnote{在 Table~1 基准参数 $\beta = 0.99$ 下，$1/(1-\beta) = 100$，稳态终身福利数值上等于单期效用的 $100$ 倍。}
+\end{stepbox}
+
+为了识别制度切换（例如从封闭经济 $a$ 切换到开放经济 $b$）的福利来源，将单期效用拆成消费效用 $u_C$、劳动负效用 $L_N$ 与隐私负效用 $L_D$ 三项：
+\[
+  u_C \equiv \frac{C^{1-\sigma}}{1-\sigma},
+  \qquad
+  L_N \equiv \Omega\frac{N^{1+\eta}}{1+\eta},
+  \qquad
+  L_D \equiv \Pi(1 + b\Ind)\bar\pi D^2,
+  \qquad
+  \bar u = u_C - L_N - L_D.
+\]
+对任意两个稳态制度 $a$ 与 $b$，由~\eqref{eq:ss-welfare} 两边同乘 $(1-\beta)$ 后作差，立即得到稳态福利差分的三项精确分解：
+\begin{equation}\label{eq:welfare-decomp}
+  (1 - \beta)\bigl(\bar U^b - \bar U^a\bigr)
+  = \bar u^b - \bar u^a
+  = \Delta u_C - \Delta L_N - \Delta L_D,
+\end{equation}
+其中各项增量依次写为
+\begin{align}
+  \Delta u_C &\equiv \frac{(C^b)^{1-\sigma} - (C^a)^{1-\sigma}}{1-\sigma}, \label{eq:duC}\\
+  \Delta L_N &\equiv \frac{\Omega}{1+\eta}\Bigl[(N^b)^{1+\eta} - (N^a)^{1+\eta}\Bigr], \label{eq:dLN}\\
+  \Delta L_D &\equiv \Pi\bar\pi\Bigl[(1 + b\Ind^b)(D^b)^2 - (1 + b\Ind^a)(D^a)^2\Bigr]. \label{eq:dLD}
+\end{align}
+
+\begin{intuitionbox}{三项分解的符号核对与经济直觉}
+\begin{enumerate}
+  \item \textbf{消费项在 $\sigma = 2$ 下的正负号}：Table~1 取 $\sigma = 2 > 1$，此时 $u_C = -1/C < 0$。因为 $\dv{u_C}{C} = C^{-2} > 0$，消费增加仍使 $\Delta u_C = 1/C^a - 1/C^b > 0$。
+  \item \textbf{劳动项涵盖两类部门}：$N = n + l_H + l_H^*$ 为总劳动供给。数据开放诱发加工劳动 $l_H^*$ 扩张时，即使商品生产劳动 $n$ 收缩，总劳动 $N$ 上升也会带来 $\Delta L_N > 0$，扣减净福利。
+  \item \textbf{隐私项包含制度跳跃与数量变化}：当某国从禁止数据出口（$\Ind^a = 0$）转为允许数据出口（$\Ind^b = 1$）时，在基准 $b = 1$ 下系数 $(1 + b\Ind)$ 由~$1$ 跃升至~$2$。将 $\Delta L_D$ 按加减中转项展开可得
+  \[
+    \Delta L_D = \Pi\bar\pi\Bigl[(1 + b\Ind^a)\bigl((D^b)^2 - (D^a)^2\bigr)
+                + b(\Ind^b - \Ind^a)(D^b)^2\Bigr],
+  \]
+  前项反映原始数据供给量变化，后项反映跨境流出带来的额外隐私暴露成本。因此，仅凭消费上升（$C^b > C^a$）不足以断定福利改善，必须满足 $\Delta u_C > \Delta L_N + \Delta L_D$。
+\end{enumerate}
+\end{intuitionbox}
+
+\subsection{双边参与约束、两类可行区间与 Table~2 数值对照}
+
+记封闭经济、仅商品贸易基准以及待评估开放制度下本国（$H$）与外国（$F$）的稳态福利分别为 $(U_H^c, U_F^c)$、$(U_H^g, U_F^g)$ 与 $(U_H^o, U_F^o)$。固定外国数据重要性 $\xi^*$ 与其他 Table~1 参数，扫描本国数据重要性 $\xi \in [0, 1.75]$，原论文 Table~2 定义了两类双边可行区间：
+
+\begin{eqcard}{Table~2 两类可行区间的精确定义}
+\begin{align}
+  \mathcal{F}_{\text{trade}}(\xi^*)
+  &\equiv \bigl\{\xi \in [0, 1.75] :
+    U_H^o(\xi) - U_H^c(\xi) > 0
+    \ \text{且}\ 
+    U_F^o(\xi) - U_F^c(\xi) > 0\bigr\},
+  \label{eq:F-trade}\\[4pt]
+  \mathcal{F}_{\text{data}}(\xi^*)
+  &\equiv \bigl\{\xi \in [0, 1.75] :
+    U_H^o(\xi) - U_H^g(\xi) > 0
+    \ \text{且}\ 
+    U_F^o(\xi) - U_F^g(\xi) > 0\bigr\}.
+  \label{eq:F-data}
+\end{align}
+\begin{itemize}
+  \item $\mathcal{F}_{\text{trade}}$（\textbf{贸易可行区间}）衡量两国是否同时愿意由封闭经济转入当前开放制度，即双边自愿参与约束同时成立的 $\xi$ 集合。
+  \item $\mathcal{F}_{\text{data}}$（\textbf{正数据流净效应区间}）衡量在已经开放商品贸易的前提下，叠加跨境数据流动是否使两国福利同时高于仅商品贸易基准。
+\end{itemize}
+\end{eqcard}
+
+当两国数据利用能力差距 $|\xi - \xi^*|$ 扩大时，高~$\xi$ 国生产率更高、出口品相对便宜，面对低~$\xi$ 国较贵商品时发生贸易条件恶化（在 $P = 1$、$P^* > 1$ 口径下表现为实际贬值），其开放相对封闭的福利差值可能由正转负，导致高~$\xi$ 国拒绝参与双边开放。引入跨境数据流动后，高~$\xi$ 国可吸收低~$\xi$ 国加工后的工作数据以扩大生产并减轻国内原始数据隐私负担，低~$\xi$ 国则借由数据与商品贸易获得更高消费回报，两国的福利曲线同时上移，从而拓宽双边可行区间。
+
+表~\ref{tab:wp-table2} 完整列出原论文 Table~2 在基准校准（$\omega = 5$、$d_D = 1$、$\xi, \xi^* \in [0, 1.75]$，其余参数见 Table~1）下的关键切片数值。
+\sourceref{NBER WP 31416，§3.2 Table~2（p.~21）。}
+
+\begin{table}[H]
+  \centering
+  \caption{原论文 Table~2 两类可行区间关键切片数值对照（$\omega = 5, d_D = 1, \xi \in [0, 1.75]$）}
+  \label{tab:wp-table2}
+  \small
+  \begin{tabularx}{\textwidth}{P{3.7cm} L P{2.0cm} P{2.15cm} P{2.15cm}}
+    \toprule
+    \theadrow \textbf{区间类型} & \textbf{制度设定} & \textbf{$\xi^* = 0.5$} & \textbf{$\xi^* = 1.0$} & \textbf{$\xi^* = 1.5$} \\
+    \midrule
+    \multirow{6}{3.6cm}{\textbf{贸易可行区间} $\mathcal{F}_{\text{trade}}$\\($U_H^o > U_H^c$ 且 $U_F^o > U_F^c$)}
+      & 仅商品贸易基准 & $[0,\ 0.79]$ & $[0.75,\ 1.22]$ & $[1.31,\ 1.67]$ \\
+      & 单向流动（仅 F 进口数据） & $[0,\ 0.80]$ & $[0.47,\ 1.27]$ & $[0.88,\ 1.75]$ \\
+      & 单向流动（仅 H 进口数据） & $[0,\ 1.03]$ & $[0.72,\ 1.75]$ & $[1.23,\ 1.75]$ \\
+      & 双向开放（$d_D^* = 1$） & $[0,\ 1.02]$ & $[0.48,\ 1.61]$ & $[0.93,\ 1.75]$ \\
+      & 双向开放（$d_D^* = 1.5$） & $[0,\ 0.91]$ & $[0.49,\ 1.39]$ & $[0.94,\ 1.75]$ \\
+      & 双向开放（$d_D^* = 2$） & $[0,\ 0.87]$ & $[0.50,\ 1.33]$ & $[0.96,\ 1.75]$ \\
+    \midrule
+    \multirow{5}{3.6cm}{\textbf{正数据流净效应区间} $\mathcal{F}_{\text{data}}$\\($U_H^o > U_H^g$ 且 $U_F^o > U_F^g$)}
+      & 单向流动（仅 F 进口数据） & $[0,\ 0.73]$ & $[0.47,\ 1.19]$ & $[0.88,\ 1.61]$ \\
+      & 单向流动（仅 H 进口数据） & $[0.29,\ 1.03]$ & $[0.78,\ 1.75]$ & $[1.37,\ 1.75]$ \\
+      & 双向开放（$d_D^* = 1$） & $[0.13,\ 1.02]$ & $[0.48,\ 1.61]$ & $[0.93,\ 1.75]$ \\
+      & 双向开放（$d_D^* = 1.5$） & $[0.15,\ 0.91]$ & $[0.49,\ 1.39]$ & $[0.94,\ 1.75]$ \\
+      & 双向开放（$d_D^* = 2$） & $[0.17,\ 0.87]$ & $[0.50,\ 1.33]$ & $[0.96,\ 1.75]$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+以表~\ref{tab:wp-table2} 中间列 $\xi^* = 1.0$ 为例，可以逐项读出三点清晰规律：
+\begin{enumerate}
+  \item \textbf{数据开放显著拓宽贸易可行范围}：在仅商品贸易基准下，双方均愿开放的区间为 $[0.75, 1.22]$（宽度 $0.47$）；进入无摩擦双向数据开放（$d_D^* = 1$）后，区间扩大至 $[0.48, 1.61]$（宽度 $1.13$），下界下移 $0.27$、上界上移 $0.39$。
+  \item \textbf{单向流动呈现明确的不对称扩展}：仅外国进口数据时，高~$\xi^*$ 的外国获得数据补偿，下界由 $0.75$ 拓宽至 $0.47$，但上界仅微升至 $1.27$；仅本国进口数据时，高~$\xi$ 的本国吸收外国工作数据，上界直达扫描端点 $1.75$，而下界保持在 $0.72$。
+  \item \textbf{数据进口壁垒提高压缩可行空间}：随着本国面临的数据进口乘数由 $d_D^* = 1$ 升至 $1.5$ 与 $2$，双向开放可行区间单调收缩为 $[0.49, 1.39]$ 与 $[0.50, 1.33]$。
+\end{enumerate}
+
+\subsection{消费等价变动 \texorpdfstring{$g$}{g} 的反解与 \texorpdfstring{$\sigma \to 1$}{sigma -> 1} 对数极限}
+
+原论文直接比较基数效用水平 $\bar U$。然而在基准 $\sigma = 2$ 下，单期消费效用 $-1/C$ 为负，再减去劳动与隐私负效用后，稳态总效用严格为负。以第~\ref{sec:wp-closed-ss}~章封闭经济数值算例（$\bar C = 2.544890$、$\bar N = 0.582750$、$\bar D = 0.169414$、$\Omega = 1.315$、$\eta = 1.3$、$\Pi = \bar\pi = 1$、$\Ind = 0$）代入~\eqref{eq:ss-flow-u} 可手算验证：
+\[
+  u_C = -\frac{1}{2.544890} \approx -0.392944,
+  \quad
+  L_N = \frac{1.315}{2.3}(0.582750)^{2.3} \approx 0.165123,
+  \quad
+  L_D = (0.169414)^2 \approx 0.028701,
+\]
+故单期效用 $\bar u \approx -0.586768 < 0$，终身福利 $\bar U = 100\bar u \approx -58.6768 < 0$。
+
+\begin{pitfallbox}{为什么负效用水平不能直接做百分比除法？}
+若误用 $(\bar U^b - \bar U^a)/\bar U^a$ 作为福利变动百分比，会触发两项错误：
+\begin{enumerate}
+  \item \textbf{符号反转}：当 $\bar U^b > \bar U^a$（福利改善，例如从 $-58.68$ 升至 $-55.00$）而分母 $\bar U^a < 0$ 时，比值 $(\bar U^b - \bar U^a)/\bar U^a$ 反而为负值。
+  \item \textbf{仿射变换不具尺度不变性}：序数效用对任意正仿射变换 $u \mapsto k u + c$（$k > 0$）保持偏好完全等价，但平移常数 $c$ 会任意改变比值 $(u^b - u^a)/u^a$ 的大小。
+\end{enumerate}
+规范的宏观福利度量应反解\textbf{消费等价变动（consumption-equivalent variation）} $g$：固定基准制度 $a$ 的劳动与隐私配置，寻找一个永久性消费缩放比例 $g$，使消费调整为 $(1+g)C_a$ 后的单期效用恰好等于新制度 $b$ 的单期效用 $u^b$。
+\end{pitfallbox}
+
+\begin{stepbox}{步骤 2：消费等价变动 $g$ 的逐步反解（$\sigma \neq 1$）}
+将基准制度 $a$ 的非消费负效用合并记为 $L_a \equiv L_N^a + L_D^a = \Omega\frac{N_a^{1+\eta}}{1+\eta} + \Pi(1 + b\Ind^a)\bar\pi D_a^2$。由定义写出效用无差异方程：
+\begin{equation}\label{eq:ce-def}
+  \frac{\bigl[(1+g)C_a\bigr]^{1-\sigma}}{1-\sigma} - L_a = u^b.
+\end{equation}
+\textbf{第 1 步（移项分离消费效用）}：把 $-L_a$ 移到右端，并将乘幂拆开：
+\[
+  \frac{(1+g)^{1-\sigma} C_a^{1-\sigma}}{1-\sigma} = u^b + L_a.
+\]
+\textbf{第 2 步（消去系数 $1-\sigma$ 与 $C_a^{1-\sigma}$）}：两边同乘 $(1-\sigma)$ 后除以 $C_a^{1-\sigma} > 0$：
+\[
+  (1+g)^{1-\sigma} = \frac{(1-\sigma)(u^b + L_a)}{C_a^{1-\sigma}}.
+\]
+注意定义域要求右端严格为正：当 $\sigma > 1$ 时 $1-\sigma < 0$，故要求 $u^b + L_a < 0$（此时由于 $\lim_{C\to\infty}\frac{C^{1-\sigma}}{1-\sigma} = 0$，固定 $L_a$ 下的消费效用上界为 $-L_a$）；当 $0 < \sigma < 1$ 时 $1-\sigma > 0$，要求 $u^b + L_a > 0$。\\
+\textbf{第 3 步（两边取 $\frac{1}{1-\sigma}$ 次幂并减 $1$）}：解得消费等价变动显式公式
+\begin{equation}\label{eq:ce-formula}
+  g = \left[\frac{(1-\sigma)(u^b + L_a)}{C_a^{1-\sigma}}\right]^{\frac{1}{1-\sigma}} - 1.
+\end{equation}
+\textbf{基准特例 $\sigma = 2$ 核验}：将 $1-\sigma = -1$ 代入~\eqref{eq:ce-formula} 得
+\[
+  g = \left[\frac{-(u^b + L_a)}{C_a^{-1}}\right]^{-1} - 1
+    = \frac{1}{-(u^b + L_a)C_a} - 1.
+\]
+当 $u^b = u^a = -1/C_a - L_a$ 时，$-(u^b + L_a) = 1/C_a$，代入立即得 $g = 0$；当福利改善使 $u^b > u^a$ 时，$-(u^b + L_a) < 1/C_a$，从而 $-(u^b + L_a)C_a < 1$，确有 $g > 0$。
+\end{stepbox}
+
+\begin{stepbox}{步骤 3：$\sigma \to 1$ 时的对数极限推导}
+为使单期效用在 $\sigma \to 1$ 时连续收敛至对数效用，将消费项写成标准平移形式 $\tilde u_C(C) = \frac{C^{1-\sigma} - 1}{1-\sigma}$（减去常数 $\frac{1}{1-\sigma}$ 不改变偏好与 $g$），记相应单期效用为 $\tilde u^b = \frac{C_b^{1-\sigma}-1}{1-\sigma} - L_b$，其在 $\sigma \to 1$ 时的极限为 $u^b_{\log} = \ln C_b - L_b$。无差异方程写为
+\[
+  \frac{\bigl[(1+g)C_a\bigr]^{1-\sigma} - 1}{1-\sigma} - L_a = \tilde u^b.
+\]
+令 $\epsilon \equiv 1 - \sigma \to 0$，移项并两边乘 $\epsilon$ 得
+\[
+  \bigl[(1+g)C_a\bigr]^{\epsilon} = 1 + \epsilon(\tilde u^b + L_a).
+\]
+对两边取自然对数并除以 $\epsilon$：
+\[
+  \ln(1+g) + \ln C_a = \frac{\ln\bigl[1 + \epsilon(\tilde u^b + L_a)\bigr]}{\epsilon}.
+\]
+对右端令 $\epsilon \to 0$ 并应用洛必达法则（分子对 $\epsilon$ 求导得 $\frac{\tilde u^b + L_a}{1 + \epsilon(\tilde u^b + L_a)}$，分母导数为~$1$）：
+\[
+  \lim_{\epsilon \to 0} \frac{\ln\bigl[1 + \epsilon(\tilde u^b + L_a)\bigr]}{\epsilon}
+  = \lim_{\epsilon \to 0} \frac{\tilde u^b + L_a}{1 + \epsilon(\tilde u^b + L_a)}
+  = u^b_{\log} + L_a.
+\]
+于是 $\ln(1+g) = u^b_{\log} + L_a - \ln C_a$，两边取指数再减~$1$，得到对数效用极限下的消费等价公式（将 $u^b_{\log}$ 简记为 $u^b$）：
+\begin{equation}\label{eq:ce-log-limit}
+  g = \exp\bigl(u^b + L_a - \ln C_a\bigr) - 1
+    = \frac{C_b}{C_a}\exp(L_a - L_b) - 1.
+\end{equation}
+\stepnote{若政策切换包含逐期调整的转型路径，先算转型终身福利 $U_0^b = \E_0\sum_{t=0}^{\infty}\beta^t u_t^b$，再把~\eqref{eq:ce-formula} 与~\eqref{eq:ce-log-limit} 中的 $u^b$ 替换为每期年金等价单期效用 $(1-\beta)U_0^b$ 即可。}
+\end{stepbox}
+
+% ==============================================================================
+\section{过渡动态与对数线性化逐式手推}\label{sec:wp-loglin}
+
+原论文第~4~节研究三类外生冲击（生产率冲击 $A_t$、原始数据隐私冲击 $\pi_t$ 与进口工作数据成本冲击 $f_t$）下的脉冲响应函数（WP Figures~7–11）。标准动态一般均衡（DSGE）模型在一阶扰动下求解的核心步骤，是将全部非线性动态方程围绕确定性稳态做\textbf{对数线性化（log-linearization）}。本章先给出可直接套用的对数线性化工具箱，再逐式手推模型全部关键方程（重点展开前瞻数据 Euler 方程），最后据此阐明 Figures~7–11 的动态传导机制。
+
+\subsection{对数线性化工具箱：定义与两类基本法则}
+
+对任一在确定性稳态处严格为正的变量 $x_t > 0$（稳态值为 $\bar x > 0$），定义其\textbf{对数偏离（log-deviation）}为
+\begin{equation}\label{eq:lhat-def}
+  \lhat{x}_t \equiv \ln x_t - \ln \bar x = \ln\!\left(\frac{x_t}{\bar x}\right).
+\end{equation}
+将上式改写为 $x_t = \bar x\, e^{\lhat{x}_t}$，并在 $\lhat{x}_t = 0$ 处对指数函数作一阶泰勒展开 $e^u = 1 + u + O(u^2)$，立得水平偏离与百分比偏离的一阶近似：
+\begin{equation}\label{eq:taylor-basic}
+  x_t = \bar x\bigl(1 + \lhat{x}_t + O(\lhat{x}_t^2)\bigr)
+  \;\Longrightarrow\;
+  \lhat{x}_t \approx \frac{x_t - \bar x}{\bar x}.
+\end{equation}
+据此可推导出模型线性化所需的全部三条基本法则。
+
+\begin{stepbox}{工具箱：乘幂型、加和型与条件期望的一阶线性化}
+\textbf{法则 1（乘幂型：精确成立，无近似误差）}。设 $z_t = \kappa_0 x_t^a y_t^b$，其中常数 $\kappa_0 > 0$。两边取自然对数，再减去稳态恒等式 $\ln\bar z = \ln\kappa_0 + a\ln\bar x + b\ln\bar y$：
+\begin{equation}\label{eq:rule-power}
+  (\ln z_t - \ln\bar z) = a(\ln x_t - \ln\bar x) + b(\ln y_t - \ln\bar y)
+  \;\Longrightarrow\;
+  \lhat{z}_t = a\lhat{x}_t + b\lhat{y}_t.
+\end{equation}
+\textbf{法则 2（加和型：按稳态占比加权）}。设 $z_t = x_t + y_t$。将 $z_t = \bar z e^{\lhat{z}_t}$、$x_t = \bar x e^{\lhat{x}_t}$、$y_t = \bar y e^{\lhat{y}_t}$ 代入并取一阶泰勒展开：
+\[
+  \bar z(1 + \lhat{z}_t) \approx \bar x(1 + \lhat{x}_t) + \bar y(1 + \lhat{y}_t).
+\]
+两边减去稳态恒等式 $\bar z = \bar x + \bar y$，再同除以 $\bar z > 0$：
+\begin{equation}\label{eq:rule-sum}
+  \bar z\lhat{z}_t = \bar x\lhat{x}_t + \bar y\lhat{y}_t
+  \;\Longrightarrow\;
+  \lhat{z}_t = \frac{\bar x}{\bar z}\lhat{x}_t + \frac{\bar y}{\bar z}\lhat{y}_t.
+\end{equation}
+\textbf{法则 3（条件期望内的乘积项）}。对形如 $\E_t[x_{t+1} y_{t+1}]$ 的前瞻项，利用 $x_{t+1}y_{t+1} = \bar x\bar y\, e^{\lhat{x}_{t+1} + \lhat{y}_{t+1}} \approx \bar x\bar y(1 + \lhat{x}_{t+1} + \lhat{y}_{t+1})$ 与条件期望的线性性，得
+\begin{equation}\label{eq:rule-exp}
+  \E_t[x_{t+1} y_{t+1}]
+  \approx \bar x\bar y\bigl[1 + \E_t(\lhat{x}_{t+1} + \lhat{y}_{t+1})\bigr].
+\end{equation}
+\stepnote{法则~3 在一阶近似中略去了二阶方差与协方差项，使线性化后的动态系统满足确定性等价性质。}
+\end{stepbox}
+
+\subsection{模型核心方程的逐式对数线性化}
+
+下面应用上述三条法则，逐条手推本国（$H$）核心方程的对数线性化形式（外国方程完全对称）。
+
+\subsubsection{三类外生 AR(1) 冲击及其进入系统的精确入口}
+
+原论文对生产率 $A_t$、原始数据隐私风险 $\pi_t$ 与进口工作数据成本乘数冲击 $f_t$ 均设定对数一阶自回归过程：
+\[
+  \ln X_t - \ln\bar X = \rho_X(\ln X_{t-1} - \ln\bar X) + \sigma_X\varepsilon_{X,t},
+  \qquad X_t \in \{A_t, \pi_t, f_t\},\quad \varepsilon_{X,t} \sim \mathcal{N}(0, 1).
+\]
+按定义~\eqref{eq:lhat-def}，上述过程本身即为精确的对数偏离方程：
+\begin{equation}\label{eq:ll-shocks}
+  \lhat{A}_t = \rho_A\lhat{A}_{t-1} + \sigma_A\varepsilon_{A,t},
+  \qquad
+  \lhat{\pi}_t = \rho_\pi\lhat{\pi}_{t-1} + \sigma_\pi\varepsilon_{\pi,t},
+  \qquad
+  \lhat{f}_t = \rho_f\lhat{f}_{t-1} + \sigma_f\varepsilon_{f,t}.
+\end{equation}
+Table~1 将三项持续性参数均设为 $\rho_A = \rho_\pi = \rho_f = 0.95$。注意符号区分：冲击持续性 $\rho_X$ 不同于品种替代弹性 $\rho = 21$，冲击标准差 $\sigma_X$ 不同于风险厌恶系数 $\sigma = 2$。三类冲击进入动态系统的精确入口各不相同：
+\begin{itemize}
+  \item \textbf{生产率冲击 $\lhat{A}_t$}：直接进入商品生产函数（WP 式~(4)/(7)）与边际成本 $\widehat{\MC}_t$；
+  \item \textbf{隐私冲击 $\lhat{\pi}_t$}：直接进入家庭效用（WP 式~(1)）的原始数据供给一阶条件 $\lhat{P}_{D,t}$；
+  \item \textbf{进口数据成本冲击 $\lhat{f}_t$}：通过进口工作数据有效价格 $p_{F,t} = d_D^* f_t P_{\varphi,F,t}$（WP 附录式~(A.4)）进入数据来源合成系统，在固定政策参数 $d_D^*$ 时贡献 $\lhat{p}_{F,t} = \lhat{f}_t + \lhat{P}_{\varphi,F,t}$。
+\end{itemize}
+
+\subsubsection{生产函数、数据存量积累与家庭/数据商静态条件}
+
+\begin{stepbox}{步骤 4：生产函数、存量更新与静态供给方程的逐式线性化}
+\textbf{（1）商品生产函数与边际成本}。对称均衡下中间品企业总产量为 $T_t = A_t(\Phi_t^\xi K_t)^\alpha n_t^{1-\alpha} = A_t \Phi_t^{\alpha\xi} K_t^\alpha n_t^{1-\alpha}$（封闭经济 $T_t = Y_t$，开放经济 $T_t = Y_{H,t} + Y_{H,t}^*$）。直接应用乘幂法则~\eqref{eq:rule-power}：
+\begin{equation}\label{eq:ll-prod}
+  \lhat{T}_t = \lhat{A}_t + \alpha\lhat{K}_t + (1-\alpha)\lhat{n}_t + \alpha\xi\lhat{\Phi}_t.
+\end{equation}
+同理，边际成本 $\MC_t = A_t^{-1}\Phi_t^{-\alpha\xi}(r_t/\alpha)^\alpha[w_t/(1-\alpha)]^{1-\alpha}$ 线性化为
+\begin{equation}\label{eq:ll-mc}
+  \widehat{\MC}_t = -\lhat{A}_t - \alpha\xi\lhat{\Phi}_t + \alpha\lhat{r}_t + (1-\alpha)\lhat{w}_t.
+\end{equation}
+
+\textbf{（2）数据存量积累方程}。从 $\Phi_{t+1} = (1-\delta_\Phi)\Phi_t + \varphi_t$ 出发，应用加和法则~\eqref{eq:rule-sum}：
+\[
+  \bar\Phi\lhat{\Phi}_{t+1} = (1-\delta_\Phi)\bar\Phi\lhat{\Phi}_t + \bar\varphi\lhat{\varphi}_t.
+\]
+在稳态处有 $\bar\Phi = (1-\delta_\Phi)\bar\Phi + \bar\varphi \implies \bar\varphi = \delta_\Phi\bar\Phi$。将上式两边同除以 $\bar\Phi > 0$，把比例系数 $\bar\varphi/\bar\Phi$ 精确消去为 $\delta_\Phi$：
+\begin{equation}\label{eq:ll-phi-stock}
+  \lhat{\Phi}_{t+1} = (1-\delta_\Phi)\lhat{\Phi}_t + \delta_\Phi\lhat{\varphi}_t.
+\end{equation}
+（实物资本积累 $K_{t+1} = (1-\delta_K)K_t + I_t$ 同理化为 $\lhat{K}_{t+1} = (1-\delta_K)\lhat{K}_t + \delta_K\lhat{I}_t$。）
+
+\textbf{（3）家庭劳动供给、原始数据供给与工作数据加工}。在给定开放制度（$\Ind$ 固定）下，以下三式均为精确乘幂形式，直接套用法则~\eqref{eq:rule-power}：
+\begin{align}
+  w_t = \Omega C_t^\sigma N_t^\eta
+  &\;\Longrightarrow\;
+  \lhat{w}_t = \sigma\lhat{C}_t + \eta\lhat{N}_t, \label{eq:ll-labor}\\
+  P_{D,t} = 2\Pi(1+b\Ind)\pi_t D_t C_t^\sigma
+  &\;\Longrightarrow\;
+  \lhat{P}_{D,t} = \lhat{\pi}_t + \lhat{D}_t + \sigma\lhat{C}_t, \label{eq:ll-rawdata}\\
+  \varphi_{H,t} = B D_t^\gamma l_{H,t}^{1-\gamma}
+  &\;\Longrightarrow\;
+  \lhat{\varphi}_{H,t} = \gamma\lhat{D}_t + (1-\gamma)\lhat{l}_{H,t}. \label{eq:ll-workdata}
+\end{align}
+出口方向工作数据加工技术 $\varphi_{H,t}^* = B D_t^\gamma (l_{H,t}^*)^{1-\gamma}$ 同理得 $\lhat{\varphi}_{H,t}^* = \gamma\lhat{D}_t + (1-\gamma)\lhat{l}_{H,t}^*$；劳动出清 $N_t = n_t + l_{H,t} + l_{H,t}^*$ 由加和法则化为 $\lhat{N}_t = \frac{\bar n}{\bar N}\lhat{n}_t + \frac{\bar l_H}{\bar N}\lhat{l}_{H,t} + \frac{\bar l_H^*}{\bar N}\lhat{l}_{H,t}^*$。
+\end{stepbox}
+
+\subsubsection{数据来源 CES 的一阶对数线性化}
+
+回顾本国企业合成工作数据流量的 CES 技术（WP 式~(9)）及对应价格指数与条件需求（令 $p_{H,t} \equiv P_{\varphi,H,t}$、$p_{F,t} \equiv d_D^* f_t P_{\varphi,F,t}$、$q_t \equiv P_{\varphi,t}$）：
+\[
+  \varphi_t = \left[\chi^{\frac{1}{\omega}}\varphi_{H,t}^{\frac{\omega-1}{\omega}}
+              + (1-\chi)^{\frac{1}{\omega}}\varphi_{F,t}^{\frac{\omega-1}{\omega}}\right]^{\frac{\omega}{\omega-1}},
+  \qquad
+  q_t = \left[\chi p_{H,t}^{1-\omega} + (1-\chi) p_{F,t}^{1-\omega}\right]^{\frac{1}{1-\omega}},
+\]
+\[
+  \varphi_{H,t} = \chi\left(\frac{p_{H,t}}{q_t}\right)^{-\omega}\varphi_t,
+  \qquad
+  \varphi_{F,t} = (1-\chi)\left(\frac{p_{F,t}}{q_t}\right)^{-\omega}\varphi_t.
+\]
+定义稳态下本国与外国数据来源的支出份额：
+\begin{equation}\label{eq:data-shares}
+  s_H \equiv \frac{\bar p_H\bar\varphi_H}{\bar q\bar\varphi}
+           = \chi\left(\frac{\bar p_H}{\bar q}\right)^{1-\omega},
+  \qquad
+  s_F \equiv \frac{\bar p_F\bar\varphi_F}{\bar q\bar\varphi}
+           = (1-\chi)\left(\frac{\bar p_F}{\bar q}\right)^{1-\omega},
+  \qquad
+  s_H + s_F = 1.
+\end{equation}
+
+\begin{stepbox}{步骤 5：数据来源 CES 数量、价格与相对需求的线性化}
+\textbf{（1）数据价格指数 $\lhat{q}_t$}。将价格指数写成幂次加和形式 $q_t^{1-\omega} = \chi p_{H,t}^{1-\omega} + (1-\chi)p_{F,t}^{1-\omega}$（先设 $\omega \neq 1$）。对各项代入 $x_t^{1-\omega} \approx \bar x^{1-\omega}[1 + (1-\omega)\lhat{x}_t]$ 并消去稳态恒等式：
+\[
+  (1-\omega)\bar q^{1-\omega}\lhat{q}_t
+  = (1-\omega)\chi\bar p_H^{1-\omega}\lhat{p}_{H,t}
+    + (1-\omega)(1-\chi)\bar p_F^{1-\omega}\lhat{p}_{F,t}.
+\]
+两边同除以 $(1-\omega)\bar q^{1-\omega}$ 并代入~\eqref{eq:data-shares}，得
+\begin{equation}\label{eq:ll-q}
+  \lhat{q}_t = s_H\lhat{p}_{H,t} + s_F\lhat{p}_{F,t},
+  \qquad
+  \lhat{p}_{F,t} = \lhat{f}_t + \lhat{P}_{\varphi,F,t}.
+\end{equation}
+（当 $\omega \to 1$ 时价格指数退化为 $q_t = p_{H,t}^{\chi} p_{F,t}^{1-\chi}$，由法则~1 直接得相同结果，且 $s_H = \chi$、$s_F = 1-\chi$。）
+
+\textbf{（2）复合工作数据流量 $\lhat{\varphi}_t$}。将 $\varphi_t^{\frac{\omega-1}{\omega}} = \chi^{\frac{1}{\omega}}\varphi_{H,t}^{\frac{\omega-1}{\omega}} + (1-\chi)^{\frac{1}{\omega}}\varphi_{F,t}^{\frac{\omega-1}{\omega}}$ 同样作一阶展开，两边同除以 $\frac{\omega-1}{\omega}\bar\varphi^{\frac{\omega-1}{\omega}}$：
+\[
+  \lhat{\varphi}_t
+  = \chi^{\frac{1}{\omega}}\left(\frac{\bar\varphi_H}{\bar\varphi}\right)^{\frac{\omega-1}{\omega}}\lhat{\varphi}_{H,t}
+    + (1-\chi)^{\frac{1}{\omega}}\left(\frac{\bar\varphi_F}{\bar\varphi}\right)^{\frac{\omega-1}{\omega}}\lhat{\varphi}_{F,t}.
+\]
+把稳态条件需求 $\bar\varphi_H/\bar\varphi = \chi(\bar p_H/\bar q)^{-\omega}$ 代入第一项系数：
+\[
+  \chi^{\frac{1}{\omega}}\left[\chi\left(\frac{\bar p_H}{\bar q}\right)^{-\omega}\right]^{\frac{\omega-1}{\omega}}
+  = \chi^{\frac{1}{\omega} + \frac{\omega-1}{\omega}}\left(\frac{\bar p_H}{\bar q}\right)^{1-\omega}
+  = \chi\left(\frac{\bar p_H}{\bar q}\right)^{1-\omega}
+  = s_H.
+\]
+第二项系数同理等于 $s_F$。由此即得（亦可用包络定理 $\pdv{\varphi}{\varphi_j} = \frac{p_j}{q} \implies \elas{\varphi}{\varphi_j} = \frac{p_j\varphi_j}{q\varphi} = s_j$ 一步验证）：
+\begin{equation}\label{eq:ll-phi-flow}
+  \lhat{\varphi}_t = s_H\lhat{\varphi}_{H,t} + s_F\lhat{\varphi}_{F,t}.
+\end{equation}
+
+\textbf{（3）两国数据相对需求}。将外国与本国条件需求两式相除消去 $q_t$ 与 $\varphi_t$：
+\[
+  \frac{\varphi_{F,t}}{\varphi_{H,t}}
+  = \frac{1-\chi}{\chi}\left(\frac{p_{F,t}}{p_{H,t}}\right)^{-\omega}.
+\]
+应用乘幂法则~\eqref{eq:rule-power} 立即得到精确对数线性关系：
+\begin{equation}\label{eq:ll-rel-data}
+  \lhat{\varphi}_{F,t} - \lhat{\varphi}_{H,t}
+  = -\omega\bigl(\lhat{p}_{F,t} - \lhat{p}_{H,t}\bigr)
+  = -\omega\bigl(\lhat{f}_t + \lhat{P}_{\varphi,F,t} - \lhat{P}_{\varphi,H,t}\bigr).
+\end{equation}
+\end{stepbox}
+
+\subsubsection{前瞻数据 Euler 方程的完整对数线性化}
+
+数据存量 $\Phi_t$ 具有跨期资产属性，其前瞻投资条件是整个动态系统中包含期望与折现耦合的枢纽方程。从严格联合期望形式的数据 Euler 方程出发：
+\begin{equation}\label{eq:data-euler-exact}
+  q_t = \E_t\!\Bigl[M_{t,t+1}\bigl(\mathcal{R}_{\Phi,t+1} + (1-\delta_\Phi)q_{t+1}\bigr)\Bigr],
+\end{equation}
+其中随机贴现因子与下期数据边际回报分别为
+\[
+  M_{t,t+1} \equiv \beta\left(\frac{C_{t+1}}{C_t}\right)^{-\sigma},
+  \qquad
+  \mathcal{R}_{\Phi,t+1} \equiv \alpha\xi\,\MC_{t+1}\frac{T_{t+1}}{\Phi_{t+1}}.
+\]
+
+\begin{stepbox}{步骤 6：完整展开前瞻数据 Euler 方程的对数线性化}
+\textbf{第 1 步（写出稳态比例恒等式）}。在确定性稳态处，$\bar M = \beta$，式~\eqref{eq:data-euler-exact} 化为
+\[
+  \bar q = \beta\bigl[\bar{\mathcal{R}}_\Phi + (1-\delta_\Phi)\bar q\bigr].
+\]
+移项并定义稳态数据使用者成本 $u_\Phi \equiv \frac{1}{\beta} - 1 + \delta_\Phi$，得到两个关键比例关系：
+\begin{equation}\label{eq:euler-ss-weights}
+  \frac{\bar{\mathcal{R}}_\Phi}{\bar q} = u_\Phi,
+  \qquad
+  \beta u_\Phi + \beta(1-\delta_\Phi)
+  = \beta\!\left(\frac{1}{\beta} - 1 + \delta_\Phi\right) + \beta(1-\delta_\Phi)
+  = 1.
+\end{equation}
+\textbf{第 2 步（逐项一阶展开并消去稳态常数项）}。左端展开为 $q_t \approx \bar q(1 + \lhat{q}_t)$。右端拆为两项乘积，按法则~\eqref{eq:rule-exp} 分别展开：
+\begin{align*}
+  \E_t\bigl[M_{t,t+1}\mathcal{R}_{\Phi,t+1}\bigr]
+  &\approx \beta\bar{\mathcal{R}}_\Phi\Bigl[1 + \E_t\bigl(\lhat{M}_{t,t+1} + \lhat{\mathcal{R}}_{\Phi,t+1}\bigr)\Bigr],\\
+  \E_t\bigl[(1-\delta_\Phi)M_{t,t+1}q_{t+1}\bigr]
+  &\approx \beta(1-\delta_\Phi)\bar q\Bigl[1 + \E_t\bigl(\lhat{M}_{t,t+1} + \lhat{q}_{t+1}\bigr)\Bigr].
+\end{align*}
+将右端两式相加，与左端相等后减去稳态恒等式 $\bar q = \beta\bar{\mathcal{R}}_\Phi + \beta(1-\delta_\Phi)\bar q$，留下纯一阶项：
+\[
+  \bar q\lhat{q}_t
+  = \beta\bar{\mathcal{R}}_\Phi\,\E_t\bigl(\lhat{M}_{t,t+1} + \lhat{\mathcal{R}}_{\Phi,t+1}\bigr)
+    + \beta(1-\delta_\Phi)\bar q\,\E_t\bigl(\lhat{M}_{t,t+1} + \lhat{q}_{t+1}\bigr).
+\]
+\textbf{第 3 步（合并 $\lhat{M}_{t,t+1}$ 系数并除以 $\bar q$）}。观察到 $\E_t\lhat{M}_{t,t+1}$ 的总系数恰好是
+\[
+  \beta\bar{\mathcal{R}}_\Phi + \beta(1-\delta_\Phi)\bar q = \bar q.
+\]
+两边同除以 $\bar q > 0$，并利用~\eqref{eq:euler-ss-weights} 将 $\beta\bar{\mathcal{R}}_\Phi/\bar q$ 改写为 $\beta u_\Phi$：
+\[
+  \lhat{q}_t
+  = \E_t\lhat{M}_{t,t+1}
+    + \beta u_\Phi\,\E_t\lhat{\mathcal{R}}_{\Phi,t+1}
+    + \beta(1-\delta_\Phi)\,\E_t\lhat{q}_{t+1}.
+\]
+\textbf{第 4 步（代入 $\lhat{M}_{t,t+1}$ 与 $\lhat{\mathcal{R}}_{\Phi,t+1}$ 的乘幂线性化）}。由法则~\eqref{eq:rule-power}：
+\[
+  \lhat{M}_{t,t+1} = -\sigma\bigl(\lhat{C}_{t+1} - \lhat{C}_t\bigr),
+  \qquad
+  \lhat{\mathcal{R}}_{\Phi,t+1} = \widehat{\MC}_{t+1} + \lhat{T}_{t+1} - \lhat{\Phi}_{t+1}.
+\]
+回代后即得完整的三项对数线性化数据 Euler 方程：
+\begin{equation}\label{eq:ll-data-euler}
+  \begin{aligned}
+    \lhat{q}_t ={}& -\sigma\,\E_t\bigl(\lhat{C}_{t+1} - \lhat{C}_t\bigr)
+                    + \beta u_\Phi\,\E_t\bigl(\widehat{\MC}_{t+1} + \lhat{T}_{t+1} - \lhat{\Phi}_{t+1}\bigr)\\
+                  & + \beta(1-\delta_\Phi)\,\E_t\lhat{q}_{t+1}.
+  \end{aligned}
+\end{equation}
+\stepnote{代入 Table~1 基准 $\beta = 0.99$、$\delta_\Phi = 0.025$：下期边际产出项权重为 $\beta u_\Phi = 1 - 0.99\times 0.975 = 0.03475$，下期留存价值项权重为 $\beta(1-\delta_\Phi) = 0.96525$，两项之和恒等于~$1$。}
+\end{stepbox}
+
+\begin{eqcard}{对数线性化核心动态方程速查卡}
+\begin{align*}
+  \text{商品生产与存量：}\quad
+  &\lhat{T}_t = \lhat{A}_t + \alpha\lhat{K}_t + (1-\alpha)\lhat{n}_t + \alpha\xi\lhat{\Phi}_t,
+  \quad
+  \lhat{\Phi}_{t+1} = (1-\delta_\Phi)\lhat{\Phi}_t + \delta_\Phi\lhat{\varphi}_t,\\
+  \text{家庭与加工供给：}\quad
+  &\lhat{w}_t = \sigma\lhat{C}_t + \eta\lhat{N}_t,
+  \quad
+  \lhat{P}_{D,t} = \lhat{\pi}_t + \lhat{D}_t + \sigma\lhat{C}_t,\\
+  &\lhat{\varphi}_{H,t} = \gamma\lhat{D}_t + (1-\gamma)\lhat{l}_{H,t},\\
+  \text{数据来源 CES：}\quad
+  &\lhat{\varphi}_t = s_H\lhat{\varphi}_{H,t} + s_F\lhat{\varphi}_{F,t},
+  \quad
+  \lhat{q}_t = s_H\lhat{p}_{H,t} + s_F\lhat{p}_{F,t},\\
+  &\lhat{\varphi}_{F,t} - \lhat{\varphi}_{H,t} = -\omega(\lhat{p}_{F,t} - \lhat{p}_{H,t}),\\
+  \text{前瞻数据 Euler：}\quad
+  &\lhat{q}_t = -\sigma\,\E_t(\lhat{C}_{t+1} - \lhat{C}_t)
+                + \beta u_\Phi\,\E_t(\widehat{\MC}_{t+1} + \lhat{T}_{t+1} - \lhat{\Phi}_{t+1})\\
+  &\phantom{\lhat{q}_t ={}} + \beta(1-\delta_\Phi)\,\E_t\lhat{q}_{t+1}.
+\end{align*}
+\end{eqcard}
+
+\subsection{由线性化系统读懂 WP 图 7–11 的传导机制}
+
+将上述线性化方程与两国商品市场、劳动市场及风险分担条件联立求解理性预期系统，便能从方程入口直接定位原论文第~4~节（WP Figures~7–11）脉冲响应图的四条传导链条。图~\ref{fig:shock-channels} 概括了三类冲击进入系统的对应方程与核心反馈路径。
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    font=\sffamily\footnotesize,
+    >=Stealth,
+    node distance=0.48cm and 0.55cm,
+    shock/.style={rectangle, rounded corners=2pt, draw=nkpurple, fill=nkpurpleBg, line width=0.8pt, align=center, text width=2.85cm, inner sep=5pt, minimum height=0.95cm},
+    entry/.style={rectangle, rounded corners=2pt, draw=acadblue, fill=acadblueBg, line width=0.7pt, align=center, text width=4.65cm, inner sep=5pt, minimum height=0.95cm},
+    outcome/.style={rectangle, rounded corners=2pt, draw=deepgreen, fill=deepgreenBg, line width=0.7pt, align=center, text width=5.35cm, inner sep=5pt, minimum height=0.95cm}
+  ]
+    \node[shock] (sA) {生产率冲击 $\lhat{A}_t > 0$\\{\scriptsize WP Fig.~7, 10, 11}};
+    \node[entry, right=of sA] (eA) {式~\eqref{eq:ll-prod}–\eqref{eq:ll-mc}：$\lhat{T}_t\uparrow,\ \widehat{\MC}_t\downarrow$\\生产部门吸纳劳动 $n_t\uparrow,\ \lhat{w}_t\uparrow,\ \lhat{C}_t\uparrow$};
+    \node[outcome, right=of eA] (oA) {封闭挤出 $l_H\downarrow \Rightarrow \lhat{\varphi}_t\downarrow$（逆周期）\\开放经~\eqref{eq:ll-rel-data} 调入 $\varphi_F\uparrow \Rightarrow \lhat{\varphi}_t\uparrow$（顺周期）};
+
+    \node[shock, below=of sA] (sP) {隐私冲击 $\lhat{\pi}_t > 0$\\{\scriptsize WP Fig.~8}};
+    \node[entry, right=of sP] (eP) {式~\eqref{eq:ll-rawdata}：$\lhat{P}_{D,t}\uparrow \Rightarrow \lhat{D}_t\downarrow$\\推高本国生成数据 $\lhat{p}_{H,t}\uparrow$};
+    \node[outcome, right=of eP] (oP) {$\omega$ 越大，式~\eqref{eq:ll-rel-data} 弃用本国数据越强\\$\varphi_H,\ \varphi_H^*$ 波动随 $\omega$ \textbf{放大}，总 $\lhat{\varphi}_t$ 受缓冲};
+
+    \node[shock, below=of sP] (sF) {进口成本冲击 $\lhat{f}_t > 0$\\{\scriptsize WP Fig.~9}};
+    \node[entry, right=of sF] (eF) {式~\eqref{eq:ll-q}：$\lhat{p}_{F,t} = \lhat{f}_t + \lhat{P}_{\varphi,F,t}\uparrow$\\直接压低进口数据 $\lhat{\varphi}_{F,t}\downarrow$};
+    \node[outcome, right=of eF] (oF) {低 $\omega$ 互补使 $\varphi_H$ 同降；高 $\omega$（如 $10$）\\替代转向本国，$\varphi_H,\ \varphi_H^*$ 反转为\textbf{上升}};
+
+    \draw[->, thick, nkpurple] (sA) -- (eA);
+    \draw[->, thick, acadblue] (eA) -- (oA);
+    \draw[->, thick, nkpurple] (sP) -- (eP);
+    \draw[->, thick, acadblue] (eP) -- (oP);
+    \draw[->, thick, nkpurple] (sF) -- (eF);
+    \draw[->, thick, acadblue] (eF) -- (oF);
+  \end{tikzpicture}
+  \caption{三类外生冲击的对数线性化方程入口与主要动态传导路径}
+  \label{fig:shock-channels}
+\end{figure}
+
+\begin{enumerate}
+  \item \textbf{图 7（对称国家正生产率冲击：开放与封闭的周期反转）}：本国出现 $1\%$ 正向 $\lhat{A}_t$ 冲击后，式~\eqref{eq:ll-prod} 推升产出与生产部门劳动需求 $n_t$，同时带动消费 $\lhat{C}_t$ 与工资 $\lhat{w}_t$ 上升。在封闭经济与仅商品贸易模型中，工作数据只能由本国原始数据与本国加工劳动合成；式~\eqref{eq:ll-labor}–\eqref{eq:ll-rawdata} 使原始数据成本 $\lhat{P}_{D,t}$ 与工资同步抬升，数据加工劳动 $l_{H,t}$ 被生产部门挤出，导致工作数据流量 $\lhat{\varphi}_t$ 与存量 $\lhat{\Phi}_t$ 在冲击后急剧下降（逆周期）。进入数据开放经济后，相对需求式~\eqref{eq:ll-rel-data} 允许高生产率本国大幅调入相对便宜的外国工作数据 $\varphi_{F,t}$，在 $\varphi_{H,t}$ 温和下降的同时推动总流量 $\lhat{\varphi}_t$ 与存量 $\lhat{\Phi}_t$ 升至稳态之上（顺周期），形成“数据要素向高生产率国集中、商品产出向两国分流”的跨境配置格局。
+  \item \textbf{图 8 与图 9（隐私冲击与进口成本冲击：随 $\omega$ 放大的相反方向）}：两类冲击均提高数据使用阻力，但作用源头截然相反。隐私冲击 $\lhat{\pi}_t > 0$ 进入式~\eqref{eq:ll-rawdata}，抬高本国原始数据价格，使本国生成的两条数据流（$\varphi_{H,t}, \varphi_{H,t}^*$）变贵；$\omega$ 越大，式~\eqref{eq:ll-rel-data} 驱动企业越倾向用外国数据替代本国数据，因而本国数据流波动幅度随 $\omega$ 增大而加剧，而总工作数据 $\lhat{\varphi}_t$ 在开放经济中因外国供给替补而显著平稳。进口成本冲击 $\lhat{f}_t > 0$ 则进入式~\eqref{eq:ll-q} 中的 $\lhat{p}_{F,t}$，直接压低外国数据 $\varphi_{F,t}$；当 $\omega$ 较小时两国数据偏互补，$\varphi_{H,t}$ 随 $\varphi_{F,t}$ 一同收缩；当 $\omega$ 升至 $10$ 附近时，强烈替代效应使本国转而增加国内加工，$\varphi_{H,t}$（以及共享同一批原始数据 $D_t$ 的 $\varphi_{H,t}^*$）由下降反转为上升。
+  \item \textbf{图 10（不对称数据鸿沟下的生产率冲击分化）}：在 $(\xi, \xi^*) = (0.5, 1.0)$ 与 $(1.0, 0.5)$ 两组对照中，当正生产率冲击落在数据密集国（$\xi = 1.0 > \xi^* = 0.5$）时，该国数据边际回报弹性 $\alpha\xi$ 高，吸引外国工作数据并使 $\lhat{\varphi}_t, \lhat{\Phi}_t$ 大幅上升。反之，当冲击落在数据稀疏国（$\xi = 0.5 < \xi^* = 1.0$）时，由于既有鸿沟较大，商品贸易扩张反而拉动高~$\xi^*$ 伙伴国增产并吸走更多工作数据，导致数据稀疏国本国 $\lhat{\varphi}_t, \lhat{\Phi}_t$ 仍呈逆周期下降，进一步扩大两国数据使用差距（WP Appendix~E.2 验证当鸿沟缩小至 $0.5$ 与 $0.51$ 时，两国均恢复顺周期）。
+  \item \textbf{图 11（数据折旧率 $\delta_\Phi = 0.025$ 与 $\delta_\Phi = 1$ 的平滑作用）}：对比存量式~\eqref{eq:ll-phi-stock} 与 Euler 式~\eqref{eq:ll-data-euler}，在完全折旧（$\delta_\Phi = 1$）下，存量退化为 $\lhat{\Phi}_{t+1} = \lhat{\varphi}_t$，Euler 方程中的留存价值项 $\beta(1-\delta_\Phi)\E_t\lhat{q}_{t+1}$ 消失且 $\beta u_\Phi = 1$，每期须全额补购工作数据。这既放大了开放经济下 $\lhat{\varphi}_t, \lhat{\Phi}_t$ 对冲击的波动幅度，也因稳态数据需求占比更高而削弱了生产部门对数据的挤出，使封闭经济下的工作数据由逆周期转为顺周期。反之，部分折旧（$\delta_\Phi = 0.025$）使 $96.525\%$ 的资产估值来自长期留存项、新流量对存量仅占 $2.5\%$ 权重，起到显著的跨期平滑作用。
+\end{enumerate}
+
+% ==============================================================================
+\section{原模型四项结构性硬伤的手算检验}\label{sec:audit-four}
+
+推完原论文全部均衡条件与动态方程之后，一项规范的数理研究还必须独立检验模型是否满足\textbf{二阶充分条件、预算与资源闭合以及外部平衡一致性}。本章带领读者拿笔逐项复算原论文（NBER WP 31416，2025 年 3 月修订版）存在的四项结构性模型问题，并附带核对三处局部设定不一致。所有算式均可手工推演与复算。
+
+\subsection{检验一：企业有限最优缺失、稳态负利润与永久停购占优}\label{sec:audit-finite-opt}
+
+原论文附录~A.1（p.~A-1）与 A.2（p.~A-3）将中间品企业 $i \in [0, 1]$ 的数据存量 $\Phi_{i,t}$（等价于采购流量 $\varphi_{i,t}$）列为无上限的连续选择变量，按线性单价 $q_t \equiv P_{\varphi,t}$ 逐期扣除采购支出 $q_t\varphi_{i,t}$，约束仅为生产技术与积累方程 $\Phi_{i,t+1} = (1-\delta_\Phi)\Phi_{i,t} + \varphi_{i,t}$。下面分四步检验该动态最优化问题是否确实存在有限最大值。
+
+\subsubsection{第一步：消去最优产量，推导经营毛利的超线性指数 \texorpdfstring{$\theta$}{theta}}
+
+固定正的要素价格 $(w, r)$、数据价格 $q$ 与总需求 $Y > 0$，以 $e$ 表示企业面对的 CES 需求弹性（封闭经济 $e = \rho = 21$；开放经济按原论文附录 A.2 固定加成口径取 $e = m = 5$）。
+
+\begin{stepbox}{手算 1：消去 $y_i^*(\Phi_i)$ 导出经营毛利函数 $\pi^{\op}(\Phi_i) = C_e\Phi_i^\theta$}
+给定当期数据存量 $\Phi_i > 0$，由第~\ref{sec:wp-closed}~章成本最小化已知与产量无关的边际成本为
+\[
+  \MC(\Phi_i) = c_0\Phi_i^{-\alpha\xi},
+  \qquad
+  c_0 \equiv \frac{1}{A}\left(\frac{r}{\alpha}\right)^\alpha\left(\frac{w}{1-\alpha}\right)^{1-\alpha} > 0.
+\]
+企业在逆需求 $p_i = Y^{1/e} y_i^{-1/e}$ 下最大化当期经营毛利（扣除资本租金与生产工资后的利润）：
+\[
+  \max_{y_i \ge 0}\; \pi_i(y_i; \Phi_i) = Y^{1/e} y_i^{\frac{e-1}{e}} - c_0\Phi_i^{-\alpha\xi} y_i.
+\]
+\textbf{第 1 步（对 $y_i$ 求导）}：
+\[
+  \pdv{\pi_i}{y_i} = \frac{e-1}{e} Y^{1/e} y_i^{-1/e} - c_0\Phi_i^{-\alpha\xi} = 0.
+\]
+检查二阶导数：$\frac{\partial^2\pi_i}{\partial y_i^2} = -\frac{e-1}{e^2} Y^{1/e} y_i^{-1/e - 1} < 0$（因 $e > 1$），故对给定 $\Phi_i$ 存在唯一最优产量：
+\begin{equation}\label{eq:opt-yi}
+  y_i^{-1/e} = \frac{e}{e-1}\frac{c_0}{Y^{1/e}}\Phi_i^{-\alpha\xi}
+  \;\Longrightarrow\;
+  y_i^*(\Phi_i) = \left(\frac{e-1}{e}\frac{Y^{1/e}}{c_0}\right)^e \Phi_i^{\alpha\xi e}.
+\end{equation}
+\textbf{第 2 步（回代经营毛利）}：由一阶条件两端同乘 $y_i^*$ 得可变成本 $c_0\Phi_i^{-\alpha\xi} y_i^* = \frac{e-1}{e} Y^{1/e}(y_i^*)^{\frac{e-1}{e}}$，故经营毛利恰等于营业收入的 $1/e$：
+\begin{align}
+  \pi^{\op}(\Phi_i)
+  &= \left(1 - \frac{e-1}{e}\right) Y^{1/e}\bigl[y_i^*(\Phi_i)\bigr]^{\frac{e-1}{e}} \nonumber\\
+  &= \frac{1}{e} Y^{1/e}
+     \left[\left(\frac{e-1}{e}\frac{Y^{1/e}}{c_0}\right)^e \Phi_i^{\alpha\xi e}\right]^{\frac{e-1}{e}} \nonumber\\
+  &= \underbrace{\frac{1}{e} Y^{1/e}\left(\frac{e-1}{e}\frac{Y^{1/e}}{c_0}\right)^{e-1}}_{C_e > 0}
+     \Phi_i^{\alpha\xi(e-1)}
+   = C_e \Phi_i^{\theta},
+  \label{eq:pi-op-theta}
+\end{align}
+其中经营毛利对数据存量的严格弹性指数为
+\begin{equation}\label{eq:theta-def}
+  \theta \equiv \alpha\xi(e - 1).
+\end{equation}
+\end{stepbox}
+
+将原论文 Table~1（p.~15）基准参数 $\alpha = 1/3$、$\rho = 21$、$m = 5$ 逐项代入~\eqref{eq:theta-def} 手算：
+\begin{itemize}
+  \item \textbf{封闭经济基准}（$e = \rho = 21, \xi = 1$）：$\theta_{\text{closed}} = \frac{1}{3}\times 1\times (21 - 1) = \frac{20}{3} \approx 6.667 > 1$；满足凹性 $\theta < 1$ 的临界上界仅为 $\xi < \frac{1}{\alpha(\rho-1)} = \frac{3}{20} = 0.15$。
+  \item \textbf{开放经济基准}（$e = m = 5, \xi = 1$）：$\theta_{\text{open}} = \frac{1}{3}\times 1\times (5 - 1) = \frac{4}{3} \approx 1.333 > 1$；满足凹性 $\theta < 1$ 的临界上界为 $\xi < \frac{1}{\alpha(m-1)} = \frac{3}{4} = 0.75$。
+  \item \textbf{开放经济 Table~2 扫描上界}（$e = m = 5, \xi = 1.75$）：$\theta_{\text{open}}(1.75) = \frac{1}{3}\times \frac{7}{4}\times 4 = \frac{7}{3} \approx 2.333 > 1$。
+\end{itemize}
+
+\begin{pitfallbox}{与前序经典文献的显式凹性约束对照}
+将非竞争数据放入垄断竞争企业生产函数时，前序文献均明确限制了数据弹性，以防经营利润函数由凹转凸：
+\begin{enumerate}
+  \item \textbf{Jones \& Tonetti（2020，\textit{AER}，p.~2828 Footnote~2）}：在生产函数 $Y_{it} = D_{it}^\eta L_{it}$ 与 CES 需求弹性 $\sigma$ 下，原文显式要求 $\eta < 1/\sigma$（并指出为使企业规模有限，数据带来的规模报酬递增必须小于 CES 需求决定的价格弹性）。其 Table~2（p.~2851）基准校准取 $\eta = 0.06, \sigma = 4$，严格满足 $\eta = 0.06 < 1/\sigma = 0.25$，对应经营利润指数 $\eta(\sigma - 1) = 0.18 < 1$。
+  \item \textbf{Cong, Wei, Xie \& Zhang（2022，\textit{JEDC}~141，Proposition~3.2，p.~8）}：在同属该作者团队的前序内生增长模型（生产函数 $Y(v,t) = L_E(v,t)D(v,t)^\eta$，需求弹性 $\gamma$）中，明确施加在位企业利润份额为正的条件：
+  \[
+    \Pi \equiv 1 - \left(1 - \frac{1}{\gamma}\right)(1 + \eta)
+       = 1 - \left(1 + \eta - \frac{1}{\gamma} - \frac{\eta}{\gamma}\right)
+       = \frac{1 - \eta(\gamma - 1)}{\gamma} > 0
+    \;\Longleftrightarrow\;
+    \eta(\gamma - 1) < 1.
+  \]
+\end{enumerate}
+原论文为匹配 $10\%$–$40\%$ 的数据收入份额，在内部规模报酬递增形式 $(\Phi^\xi k)^\alpha n^{1-\alpha}$ 下选取 $\alpha = 1/3$、$\xi \in [0, 1.75]$ 与高替代弹性 $\rho = 21, m = 5$，全面越过了 $\theta = \alpha\xi(e-1) < 1$ 的凹性边界。
+\end{pitfallbox}
+
+\subsubsection{第二步：手算企业稳态现金利润率 \texorpdfstring{$F/\Rev$}{F/Rev}}
+
+在候选稳态点，总营业收入记为 $\Rev$。由垄断加成定价，当期经营毛利占收入之比为 $\pi^{\op}/\Rev = 1/e$，可变要素成本占收入之比为 $\MC\cdot T/\Rev = (e-1)/e$。结合稳态数据 Euler 方程 $u_\Phi q\bar\Phi = \alpha\xi\,\MC\cdot T$（其中 $u_\Phi \equiv \frac{1}{\beta} - 1 + \delta_\Phi$）与 $\bar\varphi = \delta_\Phi\bar\Phi$，稳态数据采购支出占比为
+\[
+  \frac{q\bar\varphi}{\Rev}
+  = \frac{\delta_\Phi}{u_\Phi}\frac{u_\Phi q\bar\Phi}{\Rev}
+  = \frac{\delta_\Phi}{u_\Phi}\alpha\xi\frac{e-1}{e}
+  = \frac{\delta_\Phi}{u_\Phi}\frac{\theta}{e}.
+\]
+于是，企业扣除资本、劳动与数据采购后的\textbf{稳态现金净利润率}为
+\begin{equation}\label{eq:ss-cash-profit}
+  \frac{F}{\Rev}
+  = \frac{\pi^{\op} - q\bar\varphi}{\Rev}
+  = \frac{1}{e} - \frac{\alpha\xi\delta_\Phi}{u_\Phi}\frac{e-1}{e}
+  = \frac{1}{e}\left(1 - \frac{\delta_\Phi}{u_\Phi}\theta\right).
+\end{equation}
+
+\begin{stepbox}{手算 2：代入 Table~1 基准逐项核算稳态现金利润率}
+先用分数精确计算使用者成本 $u_\Phi$ 与折旧占比 $\delta_\Phi/u_\Phi$（Table~1：$\beta = 0.99 = \frac{99}{100}$，$\delta_\Phi = 0.025 = \frac{1}{40}$）：
+\[
+  u_\Phi = \frac{100}{99} - 1 + \frac{1}{40}
+         = \frac{1}{99} + \frac{1}{40}
+         = \frac{139}{3960} \approx 0.035101,
+  \qquad
+  \frac{\delta_\Phi}{u_\Phi}
+  = \frac{1/40}{139/3960}
+  = \frac{99}{139} \approx 0.712230.
+\]
+由此立得现金利润归零的通用指数阈值：
+\[
+  \frac{F}{\Rev} = 0
+  \;\Longleftrightarrow\;
+  \theta = \frac{u_\Phi}{\delta_\Phi} = \frac{139}{99} \approx 1.40404.
+\]
+逐一核对各基准情形：
+\begin{enumerate}
+  \item \textbf{封闭经济基准}（$e = 21, \xi = 1, \theta = 20/3$）：
+  \begin{align*}
+    \frac{\pi^{\op}}{Y} &= \frac{1}{21} \approx 4.76\%,
+    \qquad
+    \frac{q\bar\varphi}{Y} = \frac{99}{139}\times\frac{20/3}{21} = \frac{220}{973} \approx 22.61\%,\\
+    \frac{F}{Y} &= \frac{1}{21} - \frac{220}{973} = -\frac{521}{2919} \approx -17.85\%.
+  \end{align*}
+  封闭稳态下，数据采购支出高达毛利的 $4.75$ 倍，企业每期持续净亏损营业收入的 $17.85\%$（封闭现金转负临界点为 $\xi = \frac{139}{660} \approx 0.211$）。
+  \item \textbf{开放经济基准}（$e = 5, \xi = 1, \theta = 4/3$）：毛利占比 $\frac{1}{5} = 20.00\%$，数据支出占比 $\frac{99}{139}\times\frac{4/3}{5} = \frac{132}{695} \approx 18.99\%$，现金净利润率仅为 $\frac{7}{695} \approx +1.01\%$。
+  \item \textbf{开放经济现金转负临界与高 $\xi$ 区间}（$e = 5$）：令~\eqref{eq:ss-cash-profit} 为零解出
+  \[
+    \xi_{\text{zero}} = \frac{u_\Phi}{\alpha\delta_\Phi(m-1)}
+                      = \frac{139/99}{(1/3)\times 4}
+                      = \frac{139}{132} \approx 1.053.
+  \]
+  当 $\xi = 1.5$（$\theta = 2$）时，数据支出占比达 $\frac{198}{695} \approx 28.49\%$，净现金利润率为 $-\frac{59}{695} \approx -8.49\%$；在 Table~2 上界 $\xi = 1.75$（$\theta = 7/3$）时，数据支出占比升至 $33.24\%$，净利润率跌至 $-13.24\%$。
+\end{enumerate}
+\end{stepbox}
+
+\subsubsection{第三步：分部求和分解跨期现值与双侧占优偏离证明}
+
+即便在开放基准 $\xi = 1$ 处现金利润仍勉强为正（$+1.01\%$），该候选稳态点依然无法构成企业动态最大化问题的解。下面通过\textbf{分部求和（Abel summation）}把企业贴现现值完全改写为逐期存量函数之和，直接证明候选稳态点实际上是严格全局极小点。
+
+\begin{stepbox}{手算 3：分部求和（Abel summation）与 FOC 为全局极小点的证明}
+固定候选稳态价格 $(w, r, q)$ 与总需求 $Y$，企业从初始存量 $\Phi_0 = \bar\Phi$ 出发，沿任意可行路径 $\{\Phi_t\}_{t=0}^{\infty}$（满足 $\varphi_t = \Phi_{t+1} - (1-\delta_\Phi)\Phi_t \ge 0$ 与横截条件 $\lim_{T\to\infty}\beta^T q\Phi_{T+1} = 0$）的贴现现值为
+\[
+  V(\{\Phi_t\})
+  = \sum_{t=0}^{\infty} \beta^t\Bigl\{C_e\Phi_t^\theta - q\bigl[\Phi_{t+1} - (1-\delta_\Phi)\Phi_t\bigr]\Bigr\}.
+\]
+\textbf{第 1 步（对采购支出前 $T+1$ 项作分部求和）}：
+\begin{align*}
+  \sum_{t=0}^{T} \beta^t q\bigl[\Phi_{t+1} - (1-\delta_\Phi)\Phi_t\bigr]
+  &= \sum_{t=0}^{T} \beta^t q\Phi_{t+1} - (1-\delta_\Phi)\sum_{t=0}^{T} \beta^t q\Phi_t \\
+  &= \sum_{s=1}^{T+1} \beta^{s-1} q\Phi_s
+     - (1-\delta_\Phi)q\Phi_0
+     - (1-\delta_\Phi)\sum_{s=1}^{T} \beta^s q\Phi_s \\
+  &= -q(1-\delta_\Phi)\Phi_0 + \beta^T q\Phi_{T+1}
+     + \sum_{s=1}^{T} \beta^s\left(\frac{1}{\beta} - 1 + \delta_\Phi\right)q\Phi_s.
+\end{align*}
+令 $T \to \infty$，利用横截条件 $\lim_{T\to\infty}\beta^T q\Phi_{T+1} = 0$ 与 $u_\Phi = \frac{1}{\beta} - 1 + \delta_\Phi$，得到精确恒等式：
+\begin{equation}\label{eq:abel-sum}
+  \sum_{t=0}^{\infty} \beta^t q\bigl[\Phi_{t+1} - (1-\delta_\Phi)\Phi_t\bigr]
+  = -q(1-\delta_\Phi)\Phi_0 + \sum_{t=1}^{\infty} \beta^t u_\Phi q\Phi_t.
+\end{equation}
+\textbf{第 2 步（代回现值函数）}：将~\eqref{eq:abel-sum} 代入 $V(\{\Phi_t\})$，把第 $0$ 期常数项与 $t \ge 1$ 决策项分离：
+\begin{equation}\label{eq:pv-decomp}
+  V(\{\Phi_t\})
+  = \underbrace{C_e\Phi_0^\theta + q(1-\delta_\Phi)\Phi_0}_{\text{仅由初始存量 }\Phi_0\text{ 决定的常数}}
+    + \sum_{t=1}^{\infty} \beta^t \underbrace{\bigl(C_e\Phi_t^\theta - u_\Phi q\Phi_t\bigr)}_{h(\Phi_t)}.
+\end{equation}
+\textbf{第 3 步（核验 $h(\Phi)$ 的一阶与二阶导数）}：对每期净收益函数 $h(\Phi) \equiv C_e\Phi^\theta - u_\Phi q\Phi$ 求导：
+\[
+  h'(\Phi) = \theta C_e\Phi^{\theta-1} - u_\Phi q,
+  \qquad
+  h''(\Phi) = \theta(\theta - 1) C_e\Phi^{\theta-2}.
+\]
+原论文稳态数据 Euler 条件 $u_\Phi q\bar\Phi = \alpha\xi\,\MC\cdot T = \alpha\xi\frac{e-1}{e}\Rev = \theta\cdot\frac{1}{e}\Rev = \theta C_e\bar\Phi^\theta$，恰等价于 $h'(\bar\Phi) = 0$。然而只要 $\theta > 1$，对一切 $\Phi > 0$ 均有
+\begin{equation}\label{eq:h-convex}
+  h''(\Phi) = \theta(\theta - 1) C_e\Phi^{\theta-2} > 0.
+\end{equation}
+因此 $h(\Phi)$ 在 $(0, \infty)$ 上严格凸，原论文一阶条件求出的候选稳态根 $\bar\Phi$ 是 $h(\Phi)$ 的\textbf{唯一严格全局极小点}，且其极小值严格为负：
+\[
+  h(\bar\Phi) = C_e\bar\Phi^\theta - \theta C_e\bar\Phi^\theta = (1 - \theta)C_e\bar\Phi^\theta < 0 = h(0).
+\]
+\end{stepbox}
+
+由~\eqref{eq:pv-decomp} 与~\eqref{eq:h-convex} 立即得出两类均能严格打败候选稳态的偏离策略：
+
+\begin{stepbox}{手算 4：向上无界偏离与永久停购（coasting）偏离的精确计算}
+\textbf{偏离一（一次性向上偏离，无采购上限）}：企业在 $t = 0$ 一次性购入 $L$ 单位工作数据，此后不再采购（$\varphi_0 = L$，$\varphi_t = 0\ \forall t \ge 1$）。下期数据存量满足 $\Phi_1 = (1-\delta_\Phi)\Phi_0 + L \ge L$，后续各期经营毛利均非负且 $\Phi_t = (1-\delta_\Phi)^{t-1}\Phi_1 \to 0$（满足横截条件），因此该偏离相较于零采购的贴现净增量至少为
+\[
+  -q L + \beta C_e L^\theta \xrightarrow{L \to +\infty} +\infty
+  \qquad (\theta > 1).
+\]
+企业目标函数无上界，原最优化问题不存在有限最大值。
+
+\textbf{偏离二（永久停购偏离 $\varphi_t \equiv 0$，即使施加采购上限 $\varphi_t \le \bar\varphi$ 仍严格可行）}：设企业从 $\Phi_0 = \bar\Phi$ 起永久停止采购工作数据，存量按 $\Phi_t^{\coast} = (1-\delta_\Phi)^t\bar\Phi$ 自然衰减，各期数据支出均为零。为便于横向比较，将稳态单期营业收入归一化为 $\overline{\Rev} = 1$、稳态存量归一化为 $\bar\Phi = 1$（此时 $C_e = 1/e$）。则永久停购的贴现现值为等比级数：
+\begin{equation}\label{eq:v-coast}
+  V_{\coast}
+  = \sum_{t=0}^{\infty} \beta^t C_e\bigl[(1-\delta_\Phi)^t\bigr]^\theta
+  = \sum_{t=0}^{\infty} C_e\bigl[\beta(1-\delta_\Phi)^\theta\bigr]^t
+  = \frac{1/e}{1 - \beta(1-\delta_\Phi)^\theta},
+\end{equation}
+而留在候选稳态的贴现现值为 $V_{\SSval} = \frac{F/\Rev}{1 - \beta}$。因对一切 $t \ge 1$ 均有 $0 < \Phi_t^{\coast} < \bar\Phi$，且 $\bar\Phi$ 是严格凸函数 $h$ 的唯一全局极小点，必有 $h(\Phi_t^{\coast}) > h(\bar\Phi)$，故只要 $\theta > 1$ 必恒有 $V_{\coast} > V_{\SSval}$。
+
+\textbf{手算两个代表情形（$\beta = 0.99, \delta_\Phi = 0.025$）}：
+\begin{itemize}
+  \item \textbf{开放经济基准（$e = 5, \xi = 1, \theta = 4/3$）}：
+  \[
+    V_{\SSval} = \frac{7/695}{0.01} = \frac{140}{139} \approx 1.007,
+  \]
+  \[
+    (1 - \delta_\Phi)^{4/3} = 0.975^{4/3} \approx 0.966806,
+    \qquad
+    1 - 0.99 \times 0.966806 \approx 0.042862,
+  \]
+  \[
+    V_{\coast} = \frac{0.2}{0.042862} \approx 4.666
+    \;\Longrightarrow\;
+    \frac{V_{\coast}}{V_{\SSval}} \approx \frac{4.666}{1.007} \approx 4.63\text{ 倍}.
+  \]
+  \item \textbf{封闭经济基准（$e = 21, \xi = 1, \theta = 20/3$）}：
+  \[
+    V_{\SSval} = \frac{-521/2919}{0.01} \approx -17.85,
+  \]
+  \[
+    (1 - \delta_\Phi)^{20/3} = 0.975^{20/3} \approx 0.844690,
+    \qquad
+    1 - 0.99 \times 0.844690 \approx 0.163757,
+  \]
+  \[
+    V_{\coast} = \frac{1/21}{0.163757} \approx +0.291.
+  \]
+\end{itemize}
+\end{stepbox}
+
+表~\ref{tab:audit-flaw1} 汇总了五个代表参数点下的完整核算结果。即便在线性数据价格之外附加一个采购上限 $\varphi_{i,t} \le \bar\varphi_t$ 封堵向上偏离，也无法阻止企业向下偏离至永久停购；这一几何关系在图~\ref{fig:convex-h} 中直观呈现。
+
+\begin{table}[H]
+  \centering
+  \caption{基准校准下原模型企业稳态盈利能力与永久停购现值核算（归一化 $\overline{\Rev} = 1$）}
+  \label{tab:audit-flaw1}
+  \small
+  \setlength{\tabcolsep}{3.2pt}
+  \begin{tabularx}{\textwidth}{P{2.05cm} P{2.70cm} R R R R R R}
+    \toprule
+    \theadrow \textbf{经济设定} & \textbf{关键参数} & \makecell[r]{\textbf{指数}\\$\bm{\theta}$} & \makecell[r]{\textbf{毛利}\\\textbf{占比}} & \makecell[r]{\textbf{数据}\\\textbf{支出}} & \makecell[r]{\textbf{净利润}\\$\bm{F/\Rev}$} & \makecell[r]{\textbf{稳态现值}\\$\bm{V_{\SSval}}$} & \makecell[r]{\textbf{停购现值}\\$\bm{V_{\coast}}$} \\
+    \midrule
+    封闭基准 & $\rho=21,\ \xi=1.0$ & $6.667$ & $4.76\%$ & $22.61\%$ & $-17.85\%$ & $-17.849$ & $+0.291$ \\
+    开放基准 & $m=5,\ \xi=1.0$ & $1.333$ & $20.00\%$ & $18.99\%$ & $+1.01\%$ & $1.007$ & $4.666$ \\
+    开放盈亏临界 & $m=5,\ \xi=1.053$ & $1.404$ & $20.00\%$ & $20.00\%$ & $0.00\%$ & $0.000$ & $4.487$ \\
+    开放高 $\xi$ & $m=5,\ \xi=1.5$ & $2.000$ & $20.00\%$ & $28.49\%$ & $-8.49\%$ & $-8.489$ & $3.397$ \\
+    Table~2 上界 & $m=5,\ \xi=1.75$ & $2.333$ & $20.00\%$ & $33.24\%$ & $-13.24\%$ & $-13.237$ & $2.994$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[font=\sffamily\small, >=Stealth]
+    % 左图：原模型严格凸 h(Phi) = 0.20833*x^2 - x，精确极小点 (2.4, -1.2)
+    \begin{scope}[xshift=0cm]
+      \draw[->, ink] (0,0) -- (6.0,0) node[right] {$\Phi$};
+      \draw[->, ink] (0,-1.85) -- (0,2.25) node[above] {$h(\Phi)$};
+      \draw[dashed, muted] (2.4,0) -- (2.4,-1.2);
+      \node[above, muted] at (2.4,0.05) {$\bar\Phi$};
+      \draw[brickred, very thick, domain=0:5.85, samples=80]
+        plot (\x, {0.20833*(\x)^2 - (\x)});
+      \fill[brickred] (2.4,-1.2) circle (2.2pt);
+      \node[below right, brickred, align=left, font=\scriptsize\sffamily] at (2.52,-1.18) {原 FOC 根 $\bar\Phi$\\严格全局极小点};
+      \draw[->, acadblue, thick] (2.15,-1.04) to[bend left=18] (0.55,-0.32);
+      \node[below left, acadblue, font=\scriptsize\sffamily, align=left] at (1.75,-1.12) {停购衰减\\$\Phi_t^{\coast}\downarrow$};
+      \draw[->, nkpurple, thick] (4.7,0.18) to[bend right=12] (5.72,1.42);
+      \node[left, nkpurple, font=\scriptsize\sffamily, align=right] at (5.15,1.25) {向上发散\\$h\to +\infty$};
+      \node[above, brickred, font=\bfseries\small\sffamily] at (3.2,2.68) {（a）原模型 $\theta > 1$：$h(\Phi)$ 严格凸};
+    \end{scope}
+
+    % 右图：修复后严格凹 h_fix(Phi) = 2.35*sqrt(x) - 0.72*x，精确极大点 (2.66, 1.92)
+    \begin{scope}[xshift=8.0cm]
+      \draw[->, ink] (0,0) -- (6.0,0) node[right] {$\Phi$};
+      \draw[->, ink] (0,-1.85) -- (0,2.25) node[above] {$h_{\text{fix}}(\Phi)$};
+      \draw[deepgreen, very thick, domain=0.04:5.65, samples=80]
+        plot (\x, {2.35*sqrt(\x) - 0.72*\x});
+      \draw[dashed, muted] (2.66,0) -- (2.66,1.92);
+      \node[below, muted] at (2.66,-0.05) {$\bar\Phi^*$};
+      \fill[deepgreen] (2.66,1.92) circle (2.2pt);
+      \node[right, deepgreen, align=left, font=\scriptsize\sffamily] at (2.88,0.82) {修复后内点 $\bar\Phi^*$\\严格全局极大点\\且 $h_{\text{fix}}(\bar\Phi^*) > 0$};
+      \draw[->, deepgreen, thin] (2.88,1.28) -- (2.71,1.83);
+      \node[above, deepgreen, font=\bfseries\small\sffamily] at (3.3,2.68) {（b）修复后（CRS / 有界 $g$）：严格凹};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{每期数据净收益函数 $h(\Phi) = \pi^{\op}(\Phi) - u_\Phi q\Phi$ 的凸凹结构对比}
+  \label{fig:convex-h}
+\end{figure}
+
+\subsection{检验二：开放嵌套 CES 的加成推导失误与五倍扭曲跳变}\label{sec:audit-nested-ces}
+
+回顾第~\ref{sec:open-nested-ces}~章对原论文开放经济两层嵌套 CES 的严格求导。原论文 §2.2 式~(6)（p.~10）把外层品种弹性 $\rho = 21$ 放在单位测度连续品种 $i \in [0, 1]$ 上，把内层国别弹性 $m = 5$ 放在第 $i$ 个品种的\textbf{本国企业 $i$ 与外国企业 $i$ 两家离散厂商}之间：
+\[
+  Y_{i,t} = \left(Y_{H,i,t}^{\frac{m-1}{m}} + Y_{F,i,t}^{\frac{m-1}{m}}\right)^{\frac{m}{m-1}},
+  \qquad
+  P_{i,t} = \left[P_{H,i,t}^{1-m} + (d_P P_{F,i,t})^{1-m}\right]^{\frac{1}{1-m}}.
+\]
+把最终品需求 $Y_{i,t} = P_{i,t}^{-\rho} Y_t$（取 $P_t = 1$）代入批发品需求 $Y_{H,i,t} = (P_{H,i,t}/P_{i,t})^{-m} Y_{i,t}$，得到本国企业 $i$ 面临的完整需求函数：
+\begin{equation}\label{eq:nested-demand-audit}
+  Y_{H,i,t} = P_{H,i,t}^{-m}\, P_{i,t}^{m - \rho}\, Y_t.
+\end{equation}
+由于每个品种 $i$ 内部仅有两家离散厂商，本国企业 $i$ 调价直接改变品种价格指数 $P_{i,t}$，其对数弹性恰等于本国产品在该品种内的支出份额 $s_{H,i,t} = \frac{P_{H,i,t}^{1-m}}{P_{H,i,t}^{1-m} + (d_P P_{F,i,t})^{1-m}}$。对~\eqref{eq:nested-demand-audit} 取对数求偏导，即得严格的 Atkeson–Burstein 需求弹性：
+\begin{equation}\label{eq:ab-elas-audit}
+  \varepsilon_{H,i,t}
+  \equiv -\elas{Y_{H,i,t}}{P_{H,i,t}}
+  = m - (m - \rho)s_{H,i,t}
+  = m(1 - s_{H,i,t}) + \rho s_{H,i,t}.
+\end{equation}
+
+\begin{pitfallbox}{为什么 $\rho = 21$ 在附录 A.2 中凭空消失，并引发五倍净加成跳变？}
+原论文 Appendix~A.2（p.~A-2 式~(A.3) 与 p.~A-3）在求导之前就将对称均衡结果 $P_{i,t} = 1$ 代入需求式并冻结了 $Y_{i,t}$，丢掉了企业调价经由 $P_{i,t}$ 影响品种总需求的反馈项 $(m - \rho)s_{H,i,t}$，直接写成 $Y_{H,i,t} = P_{H,i,t}^{-m} Y_{i,t}$，从而推出与 $\rho$ 无关的固定加成 $P_{H,i,t} = \frac{m}{m-1}\MC_t$。在 Table~1 对称开放基准（$\rho = 21, m = 5, d_P = 1, s_H = 0.5$）下：
+\begin{itemize}
+  \item \textbf{封闭经济加成}：$\mu_{\text{closed}} = \frac{\rho}{\rho - 1} = \frac{21}{20} = 1.05$（净加成率 $5.00\%$）；
+  \item \textbf{倒置嵌套严格弹性与加成}：$\varepsilon_H = 5\times 0.5 + 21\times 0.5 = 13$，对应 $\mu_{\text{AB}} = \frac{13}{12} \approx 1.0833$（净加成率 $8.33\%$）；
+  \item \textbf{原论文开放经济误推加成}：$\mu_{\text{open, WP}} = \frac{m}{m - 1} = \frac{5}{4} = 1.25$（净加成率 $25.00\%$）。
+\end{itemize}
+这一步错误使品种弹性 $\rho = 21$ 在开放均衡系统中完全失效，并使经济从封闭切换到开放时，毛加成由 $1.05$ 跳升至 $1.25$（相对增幅 $19.05\%$），\textbf{净加成扭曲率人为放大为原来的 $5$ 倍}（$5\% \to 25\%$）。在稳态福利比较中，过高的垄断加成系统性压低了开放经济的产出与福利水平，直接改变 Figure~1–2 曲线位置与 Table~2 参与区间。此外，即使按严格弹性 $\varepsilon_H = 13$ 重算，利润指数 $\theta_{\text{AB}} = \frac{1}{3}\times 1\times (13 - 1) = 4 > 1$，可见硬伤一与硬伤二相互独立，须分别修复。
+\end{pitfallbox}
+
+\subsection{检验三：贸易与数据壁垒楔子的宏观核算漏出}\label{sec:audit-wedges}
+
+原论文 §2.2（p.~10–12）对进口商品引入价格乘数 $d_P, d_P^*$，对进口工作数据引入价格乘数 $d_D^* f_t$ 与 $d_D f_t^*$，并在文字中兼以“关税”和“冰山成本”加以解释。下面逐项合并两国四个部门的会计恒等式，核对这四项价格楔子的实际去向。
+
+\begin{stepbox}{手算 5：两国国民账户合并与世界资源净漏出 $\Delta_{\text{leak},t}$ 核算}
+以本国最终品为共同计价物（$P_t = 1$），写出原论文 §2.2 与 Appendix~A.2 中本国四个部门的精确恒等式：
+\begin{enumerate}
+  \item \textbf{家庭预算约束（p.~10，不含政府定额返还项 $T_t$）}：记本国当期净对外资产增量为 $\mathrm{CA}_{H,t} \equiv (B_{H,t} - R_{t-1}B_{H,t-1}) + (B_{F,t} - R_{t-1}^* B_{F,t-1})$，则
+  \[
+    C_t + I_t + \mathrm{CA}_{H,t} = w_t N_t + r_t K_t + P_{D,t}D_t + F_t.
+  \]
+  \item \textbf{最终品与批发商零利润（含商品市场出清 $Y_t = C_t + I_t$）}：
+  \[
+    C_t + I_t = Y_t = P_{H,t}Y_{H,t} + d_P P_{F,t}Y_{F,t}.
+  \]
+  \item \textbf{中间品企业利润汇总（生产约束式~(7) $Y_{H,t} + Y_{H,t}^* = A_t(\Phi_t^\xi K_t)^\alpha n_t^{1-\alpha}$ 不含 $d_P^*$）}：
+  \[
+    F_t = P_{H,t}Y_{H,t} + P_{H,t}^* Y_{H,t}^*
+          - r_t K_t - w_t n_t
+          - P_{\varphi,H,t}\varphi_{H,t} - d_D^* f_t P_{\varphi,F,t}\varphi_{F,t}.
+  \]
+  \item \textbf{数据商零利润（数据加工式~(10)–(11) 不含跨境损耗，且 $N_t = n_t + l_{H,t} + l_{H,t}^*$）}：
+  \[
+    P_{D,t}D_t + w_t(l_{H,t} + l_{H,t}^*) = P_{\varphi,H,t}\varphi_{H,t} + P_{\varphi,H,t}^*\varphi_{H,t}^*.
+  \]
+\end{enumerate}
+将第 2、3、4 式代入第 1 式，所有国内收支项（$r_t K_t$、$w_t N_t$、$P_{D,t}D_t$、$P_{H,t}Y_{H,t}$、$P_{\varphi,H,t}\varphi_{H,t}$）逐项精确抵消，留下本国经常账户：
+\[
+  \mathrm{CA}_{H,t}
+  = \bigl(P_{H,t}^* Y_{H,t}^* - d_P P_{F,t}Y_{F,t}\bigr)
+    + \bigl(P_{\varphi,H,t}^*\varphi_{H,t}^* - d_D^* f_t P_{\varphi,F,t}\varphi_{F,t}\bigr).
+\]
+对称写出外国在同一共同计价物下的经常账户：
+\[
+  \mathrm{CA}_{F,t}
+  = \bigl(P_{F,t}Y_{F,t} - d_P^* P_{H,t}^* Y_{H,t}^*\bigr)
+    + \bigl(P_{\varphi,F,t}\varphi_{F,t} - d_D f_t^* P_{\varphi,H,t}^*\varphi_{H,t}^*\bigr).
+\]
+将两国经常账户相加并取负号，得到世界总资源每期的净漏出量：
+\begin{equation}\label{eq:world-leakage}
+  \begin{aligned}
+    \Delta_{\text{leak},t}
+    \equiv -\bigl(\mathrm{CA}_{H,t} + \mathrm{CA}_{F,t}\bigr)
+    ={}& (d_P - 1)P_{F,t}Y_{F,t} + (d_P^* - 1)P_{H,t}^* Y_{H,t}^* \\
+       & + (d_D^* f_t - 1)P_{\varphi,F,t}\varphi_{F,t}
+         + (d_D f_t^* - 1)P_{\varphi,H,t}^*\varphi_{H,t}^*.
+  \end{aligned}
+\end{equation}
+\end{stepbox}
+
+世界债券市场出清要求两国净对外资产增量之和恒为零（$\mathrm{CA}_{H,t} + \mathrm{CA}_{F,t} = 0$），但式~\eqref{eq:world-leakage} 显示只要任一壁垒乘数大于~$1$，差额 $(d_P - 1)P_{F,t}Y_{F,t}$ 与 $(d_D^* f_t - 1)P_{\varphi,F,t}\varphi_{F,t}$ 既未作为政府收入返还本国家庭，也未作为真实运输损耗进入生产函数，直接从两国国民账户中漏出。
+
+这一核算缺口直接偏向原论文 Figure~5(b) 的核心政策结论。在标准大国最优关税分析中，一国单边征收正关税（$d_P > 1$）之所以能改善本国福利，依赖关税收入返还捕获一阶贸易条件改善收益；一旦返还项从家庭预算中消失，提高 $d_P$ 仅剩下相对价格扭曲与国民收入净蒸发，机制上必然将本国单边最优商品进口壁垒推向零关税角点解 $d_P = 1$。
+
+\subsection{检验四：不对称稳态的单位权重风险分担与三处局部设定问题}\label{sec:audit-risk-sharing}
+
+原论文 §2.2（p.~10）在两国居民预算约束中仅引入两种无风险债券 $B_{H,t}, B_{F,t}$，并未设定完备的状态依存证券市场；但在均衡定义（p.~13）中直接加入了单位权重的完全风险分担条件：
+\begin{equation}\label{eq:unit-risk-sharing}
+  \left(\frac{C_t^*}{C_t}\right)^{-\sigma} = P_t^*.
+\end{equation}
+
+\begin{stepbox}{手算 6：单位权重风险分担隐含的名义消费支出比}
+对式~\eqref{eq:unit-risk-sharing} 两边同时取 $-\frac{1}{\sigma}$ 次幂，得到两国实际消费量之比：
+\[
+  \frac{C_t^*}{C_t} = (P_t^*)^{-\frac{1}{\sigma}}.
+\]
+为了在同一货币口径（本国最终品 $P_t = 1$）下比较两国消费总支出，两边同乘外国物价水平 $P_t^*$：
+\begin{equation}\label{eq:exp-ratio}
+  \frac{P_t^* C_t^*}{C_t} = (P_t^*)^{1 - \frac{1}{\sigma}}.
+\end{equation}
+代入 Table~1 基准参数 $\sigma = 2$（指数 $1 - 1/2 = 1/2$），上式简化为
+\begin{equation}\label{eq:exp-ratio-sqrt}
+  \frac{P_t^* C_t^*}{C_t} = (P_t^*)^{1/2} = \sqrt{P_t^*}.
+\end{equation}
+\end{stepbox}
+
+在对称国家（$\xi = \xi^*$）的脉冲响应起点，对称稳态天然有 $\bar P^* = 1$，取单位权重尚属自洽。但在原论文 §3.2（Figure~1–4 与 Table~2）的\textbf{不对称稳态比较}（$\xi \neq \xi^*$）中，继续强行固定单位权重会引发系统性偏差：当本国数据重要性更高（$\xi > \xi^*$）时，本国全要素生产率更高、本国商品更便宜，导致外国相对物价指数 $P^* > 1$。此时式~\eqref{eq:exp-ratio-sqrt} 强行要求
+\[
+  \frac{P^* C^*}{C} = \sqrt{P^*} > 1,
+\]
+即按共同计价物折算，低生产率外国的消费支出必须严格高于高生产率本国。这等价于在不对称稳态中凭空施加了一笔从高~$\xi$ 国流向低~$\xi$ 国的永久性无偿消费转移，人为压低了高~$\xi$ 国的开放福利、抬高了低~$\xi$ 国的“后发优势”，直接左右 Figure~1–2 福利曲线的交叉点与 Table~2 的参与区间边界。
+
+\subsubsection{补充核验：附录与子模型切换中的三处局部设定不一致}\label{sec:audit-local}
+
+\begin{pitfallbox}{三处需同步清理的局部方程细节}
+除上述四项结构性问题外，原论文附录与子模型切换还存在三处需同步修正的局部设定问题：
+\begin{enumerate}
+  \item \textbf{随机数据 Euler 方程的期望拆离}：Appendix~A.1（p.~A-1）与 A.2（p.~A-3）先定义 $Q_{t,t+1} = \beta\E_t(C_{t+1}^{-\sigma}/C_t^{-\sigma})$，再将随机数据 Euler 写作 $P_{\varphi,t} = Q_{t,t+1}\E_t[\cdots]$。因一般有 $\E_t[M_{t,t+1}X_{t+1}] = \E_t[M_{t,t+1}]\E_t[X_{t+1}] + \mathrm{Cov}_t(M_{t,t+1}, X_{t+1})$，拆离期望遗漏了风险协方差项（资本 Euler 存在同样笔误）。
+  \item \textbf{数据商问题的自由选价变量}：Appendix~A.1（p.~A-2）与 A.2（p.~A-3 式~(A.5)）将工作数据售价 $P_{i,\varphi,t}$ 列入数据商 `max` 选择变量，却未写出价格竞争上限 $P_{i,\varphi,t} \le P_{\varphi,t}$ 或企业需求约束；若把价格当作无约束自由变量最大化线性收入，目标同样趋于 $+\infty$。
+  \item \textbf{禁流基准与开放极限的 CES 归一化断裂}：§2.3（p.~13）在“仅商品贸易”基准下直接将式~(9) 替换为 $\varphi_t = \varphi_{H,t}$。然而在数据复合函数式~(9) 中令 $\varphi_{F,t} \to 0$（当 $\omega > 1$），所得极限值为
+  \[
+    \lim_{\varphi_{F,t}\to 0}
+    \left[\chi^{\frac{1}{\omega}}\varphi_{H,t}^{\frac{\omega-1}{\omega}}
+          + (1-\chi)^{\frac{1}{\omega}}\varphi_{F,t}^{\frac{\omega-1}{\omega}}\right]^{\frac{\omega}{\omega-1}}
+    = \chi^{\frac{1}{\omega - 1}}\varphi_{H,t}.
+  \]
+  代入基准 $\chi = 0.5, \omega = 5$ 手算得缩放因子 $0.5^{1/4} \approx 0.8409 \neq 1$（且当 $\omega \le 1$ 时极限直接归零）。直接改写为 $\varphi_t = \varphi_{H,t}$ 会在“数据进口壁垒趋于无穷大（$d_D^* \to \infty$）”与“禁止数据流动”之间制造 $1 - 0.8409 = 15.91\%$ 的非连续有效数据跳跃。
+\end{enumerate}
+\end{pitfallbox}
+
+% ==============================================================================
+\section{四项结构性硬伤的逐式改错实战}\label{sec:fixes-four}
+
+发现模型问题只是第一步，做理论研究更关键的能力是\textbf{逐式写出逻辑自洽、可重算的修复方程}。本章针对第~\ref{sec:audit-four}~章检验出的四项结构性问题与三处局部笔误，逐一推导修复后的精确方程，并在章末整理一份修复后重算封闭与开放均衡的执行步骤清单。
+
+\subsection{改错一：修复企业有限最优与非负利润}\label{sec:fix-finite-opt}
+
+闭合企业动态最优化有三条结构清晰的主路径（方案~A、B、C）以及一项凸安装成本稳健性对照，以下逐式推导并核验各自凹性与盈利条件。
+
+\subsubsection{方案 A（有界有效数据服务）：保留非竞争与资本增强直觉}
+
+将生产函数式~(4)/(7) 中的幂函数 $\Phi_{i,t}^\xi$ 替换为光滑、单调、具有信息饱和上界的有效数据服务函数 $g(\Phi_{i,t})$：
+\begin{equation}\label{eq:fix-bounded-g}
+  Y_{i,t} = A_t\bigl[g(\Phi_{i,t})\,k_{i,t}\bigr]^\alpha n_{i,t}^{1-\alpha},
+  \qquad
+  g(\Phi) = \bar g \exp\!\left\{\frac{\xi}{\kappa}\left[1 - \left(\frac{\Phi}{\bar\Phi}\right)^{-\kappa}\right]\right\},
+  \qquad \kappa > 0.
+\end{equation}
+
+\begin{intuitionbox}{改错推导 1A：核验 $g(\Phi)$ 的稳态水平、局部弹性、远端上界与新数据 Euler}
+\textbf{第 1 步（参考稳态水平）}：令 $\Phi = \bar\Phi$，方括号内 $1 - 1^{-\kappa} = 0$，故 $g(\bar\Phi) = \bar g e^0 = \bar g$。\\
+\textbf{第 2 步（逐行推导对数弹性 $\varepsilon_g(\Phi)$）}：先对 $g(\Phi)$ 取自然对数：
+\[
+  \ln g(\Phi) = \ln\bar g + \frac{\xi}{\kappa}\left[1 - \left(\frac{\Phi}{\bar\Phi}\right)^{-\kappa}\right].
+\]
+两边对 $\Phi$ 求导（注意 $-\kappa$ 移下来与前面负号抵消）：
+\[
+  \dv{\ln g(\Phi)}{\Phi}
+  = \frac{\xi}{\kappa}\cdot\kappa\left(\frac{\Phi}{\bar\Phi}\right)^{-\kappa-1}\frac{1}{\bar\Phi}
+  = \xi\left(\frac{\Phi}{\bar\Phi}\right)^{-\kappa}\frac{1}{\Phi}.
+\]
+两边同乘 $\Phi$，得到状态依赖的对数弹性：
+\begin{equation}\label{eq:eps-g}
+  \varepsilon_g(\Phi) \equiv \dv{\ln g(\Phi)}{\ln\Phi} = \xi\left(\frac{\Phi}{\bar\Phi}\right)^{-\kappa}.
+\end{equation}
+在参考稳态处 $\varepsilon_g(\bar\Phi) = \xi$，完整保留了参数 $\xi$ 的局部数据重要性含义；随着 $\Phi$ 增大，$\varepsilon_g(\Phi)$ 严格递减并趋于~$0$。\\
+\textbf{第 3 步（远端有限上界与局部凹性条件）}：因 $\kappa > 0$，当 $\Phi \to \infty$ 时 $(\Phi/\bar\Phi)^{-\kappa} \to 0$，因此
+\begin{equation}\label{eq:g-upper-bound}
+  \lim_{\Phi \to \infty} g(\Phi) = \bar g \exp\!\left(\frac{\xi}{\kappa}\right) < \infty.
+\end{equation}
+此时经营毛利 $\pi^{\op}(\Phi) = \tilde C_e[g(\Phi)]^{\alpha(e-1)}$ 存在有限上界，消除了任意 $L \to \infty$ 的向上发散偏离。令 $p(\Phi) \equiv [g(\Phi)]^{\alpha(e-1)}$，由 $p'(\Phi) = \alpha(e-1)\frac{\varepsilon_g(\Phi)}{\Phi}p(\Phi)$ 再求二阶导并整理：
+\[
+  \frac{\Phi p''(\Phi)}{p'(\Phi)}
+  = \dv{\ln\varepsilon_g(\Phi)}{\ln\Phi} - 1 + \dv{\ln p(\Phi)}{\ln\Phi}
+  = -\kappa - 1 + \alpha(e-1)\varepsilon_g(\Phi).
+\]
+在 $\Phi = \bar\Phi$ 处满足局部严格凹性 $p''(\bar\Phi) < 0$ 的充要条件为
+\begin{equation}\label{eq:kappa-cond}
+  \kappa > \alpha\xi(e - 1) - 1 = \theta - 1.
+\end{equation}
+代入 Table~1 基准：封闭经济需 $\kappa > \frac{20}{3} - 1 = \frac{17}{3} \approx 5.667$，开放经济（$\xi = 1, m = 5$）需 $\kappa > \frac{4}{3} - 1 = \frac{1}{3} \approx 0.333$。在此基础上同步核验参与条件 $V_{\SSval} \ge V_{\coast}$，即可兼顾局部凹性与排除停购偏离。\\
+\textbf{第 4 步（写出替换后的新数据 Euler 方程）}：由 $\pdv{T}{\Phi} = \alpha\frac{g'(\Phi)}{g(\Phi)}T = \alpha\varepsilon_g(\Phi)\frac{T}{\Phi}$，只需将原 Euler 方程中的常数 $\xi$ 替换为状态依赖弹性 $\varepsilon_g(\Phi_{i,t+1})$，并采用联合期望形式：
+\begin{equation}\label{eq:euler-bounded-g}
+  P_{\varphi,t}
+  = \E_t\!\left\{M_{t,t+1}\left[
+      \alpha\,\varepsilon_g(\Phi_{i,t+1})\,\MC_{t+1}\frac{T_{i,t+1}}{\Phi_{i,t+1}}
+      + (1-\delta_\Phi)P_{\varphi,t+1}
+    \right]\right\}.
+\end{equation}
+\end{intuitionbox}
+
+\subsubsection{方案 B：CRS 要素份额重设与参数凹性证明}
+
+若希望保持幂函数形式并与宏观要素收入份额核算相容，应将中间品技术改写为对 $(\Phi_i, k_i, n_i)$ 联合规模报酬不变（CRS）的 Cobb–Douglas 形式：
+\begin{equation}\label{eq:fix-crs-prod}
+  Y_{i,t} = A_t\,\Phi_{i,t}^{\alpha_D}\,k_{i,t}^{\alpha_K}\,n_{i,t}^{1 - \alpha_D - \alpha_K},
+  \qquad
+  \alpha_D > 0,\quad \alpha_K > 0,\quad \alpha_D + \alpha_K < 1.
+\end{equation}
+
+\begin{intuitionbox}{改错推导 1B：证明 CRS 下目标严格全局凹且稳态现金利润恒为正}
+\textbf{第 1 步（固定 $\Phi_i$ 下的短期可变总成本）}：给定 $\Phi_i > 0$ 与目标产量 $y_i$，最小化 $r k_i + w n_i$ 受限于 $A\Phi_i^{\alpha_D}k_i^{\alpha_K}n_i^{1-\alpha_D-\alpha_K} \ge y_i$。设约束乘子（短期边际成本）为 $\MC$，一阶条件给出
+\[
+  r k_i = \alpha_K\,\MC\cdot y_i,
+  \qquad
+  w n_i = (1 - \alpha_D - \alpha_K)\,\MC\cdot y_i.
+\]
+两式相加得短期可变总成本 $\mathrm{TC} \equiv r k_i + w n_i = (1 - \alpha_D)\,\MC\cdot y_i$，于是 $k_i = \frac{\alpha_K}{1-\alpha_D}\frac{\mathrm{TC}}{r}$、$n_i = \frac{1-\alpha_D-\alpha_K}{1-\alpha_D}\frac{\mathrm{TC}}{w}$。代回生产函数反解 $\mathrm{TC}$：
+\begin{align*}
+  \mathrm{TC}(y_i; \Phi_i) &= \tilde c_0\,\Phi_i^{-\frac{\alpha_D}{1-\alpha_D}} y_i^{\frac{1}{1-\alpha_D}},\\
+  \tilde c_0 &\equiv (1-\alpha_D)
+                     \left(\frac{r}{\alpha_K}\right)^{\frac{\alpha_K}{1-\alpha_D}}
+                     \left(\frac{w}{1-\alpha_D-\alpha_K}\right)^{\frac{1-\alpha_D-\alpha_K}{1-\alpha_D}}
+                     A^{-\frac{1}{1-\alpha_D}} > 0.
+\end{align*}
+因 $1/(1-\alpha_D) > 1$，短期总成本随产量严格凸增。
+
+\textbf{第 2 步（消去最优产量，求经营毛利弹性 $\theta_{\text{CRS}}$）}：最大化 $\pi_i = Y^{1/e}y_i^{\frac{e-1}{e}} - \tilde c_0\Phi_i^{-\frac{\alpha_D}{1-\alpha_D}} y_i^{\frac{1}{1-\alpha_D}}$，对 $y_i$ 求导得
+\[
+  \frac{e-1}{e} Y^{1/e} y_i^{-1/e}
+  = \frac{1}{1-\alpha_D}\tilde c_0\Phi_i^{-\frac{\alpha_D}{1-\alpha_D}} y_i^{\frac{\alpha_D}{1-\alpha_D}}.
+\]
+合并 $y_i$ 的幂次：$\frac{1}{e} + \frac{\alpha_D}{1-\alpha_D} = \frac{1 + \alpha_D(e-1)}{e(1-\alpha_D)}$，故最优产量满足 $y_i^*(\Phi_i) \propto \Phi_i^{\frac{\alpha_D e}{1 + \alpha_D(e-1)}}$。再注意到一阶条件意味着 $\mathrm{TC} = (1-\alpha_D)\frac{e-1}{e}\Rev$，代回经营毛利即得 $\pi^{\op}(\Phi_i) = C_{\text{CRS}}\Phi_i^{\theta_{\text{CRS}}}$，其弹性为
+\begin{equation}\label{eq:theta-crs}
+  \theta_{\text{CRS}}
+  = \frac{\alpha_D e}{1 + \alpha_D(e-1)}\cdot\frac{e-1}{e}
+  = \frac{\alpha_D(e - 1)}{1 + \alpha_D(e - 1)} \in (0, 1).
+\end{equation}
+对任意 $\alpha_D \in (0, 1)$ 与任意 $e > 1$，分子严格小于分母，故 $\theta_{\text{CRS}} < 1$ 恒成立，二阶导数 $h''(\Phi) = \theta_{\text{CRS}}(\theta_{\text{CRS}} - 1)C_{\text{CRS}}\Phi^{\theta_{\text{CRS}}-2} < 0$ 处处为负，目标函数严格全局凹。
+
+\textbf{第 3 步（手算证明稳态现金利润份额恒严格为正）}：由上一步知可变成本占比 $\mathrm{TC}/\Rev = (1-\alpha_D)\frac{e-1}{e}$，故经营毛利占比为
+\[
+  \frac{\pi^{\op}}{\Rev}
+  = 1 - (1 - \alpha_D)\frac{e-1}{e}
+  = \frac{1}{e} + \alpha_D\frac{e-1}{e}.
+\]
+而数据 Euler 条件给出 $u_\Phi q\bar\Phi = \alpha_D\,\MC\cdot Y = \alpha_D\frac{e-1}{e}\Rev$，故数据采购支出占比为 $\frac{q\bar\varphi}{\Rev} = \frac{\delta_\Phi}{u_\Phi}\alpha_D\frac{e-1}{e}$。两式相减，并代入 $u_\Phi - \delta_\Phi = \frac{1}{\beta} - 1 = \frac{1-\beta}{\beta}$ 化简：
+\begin{align}
+  \frac{F_{\text{CRS}}}{\Rev}
+  &= \frac{1}{e} + \left(1 - \frac{\delta_\Phi}{u_\Phi}\right)\alpha_D\frac{e-1}{e} \nonumber\\
+  &= \frac{1}{e} + \frac{u_\Phi - \delta_\Phi}{u_\Phi}\alpha_D\frac{e-1}{e}
+   = \frac{1}{e} + \frac{\alpha_D(1 - \beta)}{\beta u_\Phi}\frac{e - 1}{e} > \frac{1}{e} > 0.
+  \label{eq:crs-profit-positive}
+\end{align}
+\stepnote{在 Table~1 参数下 $\frac{1-\beta}{\beta u_\Phi} = \frac{40}{139} \approx 0.2878$。封闭经济（$\rho = 21$）取 $\alpha_D = 0.10, 0.25, 0.40$ 时，$\theta_{\text{CRS}}$ 分别为 $0.667, 0.833, 0.889$（均小于~$1$），稳态净利润率分别为 $7.50\%, 11.61\%, 15.72\%$，直接兼容原论文设想的 $10\%$–$40\%$ 数据收入份额。若坚持保留原内部递增报酬形式 $(\Phi^\xi k)^\alpha n^{1-\alpha}$，则须参照前序文献显式约束参数区间满足 $\alpha\xi(e-1) < 1$（封闭 $\xi < 0.15$，开放 $\xi < 0.75$）。}
+\end{intuitionbox}
+
+\subsubsection{方案 C：有限数据包与固定许可费合同，及凸安装成本对照}
+
+\begin{intuitionbox}{改错推导 1C：显式授权合同重构与凸安装成本的 Euler 修正}
+\textbf{路径一（有限数据包 $+$ 固定许可费合同）}。若按原论文正文直觉将数据商理解为“清洗出一个共同数据包 $\bar\varphi_t$ 并向所有企业非竞争授权”，则应同步修改企业选择集与定价机制：
+\begin{enumerate}
+  \item \textbf{受限选择集与固定许可费}：企业面对共同数据包上限 $0 \le \varphi_{i,t} \le \bar\varphi_t$，作二元订阅选择 $s_{i,t} \in \{0, 1\}$，支付与企业自身使用规模无关的固定接入许可费 $F_{\lic,t}$，不再按线性边际单价写出无约束采购 Euler。
+  \item \textbf{企业动态参与约束}：均衡许可费须保证企业自愿订阅的贴现现值不低于永久停购的现值：
+  \begin{equation}\label{eq:lic-ic}
+    V_t\bigl(\text{订阅};\ \Phi_{i,t},\ F_{\lic,t}\bigr)
+    \ge V_t\bigl(\text{停购};\ \Phi_{i,t}\bigr).
+  \end{equation}
+  \item \textbf{数据商自由进入零利润条件}：由每家企业缴纳的固定许可费汇总覆盖原始数据采购与两类加工工资：
+  \begin{equation}\label{eq:lic-zp}
+    \int_0^1 F_{\lic,i,t}\dd i = P_{D,t}D_t + w_t\bigl(l_{H,t} + l_{H,t}^*\bigr).
+  \end{equation}
+\end{enumerate}
+
+\textbf{路径二（凸安装成本稳健性对照）}。若保留线性单价 $q_t$ 与原生产函数，也可在企业目标中引入数据治理与系统接入的凸安装成本 $\Gamma(\varphi_{i,t}) = \frac{\kappa_c}{1+\nu}\varphi_{i,t}^{1+\nu}$（$\kappa_c > 0, \nu > 0$，同时在商品市场出清中扣除 $\int_0^1\Gamma(\varphi_{i,t})\dd i$）。由 Bellman 方程
+\[
+  V_t(\Phi_t) = \max_{\varphi_t \ge 0}\Bigl\{\mathcal{R}_t(\Phi_t) - q_t\varphi_t - \Gamma(\varphi_t)
+                + \E_t\bigl[M_{t,t+1}V_{t+1}((1-\delta_\Phi)\Phi_t + \varphi_t)\bigr]\Bigr\},
+\]
+一阶条件为 $q_t + \Gamma'(\varphi_t) = \E_t[M_{t,t+1}V_{\Phi,t+1}]$，包络条件为 $V_{\Phi,t} = \alpha\xi\MC_t\frac{T_t}{\Phi_t} + (1-\delta_\Phi)[q_t + \Gamma'(\varphi_t)]$，联立得修正后的数据 Euler 方程：
+\begin{equation}\label{eq:euler-convex-cost}
+  q_t + \kappa_c\varphi_t^\nu
+  = \E_t\!\left\{M_{t,t+1}\left[
+      \alpha\xi\,\MC_{t+1}\frac{T_{t+1}}{\Phi_{t+1}}
+      + (1-\delta_\Phi)\bigl(q_{t+1} + \kappa_c\varphi_{t+1}^\nu\bigr)
+    \right]\right\}.
+\end{equation}
+令一次性向上偏离 $-q L - \frac{\kappa_c}{1+\nu}L^{1+\nu} + \beta C_e L^\theta$ 在 $L \to \infty$ 时发散至 $-\infty$，必须要求安装成本阶数满足
+\begin{equation}\label{eq:convex-curv}
+  1 + \nu > \theta.
+\end{equation}
+在封闭经济基准 $\theta = 20/3 \approx 6.667$ 下，该条件要求 $1 + \nu > 6.667$（例如取 $\nu = 6.5$），曲率偏陡，因此该方案适合作为数值稳健性对照，结构基准宜首选方案~A 或方案~B。
+\end{intuitionbox}
+
+\subsection{改错二：修复开放嵌套 CES 与消除加成跳变}\label{sec:fix-nested-ces}
+
+针对检验二揭示的嵌套顺序倒置与 $1.05 \to 1.25$ 加成跳变，有两种逻辑自洽的完整写法：
+
+\begin{intuitionbox}{改错推导 2：恢复标准 Gal\'{\i}–Monacelli 嵌套，或采用 Atkeson–Burstein 可变加成}
+\textbf{改法 A（推荐基准：恢复 Gal\'{\i}–Monacelli 标准嵌套顺序）}。将\textbf{外层}设为本国商品篮子 $Y_{H,t}$ 与进口商品篮子 $Y_{F,t}$ 按国别弹性 $m$ 合成，\textbf{内层}设为各篮子内部按品种弹性 $\rho$ 聚合单位测度连续企业 $i \in [0, 1]$：
+\begin{align}
+  Y_t &= \left[\gamma_H^{\frac{1}{m}} Y_{H,t}^{\frac{m-1}{m}}
+              + (1-\gamma_H)^{\frac{1}{m}} Y_{F,t}^{\frac{m-1}{m}}\right]^{\frac{m}{m-1}}, \label{eq:fix-gm-ces}\\
+  Y_{H,t} &= \left(\int_0^1 Y_{H,i,t}^{\frac{\rho-1}{\rho}}\dd i\right)^{\frac{\rho}{\rho-1}},
+  \qquad
+  Y_{F,t} = \left(\int_0^1 Y_{F,i,t}^{\frac{\rho-1}{\rho}}\dd i\right)^{\frac{\rho}{\rho-1}}. \nonumber
+\end{align}
+\textbf{手推验证垄断加成统一性}：
+\begin{enumerate}
+  \item 外层成本最小化给出国别篮子需求 $Y_{H,t} = \gamma_H(P_{H,t}/P_t)^{-m}Y_t$ 与总体价格指数 $P_t = [\gamma_H P_{H,t}^{1-m} + (1-\gamma_H)(d_P P_{F,t})^{1-m}]^{\frac{1}{1-m}} = 1$；
+  \item 内层成本最小化给出单家企业需求 $Y_{H,i,t} = (P_{H,i,t}/P_{H,t})^{-\rho}Y_{H,t} = \gamma_H P_{H,i,t}^{-\rho} P_{H,t}^{\rho-m} Y_t$，其中篮子价格 $P_{H,t} = (\int_0^1 P_{H,i,t}^{1-\rho}\dd i)^{\frac{1}{1-\rho}}$；
+  \item 因单家企业 $i$ 在连续统 $[0, 1]$ 上勒贝格测度为零，调整自身售价不影响篮子价格（$\pdv{P_{H,t}}{P_{H,i,t}} = 0$），故需求弹性恒为 $-\elas{Y_{H,i,t}}{P_{H,i,t}} = \rho$（出口市场同理为 $\rho$）；
+  \item 由此，封闭经济与开放经济的定价规则完全统一为
+  \begin{equation}\label{eq:fix-gm-markup}
+    P_{H,i,t} = P_{H,i,t}^* = \frac{\rho}{\rho - 1}\MC_t = 1.05\,\MC_t,
+  \end{equation}
+  开放切换不再产生人为的加成跳变。
+\end{enumerate}
+
+\textbf{改法 B（保留原倒置嵌套，采用严格 Atkeson–Burstein 可变加成）}。若研究目标明确指向“同一品种内本国与外国两家离散寡头直接竞争”，则保留式~(6) 并将企业定价替换为市场份额依赖的可变加成方程组：
+\begin{align}
+  P_{H,i,t} &= \frac{\varepsilon_{H,i,t}}{\varepsilon_{H,i,t} - 1}\MC_t,
+  \qquad
+  \varepsilon_{H,i,t} = m(1 - s_{H,i,t}) + \rho s_{H,i,t}, \nonumber\\
+  s_{H,i,t} &= \frac{P_{H,i,t}^{1-m}}{P_{H,i,t}^{1-m} + (d_P P_{F,i,t})^{1-m}},
+  \label{eq:fix-ab-dom}\\[4pt]
+  P_{H,i,t}^* &= \frac{\varepsilon_{H,i,t}^*}{\varepsilon_{H,i,t}^* - 1}\MC_t,
+  \qquad
+  \varepsilon_{H,i,t}^* = m(1 - s_{H,i,t}^*) + \rho s_{H,i,t}^*, \nonumber\\
+  s_{H,i,t}^* &= \frac{(d_P^* P_{H,i,t}^*)^{1-m}}{(d_P^* P_{H,i,t}^*)^{1-m} + (P_{F,i,t}^*)^{1-m}}.
+  \label{eq:fix-ab-exp}
+\end{align}
+在对称开放点（$s_H = s_H^* = 0.5$）处加成为 $13/12 \approx 1.0833$；在不对称状态（$s_{H,i,t} \neq s_{H,i,t}^*$）下，企业内生按目的地实施差异化定价（pricing-to-market）。
+\end{intuitionbox}
+
+\subsection{改错三：补齐贸易与数据壁垒的宏观入账闭合}\label{sec:fix-wedges}
+
+商品进口壁垒与跨境数据壁垒在现实政策中承担不同职能：用于政策博弈的商品壁垒 $d_P, d_P^*$ 对应政府征收的海关关税，带来返还家庭的财政收入；跨境数据壁垒 $d_D, d_D^*$ 则主要源于安全评估、隐私脱敏与合规审查等人工投入。为消除检验三算出的世界资源净漏出 $\Delta_{\text{leak},t}$，在§3.3 政策博弈中推荐采用“商品关税返还 + 数据合规服务部门”组合闭合口径，并与全返还、全冰山两类单一对照口径保持严格区分：
+
+\begin{intuitionbox}{改错推导 3：推荐组合口径与两类单一对照口径的闭合方程}
+\textbf{（1）推荐组合口径（用于 §3.3 政策博弈）：商品关税定额返还 + 数据合规服务部门}。在两国居民预算约束右端纳入商品关税定额返还项 $T_t^{\text{goods}}$ 与 $(T_t^{\text{goods}})^*$：
+\begin{equation}\label{eq:fix-compliance-budget}
+  C_t + I_t + B_{H,t} + B_{F,t}
+  = w_t N_t + r_t K_t + R_{t-1}B_{H,t-1} + R_{t-1}^* B_{F,t-1} + P_{D,t}D_t + F_t + T_t^{\text{goods}},
+\end{equation}
+其中商品关税返还额等于本国进口商品的价格楔子收入：
+\begin{equation}\label{eq:fix-goods-rebate}
+  T_t^{\text{goods}} = (d_P - 1)P_{F,t}Y_{F,t},
+  \qquad
+  (T_t^{\text{goods}})^* = (d_P^* - 1)P_{H,t}^* Y_{H,t}^*.
+\end{equation}
+跨境数据壁垒价差则流向竞争性零利润合规服务部门，雇佣合规劳动 $l_{\text{comp},t}$ 开展审计与脱敏处理。按审查发生地分为两种对称归属：
+\begin{itemize}
+  \item \textbf{进口方合规审查（组合口径 A）}：本国合规部门承接进口数据审查，外国对称承接其进口数据审查，
+  \begin{equation}\label{eq:fix-compliance}
+    w_t l_{\text{comp},t} = (d_D^* f_t - 1)P_{\varphi,F,t}\varphi_{F,t},
+    \qquad
+    w_t^* l_{\text{comp},t}^* = (d_D f_t^* - 1)P_{\varphi,H,t}^*\varphi_{H,t}^*.
+  \end{equation}
+  \item \textbf{出口方出境安全评估（组合口径 B）}：本国合规部门承接本国出境数据安全评估，外国对称承接其出境数据评估，
+  \begin{equation}\label{eq:fix-compliance-exp}
+    w_t l_{\text{comp},t} = (d_D f_t^* - 1)P_{\varphi,H,t}^*\varphi_{H,t}^*,
+    \qquad
+    w_t^* l_{\text{comp},t}^* = (d_D^* f_t - 1)P_{\varphi,F,t}\varphi_{F,t}.
+  \end{equation}
+\end{itemize}
+两国扩展后的劳动市场出清条件统一写作：
+\begin{equation}\label{eq:fix-labor-comp}
+  n_t + l_{H,t} + l_{H,t}^* + l_{\text{comp},t} = N_t,
+  \qquad
+  n_t^* + l_{F,t}^* + l_{F,t} + l_{\text{comp},t}^* = N_t^*.
+\end{equation}
+\textbf{闭合核验}：合规部门工资收入 $w_t l_{\text{comp},t}$ 经由劳动总收入 $w_t N_t$ 回流本国家庭。在组合口径~A 下，合并家庭预算得 $\widetilde{\mathrm{CA}}_{H,t} = (P_{H,t}^* Y_{H,t}^* - P_{F,t}Y_{F,t}) + (P_{\varphi,H,t}^*\varphi_{H,t}^* - P_{\varphi,F,t}\varphi_{F,t})$ 与 $\widetilde{\mathrm{CA}}_{F,t} = -\widetilde{\mathrm{CA}}_{H,t}$；在组合口径~B 下，合并得 $\widetilde{\mathrm{CA}}_{H,t} = (P_{H,t}^* Y_{H,t}^* - P_{F,t}Y_{F,t}) + (d_D f_t^* P_{\varphi,H,t}^*\varphi_{H,t}^* - d_D^* f_t P_{\varphi,F,t}\varphi_{F,t})$ 与 $\widetilde{\mathrm{CA}}_{F,t} = -\widetilde{\mathrm{CA}}_{H,t}$。两种归属下均恒有世界净漏出 $\widetilde{\Delta}_{\text{leak},t} = -(\widetilde{\mathrm{CA}}_{H,t} + \widetilde{\mathrm{CA}}_{F,t}) \equiv 0$。
+
+\textbf{（2）全关税 / 收费定额返还对照口径}。若同时将数据壁垒视作不消耗劳动的政府许可收费或数字税，则在两国居民预算约束右端加入总返还项 $T_t$ 与 $T_t^*$：
+\begin{equation}\label{eq:fix-tariff-budget}
+  C_t + I_t + B_{H,t} + B_{F,t}
+  = w_t N_t + r_t K_t + R_{t-1}B_{H,t-1} + R_{t-1}^* B_{F,t-1} + P_{D,t}D_t + F_t + T_t,
+\end{equation}
+按收费归属进口方或设限出口方，分别对应纯财政定额返还：
+\begin{align}
+  T_t &= (d_P - 1)P_{F,t}Y_{F,t} + (d_D^* f_t - 1)P_{\varphi,F,t}\varphi_{F,t}
+  \quad\text{或}\quad (d_P - 1)P_{F,t}Y_{F,t} + (d_D f_t^* - 1)P_{\varphi,H,t}^*\varphi_{H,t}^*, \label{eq:fix-TH}\\
+  T_t^* &= (d_P^* - 1)P_{H,t}^* Y_{H,t}^* + (d_D f_t^* - 1)P_{\varphi,H,t}^*\varphi_{H,t}^*
+  \quad\text{或}\quad (d_P^* - 1)P_{H,t}^* Y_{H,t}^* + (d_D^* f_t - 1)P_{\varphi,F,t}\varphi_{F,t}. \label{eq:fix-TF}
+\end{align}
+代入检验三的合并经常账户，同样恒有 $\widetilde{\Delta}_{\text{leak},t} \equiv 0$。
+
+\textbf{（3）全真实冰山运输与脱敏损耗对照口径}。若把两类壁垒均视作外生自然运输摩擦或数据脱敏中的有效信息折损，则保留无返还项的家庭预算，将出口量在生产函数与数据加工函数中显式乘以损耗系数（运达外国 $1$ 单位须在国内实际生产 $d_P^*$ 单位商品或加工 $d_D f_t^*$ 单位数据）：
+\begin{equation}\label{eq:fix-iceberg}
+  Y_{H,i,t} + d_P^* Y_{H,i,t}^* = A_t\bigl(\Phi_{i,t}^\xi k_{i,t}\bigr)^\alpha n_{i,t}^{1-\alpha},
+  \qquad
+  d_D f_t^*\varphi_{H,t}^* = B D_t^\gamma (l_{H,t}^*)^{1-\gamma},
+\end{equation}
+外国侧对称改为 $Y_{F,i,t}^* + d_P Y_{F,i,t} = A_t^*[(\Phi_{i,t}^*)^{\xi^*} k_{i,t}^*]^\alpha (n_{i,t}^*)^{1-\alpha}$ 与 $d_D^* f_t\varphi_{F,t} = B^*(D_t^*)^\gamma l_{F,t}^{1-\gamma}$。此时楔子转化为实体要素耗费，世界账目自然守恒。
+\end{intuitionbox}
+
+表~\ref{tab:wedge-closure-compare} 汇总了改用推荐组合口径前后，第~15~章基准 CRS 模型（标准 Gal\'{\i}–Monacelli 嵌套，$\xi = \xi^* = 1$）在对称政策博弈（WP Fig.~5–6）及固定数据壁垒基准下的定量对比。
+
+\begin{table}[H]
+  \centering
+  \caption{不同壁垒闭合口径下的对称政策博弈均衡与福利定量对照（$\xi = \xi^* = 1$）}
+  \label{tab:wedge-closure-compare}
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabularx}{\textwidth}{L P{2.4cm} R P{2.3cm} R}
+    \toprule
+    \theadrow \textbf{壁垒闭合口径} & \makecell[l]{\textbf{对称纳什均衡}\\$(d_P^{\text{NE}}, d_D^{\text{NE}})$} & \makecell[r]{\textbf{纳什均衡}\\$\text{CE}$ 变化} & \makecell[l]{\textbf{双边 }$d_D=1.5$\\$\text{CE}$ 变化} & \makecell[r]{\textbf{合规劳动占比}\\$l_{\text{comp}}/N$} \\
+    \midrule
+    原漏出口径（未修复基准） & $(1.000,\ 1.000)$ & $0.00\%$ & $-2.64\%$ & $0.00\%$ \\
+    全关税/收费返还（出口国收 $d_D$） & $(1.238,\ 1.142)$ & $-4.85\%$ & $-1.77\%$ & $0.00\%$ \\
+    全真实冰山损耗对照 & $(1.000,\ 1.000)$ & $0.00\%$ & $-5.27\%$ & $0.00\%$ \\
+    \textbf{推荐组合口径 A（进口方合规）} & $(1.252,\ 1.000)$ & $-4.65\%$ & $-4.84\%$ & $4.27\%$ \\
+    \textbf{推荐组合口径 B（出口方合规）} & $(1.252,\ 1.000)$ & $-4.65\%$ & $-4.84\%$ & $4.27\%$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+对比结果显示出三项清晰差异：（1）在商品端保留关税返还后，大国可通过进口关税捕获贸易条件收益，因此对称纳什均衡稳定存在正关税内点解 $d_P^{\text{NE}} \approx 1.252$；（2）在数据端改用合规服务部门后，尽管合规工资 $w_t l_{\text{comp},t}$ 全额回流家庭并使资金账户严格守恒，但合规审查真实占用总劳动 $l_{\text{comp},t}$，挤出商品生产劳动 $n_t$ 与数据加工劳动 $l_{H,t}, l_{H,t}^*$ 并推升劳动负效用，消除了一国靠数据出口壁垒套取纯租金的激励，最优数据壁垒回归零壁垒角点解 $d_D^{\text{NE}} = 1.000$；（3）当两国双边维持数据壁垒 $d_D = d_D^* = 1.5$ 时，组合口径下约 $4.27\%$ 的总劳动被合规部门吸收，消费等价福利损失为 $-4.84\%$，约为全税收返还口径损失（$-1.77\%$）的 $2.73$ 倍。
+
+\subsection{改错四：修正不对称稳态风险分担、局部笔误与重算清单}\label{sec:fix-risk-sharing}
+
+\subsubsection{不对称稳态的贸易平衡闭合与内生 Pareto 权重}
+
+在不对称稳态比较（$\xi \neq \xi^*$）中，应撤除强加的单位权重风险分担式~\eqref{eq:unit-risk-sharing}，改用零净对外资产（$\bar B_H = \bar B_F = 0$）下的\textbf{贸易平衡闭合方程}。以本国最终品（$P = 1$）作为共同计价物，在关税返还口径下本国离岸出口总值等于按离岸价计算的进口总值：
+\begin{equation}\label{eq:fix-trade-balance}
+  P_H^* Y_H^* + P_{\varphi,H}^*\varphi_H^* = P_F Y_F + P_{\varphi,F}\varphi_F.
+\end{equation}
+\stepnote{币值与离岸/到岸口径核对：（1）若恢复 Gal\'{\i}–Monacelli 标准嵌套且本国商品出厂一价成立（$P_H^* = P_H$），式~\eqref{eq:fix-trade-balance} 即写为 $P_H Y_H^* + P_{\varphi,H}^*\varphi_H^* = P_F Y_F + P_{\varphi,F}\varphi_F$；（2）上述四项价格均已折算为本国最终品计价单位（$P = 1$），若外国价格改用外国最终品单位 $\tilde P_F, \tilde P_{\varphi,F}$ 表示，则右端须乘以实际汇率 $P^*$ 改写为 $P^*(\tilde P_F Y_F + \tilde P_{\varphi,F}\varphi_F)$；（3）在推荐组合口径下，组合口径~A（进口方合规）与全返还口径同按离岸数据价平衡~\eqref{eq:fix-trade-balance}，组合口径~B（出口方出境合规）在商品离岸价之外按含审查费数据价写为 $P_H^* Y_H^* + d_D\bar f^* P_{\varphi,H}^*\varphi_H^* = P_F Y_F + d_D^*\bar f P_{\varphi,F}\varphi_F$；若采用全冰山损耗口径，出口商收取到岸价值，平衡式相应写为 $d_P^* P_H^* Y_H^* + d_D\bar f^* P_{\varphi,H}^*\varphi_H^* = d_P P_F Y_F + d_D^*\bar f P_{\varphi,F}\varphi_F$。}
+
+若在随机过渡动态中希望保留完备金融市场设定，则必须在 Backus–Smith 条件中引入\textbf{内生常相对 Pareto 权重} $\vartheta \equiv \theta_F / \theta_H > 0$：
+\begin{equation}\label{eq:fix-pareto-rs}
+  \left(\frac{C_t^*}{C_t}\right)^{-\sigma} = \frac{\theta_F}{\theta_H} P_t^*,
+\end{equation}
+其中权重比 $\theta_F/\theta_H$ 由初始净对外资产为零（$B_{H,-1} = B_{F,-1} = 0$）时的第~$0$~期跨期预算平衡方程内生锁定：
+\begin{equation}\label{eq:fix-intertemporal-bc}
+  \E_0\sum_{t=0}^{\infty} M_{0,t}\Bigl(
+    P_{H,t}^* Y_{H,t}^* + P_{\varphi,H,t}^*\varphi_{H,t}^*
+    - P_{F,t} Y_{F,t} - P_{\varphi,F,t}\varphi_{F,t}
+  \Bigr) = 0,
+  \qquad
+  M_{0,t} \equiv \beta^t\left(\frac{C_t}{C_0}\right)^{-\sigma}.
+\end{equation}
+在确定性稳态下，式~\eqref{eq:fix-intertemporal-bc} 自动退化为贸易平衡~\eqref{eq:fix-trade-balance}，先行解出均衡消费比 $\bar C^*/\bar C$ 与相对物价 $\bar P^*$，再反推内生权重 $\frac{\theta_F}{\theta_H} = (\bar C^*/\bar C)^{-\sigma}/\bar P^*$，消除高~$\xi$ 国向低~$\xi$ 国的隐含永久消费转移。
+
+\subsubsection{三处局部设定的同步修正}
+
+\begin{enumerate}
+  \item \textbf{统一联合期望随机 Euler}：所有跨期定价方程统一写作 $1 = \E_t[M_{t,t+1}(r_{t+1} + 1 - \delta_K)]$ 与 $P_{\varphi,t} = \E_t[M_{t,t+1}(\mathcal{R}_{\Phi,t+1} + (1-\delta_\Phi)P_{\varphi,t+1})]$，避免拆离条件期望。
+  \item \textbf{修正数据商最优化选择变量}：在附录 A.1 与 A.2（式~(A.5)）的数据商目标中删去自由选价项 $P_{i,\varphi,t}$（或加显式竞争限价约束 $P_{i,\varphi,t} \le P_{\varphi,t}$），在给定市场出清价下优化投入 $(D_t, l_{H,t}, l_{H,t}^*)$。
+  \item \textbf{对齐禁流基准与开放极限的数据尺度}：在仅商品贸易基准与开放经济对比中，采用归一化数据复合器，或在令 $\varphi_{F,t} \to 0$ 与 $\varphi_t = \varphi_{H,t}$ 切换时显式匹配常数因子 $\chi^{\frac{1}{\omega-1}}$（在 $\chi = 0.5, \omega = 5$ 下为 $0.8409$），消除 $15.91\%$ 的非连续有效数据跳跃。
+\end{enumerate}
+
+\subsubsection{修复后重算封闭与开放均衡的执行步骤清单}\label{sec:fix-recompute}
+
+完成上述方程级修复后，原论文中依赖企业内点数据需求、开放加成、壁垒福利与不对称稳态分配的定量图表均应按以下四步顺序重新求解并验证：
+
+\begin{table}[H]
+  \centering
+  \caption{修复后重算封闭与开放均衡的执行步骤与必检指标清单}
+  \label{tab:recompute-checklist}
+  \small
+  \begin{tabularx}{\textwidth}{P{1.2cm} P{3.3cm} L P{3.9cm}}
+    \toprule
+    \theadrow \textbf{阶段} & \textbf{重算模块} & \textbf{核心方程替换} & \textbf{必检量化与数学断言} \\
+    \midrule
+    步骤~1 & 封闭经济稳态重标定 & 接入有界服务 $g(\Phi)$（式~\eqref{eq:fix-bounded-g}、\eqref{eq:euler-bounded-g}）或 CRS 生产函数（式~\eqref{eq:fix-crs-prod}），保留联合期望 Euler 与修正后的数据商问题 & 校验局部凹性（$\kappa > \theta - 1$ 或 $\theta_{\text{CRS}} < 1$）、稳态净利润 $F/Y > 0$ 且 $V_{\SSval} \ge V_{\coast}$ \\
+    步骤~2 & 不对称开放稳态与参与区间重算 & 恢复 Gal\'{\i}–Monacelli 嵌套（式~\eqref{eq:fix-gm-ces}–\eqref{eq:fix-gm-markup}），以贸易平衡~\eqref{eq:fix-trade-balance} 替代单位权重风险分担，统一禁流尺度因子 $\chi^{1/(\omega-1)}$ & 校验闭转开零加成跳变（统一 $1.05$）、无隐含消费转移；用消费等价 $g$（式~\eqref{eq:ce-formula}）重绘 WP Fig.~1–4 并重算 Table~2 \\
+    步骤~3 & 最优商品与数据政策博弈重解 & 优先采用商品关税返还 $T_t^{\text{goods}}$（式~\eqref{eq:fix-goods-rebate}）+ 数据合规服务部门（式~\eqref{eq:fix-compliance}–\eqref{eq:fix-labor-comp}）组合口径，并与全返还（式~\eqref{eq:fix-TH}–\eqref{eq:fix-TF}）/全冰山（式~\eqref{eq:fix-iceberg}）对照 & 校验每期世界漏出 $\Delta_{\text{leak},t} \equiv 0$；重算大国双边最优反应曲线与纳什均衡（WP Fig.~5–6），核验组合口径下 $d_P^{\text{NE}} > 1$ 与 $d_D^{\text{NE}} = 1$ 的分化 \\
+    步骤~4 & 线性化动态与脉冲响应重算 & 围绕修复稳态（含内生 Pareto 权重 $\theta_F/\theta_H$ 与联合期望 Euler）重新展开对数线性化系统 & 校验 Blanchard–Kahn 稳定根个数唯一匹配；重绘 WP Fig.~7–11，复核生产率冲击顺逆周期反转阈值 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{eqcard}{全篇进阶与改错总结}
+\begin{enumerate}
+  \item \textbf{福利核算}：稳态福利差分由 $\Delta u_C - \Delta L_N - \Delta L_D$ 三项决定，Table~2 区间对应双边自愿参与约束，负效用环境下应通过~\eqref{eq:ce-formula} 或~\eqref{eq:ce-log-limit} 换算为消费等价变动 $g$。
+  \item \textbf{动态线性化}：前瞻数据 Euler 线性化式~\eqref{eq:ll-data-euler} 显示，在 $\delta_\Phi = 0.025$ 下 $96.525\%$ 的当期影子价格由下期留存价值驱动，结合来源替代式~\eqref{eq:ll-rel-data} 即可定位三类冲击的传导入口与方向差异。
+  \item \textbf{模型体检与修复}：数值求解器通过一阶条件残差并不等价于全局最优。通过经营毛利指数 $\theta$、现金利润率、分部求和现值检验、嵌套弹性求导、国民账户加总与名义支出比推导，读者得以手工定位四项结构性硬伤，并逐式落地可闭合、可重算的修复方程组。
+\end{enumerate}
+\end{eqcard}

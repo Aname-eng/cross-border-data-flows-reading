@@ -1,0 +1,1080 @@
+% ==============================================================================
+% 上篇：14 号 AFA 演讲稿（33 页）模型逐页手推 (tutorial/part1_afa.tex)
+% 严格遵守 tutorial/main.tex 的宏包、章节层级、教学框与防溢出契约
+% ==============================================================================
+
+\section{AFA 演讲稿结构定位与符号读图扫雷}\label{sec:afa-roadmap}
+
+在翻开草稿纸逐行推导之前，先明确本上篇对应的原始文献版本、33 页幻灯片的展开逻辑，以及第 10 页模型流程图中容易引起误读的符号细节。
+
+\subsection{版本定位与展开顺序（对应 PPT p.1–p.9、p.33）}
+
+本篇逐页推演的对象是 Qing Chang、Lin William Cong、Liyong Wang 与 Longtian Zhang 于 2026 年 1 月 4 日在美国金融学年会（AFA 2026 Annual Meeting）宣讲的 33 页报告 \textit{Production, Trade, and Cross-Border Data Flows}。报告末页（p.33）注明完整论文见 NBER Working Paper No.\,31416。
+
+\sourceref{14 号 AFA 演讲稿 p.1–p.9、p.33；NBER WP 31416（2025 年 3 月修订版）§2.1–§2.3 与 Appendix A。}
+
+将 33 页演讲稿与 NBER 工作论文并置对照，两者在结构安排上存在两处鲜明差别：
+\begin{enumerate}
+  \item \textbf{展开顺序不同}：NBER 工作论文第 2 节遵循先简后繁的顺序，在 §2.1 先完整构建单国封闭数据经济（编号式 (1)–(5)），再于 §2.2 扩展至两国开放经济（式 (6)–(11)），并于 §2.3 讨论纯商品贸易与单向数据流；AFA 演讲稿为了在报告时间内直入跨境数据流动的核心问题，\textbf{跳过封闭模型，直接从两国开放经济切入}（p.11–p.18），全文仅给出 6 个带编号的方程 (1)–(6)，再于 p.19 将纯商品贸易与封闭经济作为特例退化处理。
+  \item \textbf{求解过程全部省略}：演讲稿 p.11–p.19 只列出家庭效用、预算约束、生产技术、数据积累与跨国数据商的生成函数，\textbf{省略了全部拉格朗日函数、偏导计算、价格指数推导与跨期 Euler 方程}。听众若只看幻灯片，容易在翻过 p.14、p.15 与 p.17 时丢失中间代数链条，难以理解 p.21–p.31 的稳态福利与脉冲响应如何从模型中长出来。
+\end{enumerate}
+
+表~\ref{tab:afa-structure} 给出 33 页演讲稿的模块地图，方便读者一边翻页、一边对照本篇各章演练。
+
+\begin{table}[H]
+\centering
+\caption{14 号 AFA 演讲稿（33 页）结构与本上篇推导对应地图}
+\label{tab:afa-structure}
+\begin{tabularx}{\textwidth}{P{2.2cm} P{3.6cm} L P{2.6cm}}
+\toprule
+\theadrow \textbf{PPT 页码} & \textbf{演讲稿模块} & \textbf{原页给出的内容与公式编号} & \textbf{本上篇对应章} \\
+\midrule
+p.1–p.8 & 引言与文献综述 & 现实动机、四种开放格局对比、核心结论、数据鸿沟陷阱与宏观/微观数据文献 & 第~\ref{sec:afa-roadmap}~章 \\
+p.9–p.10 & 模型总览与流程图 & 五类经济主体角色说明（p.9）与两国商品/数据双流示意图（p.10） & 第~\ref{sec:afa-roadmap}~章 \\
+p.11–p.12 & 代表性家庭 & 跨期效用函数、隐私冲击 AR(1)、预算约束与资本积累（均无编号） & 第~\ref{sec:afa-hh}~章 \\
+p.13–p.14 & 最终品与批发商 & 最终品连续体 CES（p.13）与批发商式 (1) 及利润最大化（p.14） & 第~\ref{sec:afa-ces}~章 \\
+p.15–p.16 & 中间品生产商 & 生产函数式 (2)、数据积累式 (3)、数据合成式 (4) 与进口数据成本 $d_D^* f_t P_{\varphi,F,t}$ & 第~\ref{sec:afa-firm}~章 \\
+p.17–p.19 & 数据商、均衡与退化 & 数据商生成函数式 (5)–(6)、七类市场出清（p.18）与纯商品贸易退化（p.19） & 第~\ref{sec:afa-broker}~章 \\
+p.20–p.33 & 校准、稳态与动态 & 参数表（p.20）、福利曲线与可行区间表（p.21–p.25）、政策热力图（p.28–p.29）与脉冲响应（p.30–p.31） & 第~\ref{sec:afa-broker}、\ref{sec:afa-map}~章 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{五类主体、三种数据对象与四方向符号约定（对应 PPT p.9–p.10）}
+
+本模型在时间上采用无限期离散设定（$t=0,1,2,\dots$），世界由本国（Home，记为 $H$）与外国（Foreign，记为 $F$）构成。每国均包含五类经济主体：代表性家庭、最终品生产商、批发商、单位测度垄断竞争中间品生产商（品种 $i\in[0,1]$），以及受自由进入约束而获得零利润的垄断数据商。
+
+进入公式前，先把模型中名称相近但经济含义完全不同的\textbf{三种数据变量}拆分开来：
+\begin{itemize}
+  \item \textbf{原始数据 $D_t$（Raw Data）}：家庭在消费过程中附带生成的原始记录，由家庭出售给本国数据商以换取报酬 $P_{D,t}D_t$，同时给家庭带来隐私泄露与价格歧视的二次型负效用。
+  \item \textbf{工作数据流量 $\varphi_{H,t},\,\varphi_{F,t}$ 及其合成流量 $\varphi_t$（Working Data）}：数据商投入原始数据与加工劳动清洗出的可用信息。本国中间品企业将本国生成的工作数据 $\varphi_{H,t}$ 与外国生成的工作数据 $\varphi_{F,t}$ 经 CES 合成为当期数据投资流量 $\varphi_t$。
+  \item \textbf{积累数据存量 $\Phi_{i,t}$（Data Stock）}：企业期初持有的预定状态变量，遵循 $\Phi_{i,t+1}=(1-\delta_\Phi)\Phi_{i,t}+\varphi_t$。当期生产直接使用的是期初存量 $\Phi_{i,t}$，当期购买的工作数据流量 $\varphi_t$ 进入下一期存量 $\Phi_{i,t+1}$。
+\end{itemize}
+
+两国开放模型涉及商品与工作数据的双向跨境流动，全书正文采用统一的\textbf{“下标表生成地、星号表使用地”}记号规则：
+\begin{itemize}
+  \item 下标 $H$ 表示由本国生成（生产或清洗），下标 $F$ 表示由外国生成；
+  \item 无上标星号表示在本国使用（消费或投入生产），带上标 $*$ 表示在外国使用。
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{两国开放模型四方向商品流、工作数据流与数据加工劳动符号表}
+\label{tab:afa-four-flows}
+\begin{tabularx}{\textwidth}{P{2.2cm} P{2.2cm} P{2.6cm} P{2.6cm} L}
+\toprule
+\theadrow \textbf{生成地（下标）} & \textbf{使用地（星号）} & \textbf{中间品商品流} & \textbf{工作数据流} & \textbf{对应的数据商加工劳动与含义} \\
+\midrule
+本国 $H$ & 本国（无 $*$） & $Y_{H,i,t}$ & $\varphi_{H,t}$ & $l_{H,t}$：本国数据商雇佣本国劳动清洗供本国企业使用的数据 \\
+本国 $H$ & 外国（有 $*$） & $Y_{H,i,t}^*$ & $\varphi_{H,t}^*$ & $l_{H,t}^*$：本国数据商雇佣本国劳动清洗供出口外国企业的数据 \\
+外国 $F$ & 本国（无 $*$） & $Y_{F,i,t}$ & $\varphi_{F,t}$ & $l_{F,t}$：外国数据商雇佣外国劳动清洗供出口本国企业的数据 \\
+外国 $F$ & 外国（有 $*$） & $Y_{F,i,t}^*$ & $\varphi_{F,t}^*$ & $l_{F,t}^*$：外国数据商雇佣外国劳动清洗供外国企业使用的数据 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{PPT 第 10 页模型流程图的读图扫雷}
+
+读者翻到演讲稿 p.10 的双国循环示意图时，如果直接把图上标签抄进草稿纸，会与 p.14–p.17 的正文方程发生冲突。下面先集中标出 p.10 流程图中的易错细节，再给出按正文统一记号重绘的修正示意图。
+
+\begin{pitfallbox}{读图扫雷：核对 PPT p.10 模型流程图的四处记号偏差}
+对照 PPT p.10 原图与 p.11–p.17 正文方程（以及 NBER WP §2.2 p.10–p.12 脚注 12），图面存在四处需要提前订正的标注：
+\begin{enumerate}
+  \item \textbf{外国端两处工作数据星号标反}：按正文约定（p.15 式 (4) 中本国数据合成使用 $\varphi_{H,t}$ 与 $\varphi_{F,t}$），外国数据商向\textbf{外国}中间品企业提供的本地工作数据应为 $\varphi_{F,t}^*$，向\textbf{本国}中间品企业出口的跨境绿色箭头应为 $\varphi_{F,t}$。但 p.10 原图把外国端两处星号互换了：外国本地箭头标成了 $\varphi_F$，指向本国的绿色跨境箭头标成了 $\varphi_F^*$。
+  \item \textbf{外国数据劳动的配色随之互换}：p.10 原图用绿色表示出口数据相关变量（本国侧 $l_H^*$ 为绿色），但在外国侧却把 $l_F^*$ 标成绿色、$l_F$ 标成黑色。按“下标表生成地、星号表使用地”的统一口径，外国用于出口至本国的加工劳动是 $l_{F,t}$，用于外国本地的是 $l_{F,t}^*$。
+  \item \textbf{生产劳动误写为总劳动 $N$}：p.10 图中本国与外国的家庭指向中间品企业的箭头均写为 \texttt{Production Labor, N}。实际上，在 p.11–p.12 中 $N_t$ 是家庭供给的\textbf{总劳动}，在 p.15 式 (2) 中投入中间品生产的劳动记为小写 $n_{i,t}$（加总为 $n_t$），二者满足劳动市场出清 $N_t = n_t + l_{H,t} + l_{H,t}^*$。
+  \item \textbf{外国端家庭侧省略星号与 p.9 输出记号混用}：p.10 外国侧的消费、投资、资本均沿用无星号写法 \texttt{C, I, K}（正文对应 $C_t^*, I_t^*, K_t^*$）；此外 p.9 文字将中间品生产商产出笼统写为 $Y_{i,t}$，而 p.14 式 (1) 中 $Y_{i,t}$ 专指批发商合成的复合中间品，本国中间品企业产出应区分为内销 $Y_{H,i,t}$ 与出口 $Y_{H,i,t}^*$。
+\end{enumerate}
+\end{pitfallbox}
+
+为便于后文对照推导，图~\ref{fig:afa-flow-corrected} 依照正文统一记号重绘了两国开放经济循环图，并对外国端修正后的 $\varphi_{F,t}$、$\varphi_{F,t}^*$ 以及生产劳动 $n_t, n_t^*$ 作了醒目标注。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  >=Stealth,
+  box/.style={
+    draw=ink, line width=0.7pt, fill=white, rounded corners=2pt,
+    minimum width=2.25cm, minimum height=0.78cm,
+    align=center, font=\sffamily\footnotesize\bfseries, text=ink
+  },
+  goods/.style={->, line width=1.15pt, color=acadblue},
+  data/.style={->, line width=1.15pt, color=deepgreen},
+  local/.style={->, line width=0.8pt, color=ink!80},
+  lbl/.style={font=\scriptsize, text=ink, align=center}
+]
+  % 外框：本国与外国（总宽 14.6cm <= 15.5cm）
+  \draw[dashed, line width=0.8pt, color=nkpurple, rounded corners=3pt, fill=nkpurpleBg!45]
+    (-7.3, 0.95) rectangle (7.3, 5.40);
+  \node[font=\sffamily\footnotesize\bfseries, color=nkpurple, anchor=north west]
+    at (-7.12, 5.30) {本国（Home Country, $H$）};
+
+  \draw[dashed, line width=0.8pt, color=muted, rounded corners=3pt, fill=acadblueBg!35]
+    (-7.3, -5.40) rectangle (7.3, -0.95);
+  \node[font=\sffamily\footnotesize\bfseries, color=muted, anchor=south east]
+    at (7.12, -5.30) {外国（Foreign Country, $F$）};
+
+  % 图例
+  \node[fill=white, draw=rulegray, rounded corners=2pt, inner sep=3.5pt,
+        font=\scriptsize, anchor=north east, align=left] at (7.12, 5.26) {
+    \textcolor{acadblue}{\rule[0.2em]{1.0em}{1.2pt}}\;跨境商品流\quad
+    \textcolor{deepgreen}{\rule[0.2em]{1.0em}{1.2pt}}\;跨境工作数据流
+  };
+
+  % 本国主体
+  \node[box] (HH_H)  at (0.0, 4.30)  {代表性家庭};
+  \node[box] (DI_H)  at (-5.65, 1.85) {数据商};
+  \node[box] (INT_H) at (-1.90, 1.85) {中间品企业};
+  \node[box] (FIN_H) at (1.90, 1.85)  {批发与最终品};
+
+  % 外国主体
+  \node[box] (FIN_F) at (-1.90, -1.85) {批发与最终品};
+  \node[box] (INT_F) at (1.90, -1.85)  {中间品企业};
+  \node[box] (DI_F)  at (5.65, -1.85)  {数据商};
+  \node[box] (HH_F)  at (0.0, -4.30)   {代表性家庭};
+
+  % 本国国内流
+  \draw[local] (HH_H.west) -| (DI_H.north);
+  \node[lbl, anchor=north] at (-3.85, 4.22) {原始数据 $D_t$\\[-1pt]加工劳动 $l_{H,t},\,l_{H,t}^*$};
+
+  \draw[local] ([xshift=-0.50cm]HH_H.south) -- ++(0,-0.42) -| (INT_H.north);
+  \node[lbl, anchor=east] at (-1.98, 2.95) {资本 $K_t$\\[-1pt]生产劳动 $n_t$};
+
+  \draw[local] (FIN_H.north) |- (HH_H.east);
+  \node[lbl, anchor=west] at (2.02, 3.30) {消费 $C_t$\\[-1pt]投资 $I_t$};
+
+  \draw[local] (DI_H.east) -- (INT_H.west)
+    node[lbl, midway, above=2pt] {$\varphi_{H,t}$};
+  \draw[local] (INT_H.east) -- (FIN_H.west)
+    node[lbl, midway, above=2pt] {$Y_{H,i,t}$};
+
+  % 外国国内流
+  \draw[local] (HH_F.east) -| (DI_F.south);
+  \node[lbl, anchor=south] at (3.85, -4.22) {原始数据 $D_t^*$\\[-1pt]加工劳动 $l_{F,t}^*,\,l_{F,t}$};
+
+  \draw[local] ([xshift=0.50cm]HH_F.north) -- ++(0,0.42) -| (INT_F.south);
+  \node[lbl, anchor=west] at (1.98, -2.95) {资本 $K_t^*$\\[-1pt]生产劳动 $n_t^*$};
+
+  \draw[local] (FIN_F.south) |- (HH_F.west);
+  \node[lbl, anchor=east] at (-2.02, -3.30) {消费 $C_t^*$\\[-1pt]投资 $I_t^*$};
+
+  \draw[local] (DI_F.west) -- (INT_F.east)
+    node[lbl, midway, above=2pt, text=brickred] {$\varphi_{F,t}^*$}
+    node[lbl, midway, below=2pt, text=brickred] {（修正）};
+  \draw[local] (INT_F.west) -- (FIN_F.east)
+    node[lbl, midway, below=2pt] {$Y_{F,i,t}^*$};
+
+  % 跨境商品流（蓝色直线，标签错开绿色折线高度）
+  \draw[goods] ([xshift=-0.35cm]INT_H.south) -- ([xshift=-0.35cm]FIN_F.north);
+  \node[lbl, text=acadblue, anchor=east] at (-2.35, -0.45) {商品出口\\[-1pt]$Y_{H,i,t}^*$};
+
+  \draw[goods] ([xshift=0.35cm]INT_F.north) -- ([xshift=0.35cm]FIN_H.south);
+  \node[lbl, text=acadblue, anchor=west] at (2.35, 0.45) {商品出口\\[-1pt]$Y_{F,i,t}$};
+
+  % 跨境工作数据流（绿色折线，错开高度避免重叠）
+  \draw[data] (DI_H.south) -- (-5.65, 0.38) -- (1.35, 0.38) -- ([xshift=-0.55cm]INT_F.north);
+  \node[lbl, text=deepgreen, fill=white, inner sep=1.5pt] at (-4.05, 0.38)
+    {数据出口 $\varphi_{H,t}^*$};
+
+  \draw[data] (DI_F.north) -- (5.65, -0.38) -- (-1.35, -0.38) -- ([xshift=0.55cm]INT_H.south);
+  \node[lbl, text=brickred, fill=white, inner sep=1.5pt] at (4.05, -0.38)
+    {数据出口 $\varphi_{F,t}$（修正）};
+\end{tikzpicture}
+\caption{按正文统一记号修正后的两国商品流与工作数据流循环图（修正 PPT p.10 外国端星号与劳动记号）}
+\label{fig:afa-flow-corrected}
+\end{figure}
+
+% ==============================================================================
+\section{代表性家庭跨期最优化手推}\label{sec:afa-hh}
+
+翻到演讲稿 p.11–p.12，模型从本国代表性家庭切入。本节保留每一项指数与链式法则运算，将家庭全部 6 个选择变量的一阶条件逐一推演出来。
+
+\sourceref{14 号 AFA 演讲稿 p.11–p.12（无编号公式）；对应 NBER WP 31416 式 (1)–(2) 及 Appendix A.2 p.A-2。}
+
+\subsection{原始设定（PPT p.11–p.12）}
+
+本国代表性家庭选择消费序列 $\{C_t\}$、总劳动供给 $\{N_t\}$、原始数据供给 $\{D_t\}$、实物投资 $\{I_t\}$、下期实物资本 $\{K_{t+1}\}$、本国债券 $\{B_{H,t}\}$ 与外国债券 $\{B_{F,t}\}$，以最大化期望贴现总效用：
+\begin{equation}\label{eq:afa-hh-u}
+  U = \E_0 \sum_{t=0}^{\infty} \beta^t \left[ \frac{C_t^{1-\sigma}}{1-\sigma} - \Omega \frac{N_t^{1+\eta}}{1+\eta} - \Pi(1 + b\Ind)\pi_t D_t^2 \right],
+\end{equation}
+其中 $0<\beta<1$ 为主观贴现因子，$\sigma>0$ 为跨期替代弹性的倒数（相对风险厌恶系数），$\Omega>0$ 为劳动负效用权重，$\eta>0$ 为 Frisch 劳动供给弹性的倒数，$\Pi>0$ 为隐私损失基准尺度。外生数据隐私风险冲击 $\pi_t$ 服从对数 AR(1) 过程：
+\begin{equation}\label{eq:afa-pi-ar1}
+  \ln \pi_t - \ln \pi = \rho_\pi (\ln \pi_{t-1} - \ln \pi) + \sigma_\pi \varepsilon, \qquad \varepsilon \sim N(0,1).
+\end{equation}
+指示函数 $\Ind \in \{0,1\}$ 反映数据跨境出口带来的额外隐私担忧：当本国允许数据跨境出口时 $\Ind=1$，隐私损失系数放大 $(1+b)$ 倍；在封闭经济或不出口数据时 $\Ind=0$。
+
+将本国最终品价格归一化为 $1$，家庭第 $t$ 期预算约束与实物资本积累方程分别为（PPT p.12）：
+\begin{align}
+  C_t + I_t + B_{H,t} + B_{F,t} &= w_t N_t + r_t K_t + R_{t-1} B_{H,t-1} + R_{t-1}^* B_{F,t-1} + P_{D,t} D_t + F_t, \label{eq:afa-hh-bc}\\
+  K_{t+1} &= (1 - \delta_K) K_t + I_t. \label{eq:afa-hh-kacc}
+\end{align}
+式中 $w_t$ 为实际工资，$r_t$ 为实物资本租金率，$R_{t-1}$ 与 $R_{t-1}^*$ 分别为 $t-1$ 期持有并在 $t$ 期兑付的本国与外国债券总回报率，$P_{D,t}$ 为原始数据价格，$F_t = \int_0^1 F_{i,t}\dd i$ 为家庭作为国内企业所有者分得的中间品企业总利润，$\delta_K$ 为实物资本折旧率。
+
+\subsection{零跳步拉格朗日求解}
+
+\begin{stepbox}{家庭跨期最优化六步演算}
+\textbf{第一步：用资本积累方程消去当期投资 $I_t$。}
+由式 \eqref{eq:afa-hh-kacc} 直接解出 $I_t = K_{t+1} - (1-\delta_K)K_t$，代入预算约束 \eqref{eq:afa-hh-bc}：
+\begin{equation*}
+  C_t + K_{t+1} - (1-\delta_K)K_t + B_{H,t} + B_{F,t}
+  = w_t N_t + r_t K_t + R_{t-1} B_{H,t-1} + R_{t-1}^* B_{F,t-1} + P_{D,t} D_t + F_t.
+\end{equation*}
+将含 $K_t$ 的项移至右侧合并，得到单期综合预算约束：
+\begin{equation}\label{eq:afa-hh-bc-merged}
+  C_t + K_{t+1} + B_{H,t} + B_{F,t}
+  = w_t N_t + (r_t + 1 - \delta_K)K_t + R_{t-1} B_{H,t-1} + R_{t-1}^* B_{F,t-1} + P_{D,t} D_t + F_t.
+\end{equation}
+\stepnote{由于投资没有调整成本，先消去 $I_t$ 可以把每期两条约束合并为一条，从而每期只需引入一个现值拉格朗日乘子 $\lambda_t$。}
+
+\textbf{第二步：构造带乘子 $\lambda_t$ 的跨期拉格朗日函数。}
+对第 $t$ 期综合预算约束 \eqref{eq:afa-hh-bc-merged} 赋予贴现乘子 $\beta^t \lambda_t$（$\lambda_t$ 表示第 $t$ 期财富的当期边际效用），写出跨期拉格朗日函数：
+\begin{equation}\label{eq:afa-hh-lag}
+\begin{aligned}
+  \mathcal{L} = \E_0 \sum_{t=0}^{\infty} \beta^t \Bigg\{
+  & \frac{C_t^{1-\sigma}}{1-\sigma} - \Omega \frac{N_t^{1+\eta}}{1+\eta} - \Pi(1+b\Ind)\pi_t D_t^2 \\
+  & + \lambda_t \Big[ w_t N_t + (r_t + 1 - \delta_K)K_t + R_{t-1} B_{H,t-1} + R_{t-1}^* B_{F,t-1} \\
+  & \qquad\quad + P_{D,t} D_t + F_t - C_t - K_{t+1} - B_{H,t} - B_{F,t} \Big] \Bigg\}.
+\end{aligned}
+\end{equation}
+\stepnote{把乘子写成 $\beta^t \lambda_t$ 而非单纯的 $\tilde\lambda_t$，是为了让跨期求导时 $\beta^{t+1}/\beta^t = \beta$ 直接留在方程里，简化后续代入。}
+
+\textbf{第三步：对当期静态变量 $C_t,\,N_t,\,D_t$ 逐项求偏导。}
+这三个变量只出现在第 $t$ 期的加项中，直接按幂函数求导法则对 $\mathcal{L}$ 求偏导并令其为零：
+\begin{enumerate}
+  \item \textbf{对消费 $C_t$ 求偏导}：
+  \begin{equation*}
+    \pdv{\mathcal{L}}{C_t} = \beta^t \left[ \frac{(1-\sigma)C_t^{(1-\sigma)-1}}{1-\sigma} - \lambda_t \right] = 0.
+  \end{equation*}
+  分子分母约去 $(1-\sigma)$，指数 $(1-\sigma)-1 = -\sigma$，且 $\beta^t > 0$，立即得到：
+  \begin{equation}\label{eq:afa-hh-foc-c}
+    \lambda_t = C_t^{-\sigma}.
+  \end{equation}
+  \stepnote{当期财富影子价格 $\lambda_t$ 恰好等于消费的边际效用 $C_t^{-\sigma}$。}
+
+  \item \textbf{对总劳动供给 $N_t$ 求偏导}：
+  \begin{equation*}
+    \pdv{\mathcal{L}}{N_t} = \beta^t \left[ -\Omega \frac{(1+\eta)N_t^{(1+\eta)-1}}{1+\eta} + \lambda_t w_t \right] = 0
+    \;\Longrightarrow\; \Omega N_t^\eta = \lambda_t w_t.
+  \end{equation*}
+  将 \eqref{eq:afa-hh-foc-c} 的 $\lambda_t = C_t^{-\sigma}$ 代入，两边同乘 $C_t^\sigma$，得到劳动供给方程：
+  \begin{equation}\label{eq:afa-hh-foc-n}
+    w_t = \Omega C_t^\sigma N_t^\eta.
+  \end{equation}
+  \stepnote{等式改写为 $\Omega N_t^\eta / C_t^{-\sigma} = w_t$，即劳动负效用与消费边际效用之比（边际替代率）等于实际工资。}
+
+  \item \textbf{对原始数据供给 $D_t$ 求偏导}：
+  \begin{equation*}
+    \pdv{\mathcal{L}}{D_t} = \beta^t \left[ -\Pi(1+b\Ind)\pi_t \cdot 2 D_t^{2-1} + \lambda_t P_{D,t} \right] = 0
+    \;\Longrightarrow\; 2\Pi(1+b\Ind)\pi_t D_t = \lambda_t P_{D,t}.
+  \end{equation*}
+  同样代入 $\lambda_t = C_t^{-\sigma}$ 并两边同乘 $C_t^\sigma$，得到原始数据供给方程：
+  \begin{equation}\label{eq:afa-hh-foc-d}
+    P_{D,t} = 2\Pi(1+b\Ind)\pi_t D_t C_t^\sigma.
+  \end{equation}
+  \stepnote{系数 $2$ 来自二次隐私成本 $D_t^2$ 求导。在允许数据出口的开放经济中 $\Ind=1$，化为 $P_{D,t} = 2\Pi(1+b)\pi_t D_t C_t^\sigma$；在封闭或禁止出口情形下 $\Ind=0$，化为 $P_{D,t} = 2\Pi\pi_t D_t C_t^\sigma$。}
+\end{enumerate}
+
+\textbf{第四步：对下期实物资本 $K_{t+1}$ 求偏导（跨期求导示范）。}
+观察 \eqref{eq:afa-hh-lag} 的无穷级数，$K_{t+1}$ 同时出现在\textbf{第 $t$ 期}与\textbf{第 $t+1$ 期}两项中。把这两项单独摘出：
+\begin{equation*}
+  \mathcal{L}\big|_{K_{t+1}}
+  = \E_0 \Big\{ \beta^t \lambda_t (-K_{t+1}) + \beta^{t+1} \lambda_{t+1} (r_{t+1} + 1 - \delta_K) K_{t+1} \Big\}.
+\end{equation*}
+由于 $K_{t+1}$ 在第 $t$ 期信息集下做出决策，利用迭代期望法则 $\E_0[\cdot] = \E_0[\E_t[\cdot]]$，对 $K_{t+1}$ 求偏导并令第 $t$ 期条件期望为零：
+\begin{equation*}
+  -\beta^t \lambda_t + \E_t\!\left[ \beta^{t+1} \lambda_{t+1} (r_{t+1} + 1 - \delta_K) \right] = 0.
+\end{equation*}
+两边同除以 $\beta^t > 0$，移项后代入 $\lambda_t = C_t^{-\sigma}$ 与 $\lambda_{t+1} = C_{t+1}^{-\sigma}$：
+\begin{equation}\label{eq:afa-hh-euler-k}
+  C_t^{-\sigma} = \beta\,\E_t\!\left[ C_{t+1}^{-\sigma} (r_{t+1} + 1 - \delta_K) \right]
+  \;\Longleftrightarrow\;
+  1 = \E_t\!\left[ M_{t,t+1} (r_{t+1} + 1 - \delta_K) \right],
+\end{equation}
+其中定义家庭的随机贴现因子（Stochastic Discount Factor, SDF）为：
+\begin{equation}\label{eq:afa-sdf}
+  M_{t,t+1} \equiv \beta \left(\frac{C_{t+1}}{C_t}\right)^{-\sigma}.
+\end{equation}
+\stepnote{今天放弃 1 单位消费的效用损失为 $C_t^{-\sigma}$；这 1 单位投资变成下期资本 $K_{t+1}$，在 $t+1$ 期带来租金 $r_{t+1}$ 与折旧后残值 $(1-\delta_K)$，折算回第 $t$ 期的期望边际效用恰好与今日损失相等。}
+
+\textbf{第五步：对本国债券 $B_{H,t}$ 与外国债券 $B_{F,t}$ 求偏导。}
+同样摘出拉格朗日函数中含 $B_{H,t}$ 的第 $t$ 期项 $-\beta^t \lambda_t B_{H,t}$ 与第 $t+1$ 期项 $+\beta^{t+1}\lambda_{t+1} R_t B_{H,t}$：
+\begin{equation*}
+  -\beta^t \lambda_t + \E_t\!\left[ \beta^{t+1} \lambda_{t+1} R_t \right] = 0.
+\end{equation*}
+因为债券收益率 $R_t$ 在第 $t$ 期签约时已确定（无违约风险），可将 $R_t$ 提出条件期望 $\E_t[\cdot]$ 之外，两边除以 $\beta^t \lambda_t R_t$ 并代入 $\lambda_t = C_t^{-\sigma}$：
+\begin{equation}\label{eq:afa-hh-euler-bh}
+  \beta\,\E_t\!\left( \frac{C_{t+1}^{-\sigma}}{C_t^{-\sigma}} \right) = \frac{1}{R_t}.
+\end{equation}
+完全同理，摘出含 $B_{F,t}$ 的第 $t$ 期项 $-\beta^t \lambda_t B_{F,t}$ 与第 $t+1$ 期项 $+\beta^{t+1}\lambda_{t+1} R_t^* B_{F,t}$，得：
+\begin{equation}\label{eq:afa-hh-euler-bf}
+  \beta\,\E_t\!\left( \frac{C_{t+1}^{-\sigma}}{C_t^{-\sigma}} \right) = \frac{1}{R_t^*}.
+\end{equation}
+\stepnote{合并 \eqref{eq:afa-hh-euler-bh} 与 \eqref{eq:afa-hh-euler-bf} 直接推得 $R_t = R_t^*$。由于模型假设两国共用同一计价单位（名义汇率固定为 $1$），无套利要求两类无风险债券收益率相等。}
+
+\textbf{第六步：顺手验算确定性稳态资本租金率。}
+在确定性稳态下，所有变量恒定（$C_{t+1}=C_t=C$、$r_{t+1}=r$），随机贴现因子退化为 $M_{t,t+1} = \beta$。由 \eqref{eq:afa-hh-euler-k} 立刻解出：
+\begin{equation}\label{eq:afa-r-ss}
+  1 = \beta(r + 1 - \delta_K) \;\Longrightarrow\; r = \frac{1}{\beta} - 1 + \delta_K.
+\end{equation}
+代入 PPT p.20 参数表中的基准值 $\beta=0.99$、$\delta_K=0.025$：
+\begin{equation*}
+  r = \frac{1}{0.99} - 1 + 0.025 = 0.010101\dots + 0.025 \approx 0.035101.
+\end{equation*}
+\end{stepbox}
+
+\begin{eqcard}{第~\ref{sec:afa-hh}~章小结：代表性家庭一阶条件组}
+\begin{align*}
+  w_t &= \Omega C_t^\sigma N_t^\eta, &
+  P_{D,t} &= 2\Pi(1+b\Ind)\pi_t D_t C_t^\sigma, \\
+  1 &= \E_t\!\left[ M_{t,t+1}(r_{t+1} + 1 - \delta_K) \right], &
+  \frac{1}{R_t} &= \frac{1}{R_t^*} = \E_t\!\left[ M_{t,t+1} \right], \qquad M_{t,t+1} = \beta\left(\frac{C_{t+1}}{C_t}\right)^{-\sigma}.
+\end{align*}
+\end{eqcard}
+
+\begin{pitfallbox}{细节提醒：期望算子位置与折旧率下标写法}
+\begin{itemize}
+  \item \textbf{资本回报率不可在随机模型中移出 $\E_t[\cdot]$}：下期资本租金率 $r_{t+1}$ 取决于 $t+1$ 期冲击，在 $t$ 期尚属随机变量，因此严格写法应保持 $(r_{t+1}+1-\delta_K)$ 位于条件期望之内（即式 \eqref{eq:afa-hh-euler-k}）。NBER WP 附录 A 将资本 Euler 方程简写为 $\beta\E_t(C_{t+1}^{-\sigma}/C_t^{-\sigma}) = 1/(r_{t+1}+1-\delta_k)$，仅在确定性稳态与一阶线性化下与严格式等价（下篇第~\ref{sec:wp-closed}~章将再次核对）。
+  \item \textbf{下标大小写}：PPT p.12 将资本折旧率写作大写下标 $\delta_K$，p.20 参数表写作小写下标 $\delta_k$，两者为同一参数 $0.025$。
+\end{itemize}
+\end{pitfallbox}
+
+% ==============================================================================
+\section{最终品生产商与批发商两层 CES 手推}\label{sec:afa-ces}
+
+演讲稿 p.13–p.14 引入了两层嵌套的常替代弹性（CES）商品聚合结构：外层是最终品生产商将连续体品种 $i\in[0,1]$ 的批发品打包为本国最终品 $Y_t$（替代弹性 $\rho$）；内层是第 $i$ 个品种的批发商将国产与进口中间品合成批发品 $Y_{i,t}$（替代弹性 $m$）。两层结构都是完全竞争、规模报酬不变，推导手法高度统一。
+
+\sourceref{14 号 AFA 演讲稿 p.13（无编号）、p.14 式 (1)；对应 NBER WP 31416 §2.1 p.7、§2.2 式 (6) 及 Appendix A.1 式 (A.1)–(A.2)、A.2 式 (A.3)。}
+
+\subsection{外层：最终品生产商连续体 CES 推导（对应 PPT p.13）}
+
+PPT p.13 给出本国最终品技术：
+\begin{equation}\label{eq:afa-final-ces}
+  Y_t = \left( \int_0^1 Y_{i,t}^{\frac{\rho-1}{\rho}} \dd i \right)^{\frac{\rho}{\rho-1}}, \qquad \rho > 1.
+\end{equation}
+PPT p.13 直接写出最终品生产商的利润最大化问题 $\max_{Y_{i,t}} Y_t - \int_0^1 P_{i,t} Y_{i,t} \dd i$（已代入本国最终品计价归一化 $P_t = 1$）。为了把价格指数的由来讲透，我们在演算中先保留一般最终品价格 $P_t$，推出完整价格指数公式后，再令 $P_t=1$ 对齐原页。
+
+\begin{stepbox}{最终品条件需求与零利润价格指数手推}
+\textbf{第一步：写出一般价格下的利润函数与辅助变量。}
+给定各品种批发品价格 $\{P_{i,t}\}_{i\in[0,1]}$ 与最终品价格 $P_t$，最终品生产商求解：
+\begin{equation*}
+  \max_{\{Y_{i,t}\}} \; P_t \left( \int_0^1 Y_{i,t}^{\frac{\rho-1}{\rho}} \dd i \right)^{\frac{\rho}{\rho-1}} - \int_0^1 P_{i,t} Y_{i,t} \dd i.
+\end{equation*}
+令积分整体为 $S_t \equiv \int_0^1 Y_{j,t}^{\frac{\rho-1}{\rho}} \dd j$，则 $Y_t = S_t^{\frac{\rho}{\rho-1}}$，等价地 $S_t = Y_t^{\frac{\rho-1}{\rho}}$。
+
+\textbf{第二步：逐品种求偏导（连续体积分求导技巧）。}
+可将连续积分 $\int_0^1 (\cdot)\dd j$ 理解为等步长离散求和 $\sum_j (\cdot)\Delta j$ 的极限，只对目标品种 $i$ 施加微小扰动（严格地说即对泛函取 Gâteaux 变分），其余品种保持不变。按链式法则先对外层幂函数 $S_t^{\frac{\rho}{\rho-1}}$ 求导，再对内层第 $i$ 项 $Y_{i,t}^{\frac{\rho-1}{\rho}}$ 求导：
+\begin{equation*}
+  P_t \cdot \underbrace{\frac{\rho}{\rho-1} S_t^{\frac{\rho}{\rho-1} - 1}}_{\text{外层对 } S_t \text{ 求导}}
+      \cdot \underbrace{\frac{\rho-1}{\rho} Y_{i,t}^{\frac{\rho-1}{\rho} - 1}}_{\text{内层对 } Y_{i,t} \text{ 求导}}
+  - P_{i,t} = 0.
+\end{equation*}
+逐一化简系数与指数：
+\begin{itemize}
+  \item 系数相乘：$\dfrac{\rho}{\rho-1} \cdot \dfrac{\rho-1}{\rho} = 1$，恰好完全约去；
+  \item $S_t$ 的指数：$\dfrac{\rho}{\rho-1} - 1 = \dfrac{\rho - (\rho-1)}{\rho-1} = \dfrac{1}{\rho-1}$；
+  \item 代回 $S_t = Y_t^{\frac{\rho-1}{\rho}}$：$S_t^{\frac{1}{\rho-1}} = \left(Y_t^{\frac{\rho-1}{\rho}}\right)^{\frac{1}{\rho-1}} = Y_t^{\frac{1}{\rho}}$；
+  \item $Y_{i,t}$ 的指数：$\dfrac{\rho-1}{\rho} - 1 = -\dfrac{1}{\rho}$。
+\end{itemize}
+整理后得到简洁的一阶条件：
+\begin{equation*}
+  P_t Y_t^{\frac{1}{\rho}} Y_{i,t}^{-\frac{1}{\rho}} = P_{i,t}
+  \;\Longrightarrow\;
+  \left( \frac{Y_{i,t}}{Y_t} \right)^{-\frac{1}{\rho}} = \frac{P_{i,t}}{P_t}.
+\end{equation*}
+两边同时取 $-\rho$ 次幂，即得第 $i$ 种批发品的条件需求函数：
+\begin{equation}\label{eq:afa-final-demand-gen}
+  Y_{i,t} = \left( \frac{P_{i,t}}{P_t} \right)^{-\rho} Y_t.
+\end{equation}
+
+\textbf{第三步：代回 CES 生产函数反解价格指数 $P_t$，并验证零利润。}
+将 \eqref{eq:afa-final-demand-gen} 代回 \eqref{eq:afa-final-ces}：
+\begin{equation*}
+\begin{aligned}
+  Y_t &= \left[ \int_0^1 \left( \left(\frac{P_{i,t}}{P_t}\right)^{-\rho} Y_t \right)^{\frac{\rho-1}{\rho}} \dd i \right]^{\frac{\rho}{\rho-1}}
+       = \left[ Y_t^{\frac{\rho-1}{\rho}} P_t^{\rho-1} \int_0^1 P_{i,t}^{1-\rho} \dd i \right]^{\frac{\rho}{\rho-1}} \\
+      &= Y_t P_t^{\rho} \left( \int_0^1 P_{i,t}^{1-\rho} \dd i \right)^{\frac{\rho}{\rho-1}}.
+\end{aligned}
+\end{equation*}
+\stepnote{注意指数运算：$(P_{i,t}^{-\rho})^{\frac{\rho-1}{\rho}} = P_{i,t}^{-(\rho-1)} = P_{i,t}^{1-\rho}$，$(P_t^{\rho})^{\frac{\rho-1}{\rho}} = P_t^{\rho-1}$，再整体取 $\frac{\rho}{\rho-1}$ 次幂即还原出 $Y_t P_t^{\rho}$。}
+因为 $Y_t > 0$，两边同除以 $Y_t$ 得 $P_t^{-\rho} = \left(\int_0^1 P_{i,t}^{1-\rho}\dd i\right)^{\frac{\rho}{\rho-1}}$。再对两边同时取 $-\frac{1}{\rho}$ 次幂，利用 $\frac{\rho}{\rho-1}\cdot(-\frac{1}{\rho}) = \frac{1}{1-\rho}$，得出精确的理想价格指数：
+\begin{equation}\label{eq:afa-final-pindex-gen}
+  P_t = \left( \int_0^1 P_{i,t}^{1-\rho} \dd i \right)^{\frac{1}{1-\rho}}.
+\end{equation}
+进一步核算最终品生产商的总采购支出：
+\begin{equation*}
+  \int_0^1 P_{i,t} Y_{i,t} \dd i
+  = \int_0^1 P_{i,t} \left(\frac{P_{i,t}}{P_t}\right)^{-\rho} Y_t \dd i
+  = Y_t P_t^{\rho} \int_0^1 P_{i,t}^{1-\rho} \dd i
+  = Y_t P_t^{\rho} \cdot P_t^{1-\rho} = P_t Y_t,
+\end{equation*}
+可见总收入 $P_t Y_t$ 与总成本 $\int_0^1 P_{i,t} Y_{i,t}\dd i$ 恒等，完全竞争零利润条件自动成立。
+
+\textbf{第四步：代入本国计价物归一化 $P_t = 1$。}
+将 $P_t = 1$ 代入 \eqref{eq:afa-final-demand-gen} 与 \eqref{eq:afa-final-pindex-gen}，即得到与 NBER WP 附录 (A.1)–(A.2) 一致的表达式：
+\begin{equation}\label{eq:afa-final-norm}
+  Y_{i,t} = P_{i,t}^{-\rho} Y_t, \qquad \left( \int_0^1 P_{i,t}^{1-\rho} \dd i \right)^{\frac{1}{1-\rho}} = 1.
+\end{equation}
+\stepnote{外国最终品价格 $P_t^*$ 不做归一化（它衡量外国最终品相对本国最终品的价格，即实际汇率），因此外国对应表达式必须保留 $P_t^*$：$Y_{i,t}^* = (P_{i,t}^*/P_t^*)^{-\rho}Y_t^*$ 且 $P_t^* = \left(\int_0^1 (P_{i,t}^*)^{1-\rho}\dd i\right)^{\frac{1}{1-\rho}}$。}
+\end{stepbox}
+
+\subsection{内层：批发商国产与进口商品 CES 推导（对应 PPT p.14，含式 (1)）}
+
+翻到 PPT p.14，第 $i$ 种商品的批发商将本国生产的中间品 $Y_{H,i,t}$ 与进口的外国中间品 $Y_{F,i,t}$ 按 CES 技术打包为批发品 $Y_{i,t}$（PPT 式 (1)）：
+\begin{equation}\label{eq:afa-eq1}
+  Y_{i,t} = \left( Y_{H,i,t}^{\frac{m-1}{m}} + Y_{F,i,t}^{\frac{m-1}{m}} \right)^{\frac{m}{m-1}}, \qquad m > 1.
+\end{equation}
+本国可能对进口商品施加贸易壁垒（如关税或冰山成本），令进口商品到岸价格在外国出口价 $P_{F,i,t}$ 基础上乘以壁垒系数 $d_P \ge 1$，故本国批发商支付的进口单位价格为 $d_P P_{F,i,t}$。PPT p.14 写出的利润最大化问题为：
+\begin{equation}\label{eq:afa-wholesale-ppt}
+  \max_{Y_{H,i,t},\, Y_{F,i,t}} \; Y_{i,t} - P_{H,i,t} Y_{H,i,t} - d_P P_{F,i,t} Y_{F,i,t}.
+\end{equation}
+
+\begin{pitfallbox}{为什么 PPT p.14 批发商利润中没写 $P_{i,t}$？}
+一般而言，第 $i$ 个批发商将合成品 $Y_{i,t}$ 卖给最终品生产商的价格是 $P_{i,t}$，完整的利润目标应当写成
+\begin{equation*}
+  \max_{Y_{H,i,t},\, Y_{F,i,t}} \; P_{i,t} Y_{i,t} - P_{H,i,t} Y_{H,i,t} - d_P P_{F,i,t} Y_{F,i,t}.
+\end{equation*}
+PPT p.14 之所以直接把 $P_{i,t}$ 省去写成 \eqref{eq:afa-wholesale-ppt}，是因为所有品种 $i\in[0,1]$ 在对称均衡中定价相同（$P_{i,t} \equiv \bar{P}_t$），代入式 \eqref{eq:afa-final-norm} 的价格指数 $\left(\int_0^1 \bar{P}_t^{1-\rho}\dd i\right)^{\frac{1}{1-\rho}} = 1$ 便有 $\bar{P}_t = 1$——作者提前将对称均衡值 $P_{i,t}=1$ 代入了目标函数。
+
+\textbf{推导时的严谨做法}：在求导阶段务必先保留 $P_{i,t}$ 得出一般式，再到对称均衡点代入 $P_{i,t}=1$。这不仅更清楚，而且在后文分析中间品企业定价时会发现：单家企业变动 $P_{H,i,t}$ 实际上会改变所在品种 $i$ 的批发价 $P_{i,t}$，提前把 $P_{i,t}$ 锁死为 $1$ 会令外层弹性 $\rho$ 退出定价加成公式（完整比较见下篇第~\ref{sec:open-nested-ces}~章与第~\ref{sec:audit-four}~章）。
+\end{pitfallbox}
+
+\begin{stepbox}{批发商需求函数与价格指数逐行手推（先一般式、后简式）}
+\textbf{第一步：保留 $P_{i,t}$，对 $Y_{H,i,t}$ 与 $Y_{F,i,t}$ 分别求偏导。}
+令 $W_{i,t} \equiv Y_{H,i,t}^{\frac{m-1}{m}} + Y_{F,i,t}^{\frac{m-1}{m}}$，则 $Y_{i,t} = W_{i,t}^{\frac{m}{m-1}}$ 且 $W_{i,t} = Y_{i,t}^{\frac{m-1}{m}}$。对一般利润函数 $\Pi^{\mathrm{W}}_{i,t} = P_{i,t} W_{i,t}^{\frac{m}{m-1}} - P_{H,i,t} Y_{H,i,t} - d_P P_{F,i,t} Y_{F,i,t}$ 逐项求偏导：
+\begin{align*}
+  \pdv{\Pi^{\mathrm{W}}_{i,t}}{Y_{H,i,t}}
+  &= P_{i,t} \cdot \frac{m}{m-1} W_{i,t}^{\frac{m}{m-1}-1} \cdot \frac{m-1}{m} Y_{H,i,t}^{\frac{m-1}{m}-1} - P_{H,i,t} = 0, \\
+  \pdv{\Pi^{\mathrm{W}}_{i,t}}{Y_{F,i,t}}
+  &= P_{i,t} \cdot \frac{m}{m-1} W_{i,t}^{\frac{m}{m-1}-1} \cdot \frac{m-1}{m} Y_{F,i,t}^{\frac{m-1}{m}-1} - d_P P_{F,i,t} = 0.
+\end{align*}
+与外层 CES 完全相同的指数约简：$\frac{m}{m-1}\cdot\frac{m-1}{m}=1$，$W_{i,t}^{\frac{1}{m-1}} = \left(Y_{i,t}^{\frac{m-1}{m}}\right)^{\frac{1}{m-1}} = Y_{i,t}^{\frac{1}{m}}$，内层指数为 $-\frac{1}{m}$，于是：
+\begin{equation*}
+  P_{i,t} Y_{i,t}^{\frac{1}{m}} Y_{H,i,t}^{-\frac{1}{m}} = P_{H,i,t}, \qquad
+  P_{i,t} Y_{i,t}^{\frac{1}{m}} Y_{F,i,t}^{-\frac{1}{m}} = d_P P_{F,i,t}.
+\end{equation*}
+两边除以 $P_{i,t}$ 后再同时取 $-m$ 次幂，得到\textbf{保留 $P_{i,t}$ 的一般条件需求}：
+\begin{equation}\label{eq:afa-wholesale-demand-gen}
+  Y_{H,i,t} = \left( \frac{P_{H,i,t}}{P_{i,t}} \right)^{-m} Y_{i,t}, \qquad
+  Y_{F,i,t} = \left( \frac{d_P P_{F,i,t}}{P_{i,t}} \right)^{-m} Y_{i,t}.
+\end{equation}
+
+\textbf{第二步：代回式 \eqref{eq:afa-eq1} 推出批发价格指数 $P_{i,t}$。}
+将 \eqref{eq:afa-wholesale-demand-gen} 代入式 \eqref{eq:afa-eq1}：
+\begin{equation*}
+\begin{aligned}
+  Y_{i,t} &= \left[ \left(\frac{P_{H,i,t}}{P_{i,t}}\right)^{-m\cdot\frac{m-1}{m}} Y_{i,t}^{\frac{m-1}{m}}
+                  + \left(\frac{d_P P_{F,i,t}}{P_{i,t}}\right)^{-m\cdot\frac{m-1}{m}} Y_{i,t}^{\frac{m-1}{m}} \right]^{\frac{m}{m-1}} \\
+          &= Y_{i,t} P_{i,t}^{m} \left[ P_{H,i,t}^{1-m} + (d_P P_{F,i,t})^{1-m} \right]^{\frac{m}{m-1}}.
+\end{aligned}
+\end{equation*}
+约去 $Y_{i,t}>0$ 后两边取 $-\frac{1}{m}$ 次幂，得到一般批发品价格指数：
+\begin{equation}\label{eq:afa-wholesale-pindex-gen}
+  P_{i,t} = \left[ P_{H,i,t}^{1-m} + (d_P P_{F,i,t})^{1-m} \right]^{\frac{1}{1-m}}.
+\end{equation}
+同样可一行核对零利润：$P_{H,i,t}Y_{H,i,t} + d_P P_{F,i,t}Y_{F,i,t} = Y_{i,t}P_{i,t}^m[P_{H,i,t}^{1-m}+(d_P P_{F,i,t})^{1-m}] = Y_{i,t}P_{i,t}^m P_{i,t}^{1-m} = P_{i,t}Y_{i,t}$。
+
+\textbf{第三步：代入对称均衡 $P_{i,t} = 1$ 得到 PPT p.14 对应的简式。}
+令 $P_{i,t} = 1$，式 \eqref{eq:afa-wholesale-demand-gen} 与 \eqref{eq:afa-wholesale-pindex-gen} 化为：
+\begin{equation}\label{eq:afa-wholesale-norm}
+  Y_{H,i,t} = P_{H,i,t}^{-m} Y_{i,t}, \qquad
+  Y_{F,i,t} = (d_P P_{F,i,t})^{-m} Y_{i,t}, \qquad
+  \left[ P_{H,i,t}^{1-m} + (d_P P_{F,i,t})^{1-m} \right]^{\frac{1}{1-m}} = 1.
+\end{equation}
+\stepnote{对外国批发商，对称地有 $Y_{H,i,t}^* = \left(d_P^* P_{H,i,t}^* / P_{i,t}^*\right)^{-m} Y_{i,t}^*$ 与 $Y_{F,i,t}^* = \left(P_{F,i,t}^* / P_{i,t}^*\right)^{-m} Y_{i,t}^*$，其中 $d_P^*$ 为外国进口商品壁垒、$P_{i,t}^* = P_t^*$（在外国品种对称均衡处）。}
+\end{stepbox}
+
+\begin{eqcard}{第~\ref{sec:afa-ces}~章小结：两层商品 CES 核心结果}
+\textbf{外层最终品（一般式与本国归一化 $P_t=1$）}：
+\begin{align*}
+  Y_{i,t} &= \left(\frac{P_{i,t}}{P_t}\right)^{-\rho} Y_t = P_{i,t}^{-\rho} Y_t, &
+  P_t &= \left(\int_0^1 P_{i,t}^{1-\rho}\dd i\right)^{\frac{1}{1-\rho}} = 1.
+\end{align*}
+\textbf{内层批发商（保留 $P_{i,t}$ 的一般式）}：
+\begin{align*}
+  Y_{H,i,t} &= \left(\frac{P_{H,i,t}}{P_{i,t}}\right)^{-m} Y_{i,t}, &
+  Y_{F,i,t} &= \left(\frac{d_P P_{F,i,t}}{P_{i,t}}\right)^{-m} Y_{i,t}, \\
+  P_{i,t} &= \left[P_{H,i,t}^{1-m} + (d_P P_{F,i,t})^{1-m}\right]^{\frac{1}{1-m}}.
+\end{align*}
+\textbf{内层批发商（代入对称均衡 $P_{i,t}=1$ 后的 PPT p.14 简式）}：
+\begin{align*}
+  Y_{H,i,t} &= P_{H,i,t}^{-m} Y_{i,t}, &
+  Y_{F,i,t} &= (d_P P_{F,i,t})^{-m} Y_{i,t}, &
+  \left[P_{H,i,t}^{1-m} + (d_P P_{F,i,t})^{1-m}\right]^{\frac{1}{1-m}} &= 1.
+\end{align*}
+\end{eqcard}
+
+% ==============================================================================
+\section{中间品企业两阶段最优化手推}\label{sec:afa-firm}
+
+演讲稿 p.15–p.16 是整套模型的技术枢纽，连续给出式 (2)、式 (3)、式 (4) 以及跨境数据进口成本。中间品企业 $i\in[0,1]$ 同时面对三项任务：决定国产与进口工作数据的配比、决定资本与生产劳动的组合以最小化生产成本、决定商品定价与跨期数据存量积累。由于数据来源配比只影响当期数据采购支出而不直接改变跨期状态转移，我们可以自然地把企业问题拆成\textbf{阶段一（静态数据来源选择）}与\textbf{阶段二（生产成本最小化、定价与跨期数据投资）}分步手推。
+
+\sourceref{14 号 AFA 演讲稿 p.15 式 (2)–(4)、p.16；对应 NBER WP 31416 §2.2 式 (7)–(9) 及 Appendix A.2 式 (A.4) 与 p.A-3。}
+
+\subsection{原始设定（PPT p.15–p.16）}
+
+本国中间品企业 $i$ 的总产出同时供给本国（$Y_{H,i,t}$）与出口外国（$Y_{H,i,t}^*$），生产函数为（PPT 式 (2)）：
+\begin{equation}\label{eq:afa-eq2}
+  Y_{H,i,t} + Y_{H,i,t}^* = A_t \left(\Phi_{i,t}^\xi k_{i,t}\right)^\alpha n_{i,t}^{1-\alpha},
+\end{equation}
+其中 $\ln A_t - \ln A = \rho_A(\ln A_{t-1} - \ln A) + \sigma_A \varepsilon$（$\varepsilon \sim N(0,1)$）为全要素生产率冲击。企业数据存量 $\Phi_{i,t}$ 按下式积累（PPT 式 (3)）：
+\begin{equation}\label{eq:afa-eq3}
+  \Phi_{i,t+1} = (1 - \delta_\Phi)\Phi_{i,t} + \varphi_t,
+\end{equation}
+当期新增工作数据 $\varphi_t$ 由本国工作数据 $\varphi_{H,t}$ 与外国工作数据 $\varphi_{F,t}$ 经 CES 合成（PPT 式 (4)）：
+\begin{equation}\label{eq:afa-eq4}
+  \varphi_t = \left[ \chi^{\frac{1}{\omega}} \varphi_{H,t}^{\frac{\omega-1}{\omega}} + (1-\chi)^{\frac{1}{\omega}} \varphi_{F,t}^{\frac{\omega-1}{\omega}} \right]^{\frac{\omega}{\omega-1}},
+\end{equation}
+其中 $0<\chi<1$ 为本国数据权重参数，$\omega>0$（$\omega \ne 1$）为两国工作数据间的替代弹性。根据 PPT p.16，若外国数据商向本国出售工作数据的出厂价为 $P_{\varphi,F,t}$，本国企业实际支付的进口有效价格为 $d_D^* f_t P_{\varphi,F,t}$，其中 $d_D^* \ge 1$ 为外国设定的数据出口壁垒系数，随机成本冲击 $f_t$ 满足：
+\begin{equation}\label{eq:afa-f-ar1}
+  \ln f_t - \ln f = \rho_f (\ln f_{t-1} - \ln f) + \sigma_f \varepsilon, \qquad \varepsilon \sim N(0,1).
+\end{equation}
+
+\subsection{阶段一：工作数据来源选择与复合价格指数（PPT p.15 式 (4) + p.16）}
+
+给定任意目标复合数据量 $\varphi_t > 0$，企业选择 $(\varphi_{H,t},\,\varphi_{F,t})$ 以最小化总数据采购支出：
+\begin{equation}\label{eq:afa-data-min}
+  \min_{\varphi_{H,t},\, \varphi_{F,t}} \; P_{\varphi,H,t} \varphi_{H,t} + d_D^* f_t P_{\varphi,F,t} \varphi_{F,t}
+  \qquad \text{s.t.} \qquad
+  \left[ \chi^{\frac{1}{\omega}} \varphi_{H,t}^{\frac{\omega-1}{\omega}} + (1-\chi)^{\frac{1}{\omega}} \varphi_{F,t}^{\frac{\omega-1}{\omega}} \right]^{\frac{\omega}{\omega-1}} = \varphi_t.
+\end{equation}
+
+\begin{stepbox}{工作数据 CES 成本最小化逐行手推}
+\textbf{第一步：构造拉格朗日函数并引入复合价格乘子 $P_{\varphi,t}$。}
+令 $Z_t \equiv \chi^{\frac{1}{\omega}} \varphi_{H,t}^{\frac{\omega-1}{\omega}} + (1-\chi)^{\frac{1}{\omega}} \varphi_{F,t}^{\frac{\omega-1}{\omega}}$，于是 $\varphi_t = Z_t^{\frac{\omega}{\omega-1}}$ 且 $Z_t = \varphi_t^{\frac{\omega-1}{\omega}}$。写下拉格朗日函数：
+\begin{equation*}
+  \mathcal{L}_D = P_{\varphi,H,t} \varphi_{H,t} + d_D^* f_t P_{\varphi,F,t} \varphi_{F,t}
+  + P_{\varphi,t} \left( \varphi_t - Z_t^{\frac{\omega}{\omega-1}} \right).
+\end{equation*}
+
+\textbf{第二步：对 $\varphi_{H,t}$ 与 $\varphi_{F,t}$ 分别求偏导。}
+\begin{align*}
+  \pdv{\mathcal{L}_D}{\varphi_{H,t}}
+  &= P_{\varphi,H,t} - P_{\varphi,t} \cdot \frac{\omega}{\omega-1} Z_t^{\frac{\omega}{\omega-1}-1}
+     \cdot \chi^{\frac{1}{\omega}} \cdot \frac{\omega-1}{\omega} \varphi_{H,t}^{\frac{\omega-1}{\omega}-1} = 0, \\
+  \pdv{\mathcal{L}_D}{\varphi_{F,t}}
+  &= d_D^* f_t P_{\varphi,F,t} - P_{\varphi,t} \cdot \frac{\omega}{\omega-1} Z_t^{\frac{\omega}{\omega-1}-1}
+     \cdot (1-\chi)^{\frac{1}{\omega}} \cdot \frac{\omega-1}{\omega} \varphi_{F,t}^{\frac{\omega-1}{\omega}-1} = 0.
+\end{align*}
+约去 $\frac{\omega}{\omega-1}\cdot\frac{\omega-1}{\omega}=1$，并把 $Z_t^{\frac{1}{\omega-1}} = \left(\varphi_t^{\frac{\omega-1}{\omega}}\right)^{\frac{1}{\omega-1}} = \varphi_t^{\frac{1}{\omega}}$ 代入：
+\begin{equation*}
+  P_{\varphi,H,t} = P_{\varphi,t} \chi^{\frac{1}{\omega}} \varphi_t^{\frac{1}{\omega}} \varphi_{H,t}^{-\frac{1}{\omega}}, \qquad
+  d_D^* f_t P_{\varphi,F,t} = P_{\varphi,t} (1-\chi)^{\frac{1}{\omega}} \varphi_t^{\frac{1}{\omega}} \varphi_{F,t}^{-\frac{1}{\omega}}.
+\end{equation*}
+改写为比值形式并两边同取 $-\omega$ 次幂（注意 $\left(\chi^{\frac{1}{\omega}}\right)^{\omega} = \chi$）：
+\begin{equation}\label{eq:afa-data-demands}
+  \varphi_{H,t} = \chi \left( \frac{P_{\varphi,H,t}}{P_{\varphi,t}} \right)^{-\omega} \varphi_t, \qquad
+  \varphi_{F,t} = (1-\chi) \left( \frac{d_D^* f_t P_{\varphi,F,t}}{P_{\varphi,t}} \right)^{-\omega} \varphi_t.
+\end{equation}
+\stepnote{式 \eqref{eq:afa-eq4} 特意把权重写成 $\chi^{\frac{1}{\omega}}$ 而非 $\chi$，正是为了让取 $-\omega$ 次幂时 $\left(\chi^{\frac{1}{\omega}}\right)^{\omega}$ 恰好还原为线性权重 $\chi$，确保下文的相对需求比与价格指数里只出现干净的 $\chi$ 与 $(1-\chi)$。}
+
+\textbf{第三步：两式相除得相对需求比。}
+将 \eqref{eq:afa-data-demands} 的第二式除以第一式，约去 $P_{\varphi,t}^\omega \varphi_t$：
+\begin{equation}\label{eq:afa-data-ratio}
+  \frac{\varphi_{F,t}}{\varphi_{H,t}} = \frac{1-\chi}{\chi} \left( \frac{d_D^* f_t P_{\varphi,F,t}}{P_{\varphi,H,t}} \right)^{-\omega}.
+\end{equation}
+两边取对数立即验证 $-\elas{(\varphi_{F,t}/\varphi_{H,t})}{(d_D^* f_t P_{\varphi,F,t}/P_{\varphi,H,t})} = \omega$，说明 $\omega$ 正是两国工作数据间的替代弹性。
+
+\textbf{第四步：代回式 \eqref{eq:afa-eq4} 推导出复合数据价格指数 $P_{\varphi,t}$。}
+对式 \eqref{eq:afa-eq4} 两边取 $\frac{\omega-1}{\omega}$ 次幂得 $\varphi_t^{\frac{\omega-1}{\omega}} = \chi^{\frac{1}{\omega}}\varphi_{H,t}^{\frac{\omega-1}{\omega}} + (1-\chi)^{\frac{1}{\omega}}\varphi_{F,t}^{\frac{\omega-1}{\omega}}$，将 \eqref{eq:afa-data-demands} 代入右端：
+\begin{equation*}
+\begin{aligned}
+  \varphi_t^{\frac{\omega-1}{\omega}}
+  &= \chi^{\frac{1}{\omega}} \left[ \chi \left(\frac{P_{\varphi,H,t}}{P_{\varphi,t}}\right)^{-\omega} \varphi_t \right]^{\frac{\omega-1}{\omega}}
+   + (1-\chi)^{\frac{1}{\omega}} \left[ (1-\chi) \left(\frac{d_D^* f_t P_{\varphi,F,t}}{P_{\varphi,t}}\right)^{-\omega} \varphi_t \right]^{\frac{\omega-1}{\omega}} \\
+  &= \underbrace{\chi^{\frac{1}{\omega} + \frac{\omega-1}{\omega}}}_{=\,\chi}
+     P_{\varphi,H,t}^{1-\omega} P_{\varphi,t}^{\omega-1} \varphi_t^{\frac{\omega-1}{\omega}}
+   + \underbrace{(1-\chi)^{\frac{1}{\omega} + \frac{\omega-1}{\omega}}}_{=\,1-\chi}
+     (d_D^* f_t P_{\varphi,F,t})^{1-\omega} P_{\varphi,t}^{\omega-1} \varphi_t^{\frac{\omega-1}{\omega}}.
+\end{aligned}
+\end{equation*}
+\stepnote{关键代数合并：$\frac{1}{\omega} + \frac{\omega-1}{\omega} = \frac{\omega}{\omega} = 1$，因此 $\chi^{\frac{1}{\omega}}$ 与 $\chi^{\frac{\omega-1}{\omega}}$ 恰好合成为 $\chi$；价格比指数 $(-\omega)\cdot\frac{\omega-1}{\omega} = 1-\omega$。}
+两边同除以 $\varphi_t^{\frac{\omega-1}{\omega}} > 0$，并将 $P_{\varphi,t}^{\omega-1}$ 移至左侧变为 $P_{\varphi,t}^{1-\omega}$：
+\begin{equation*}
+  P_{\varphi,t}^{1-\omega} = \chi P_{\varphi,H,t}^{1-\omega} + (1-\chi)(d_D^* f_t P_{\varphi,F,t})^{1-\omega}.
+\end{equation*}
+两边取 $\frac{1}{1-\omega}$ 次幂，得到复合工作数据价格指数：
+\begin{equation}\label{eq:afa-data-pindex}
+  P_{\varphi,t} = \left[ \chi P_{\varphi,H,t}^{1-\omega} + (1-\chi)(d_D^* f_t P_{\varphi,F,t})^{1-\omega} \right]^{\frac{1}{1-\omega}}.
+\end{equation}
+
+\textbf{第五步：核对最小采购支出恰好等于 $P_{\varphi,t}\varphi_t$。}
+把 \eqref{eq:afa-data-demands} 代入目标支出：
+\begin{equation*}
+\begin{aligned}
+  P_{\varphi,H,t}\varphi_{H,t} + d_D^* f_t P_{\varphi,F,t}\varphi_{F,t}
+  &= \varphi_t P_{\varphi,t}^{\omega} \left[ \chi P_{\varphi,H,t}^{1-\omega} + (1-\chi)(d_D^* f_t P_{\varphi,F,t})^{1-\omega} \right] \\
+  &= \varphi_t P_{\varphi,t}^{\omega} \cdot P_{\varphi,t}^{1-\omega} = P_{\varphi,t}\varphi_t.
+\end{aligned}
+\end{equation*}
+因此拉格朗日乘子 $P_{\varphi,t}$ 确为每单位复合工作数据 $\varphi_t$ 的最小采购单价，阶段二只需把数据采购支出写成 $P_{\varphi,t}\varphi_t$ 即可。
+\end{stepbox}
+
+\subsection{阶段二：生产成本最小化、定价与跨期数据 Euler 方程（PPT p.15 式 (2)–(3)）}
+
+为书写简明，令 $T_{i,t} \equiv Y_{H,i,t} + Y_{H,i,t}^*$ 表示本国第 $i$ 家中间品企业的总产量（内销加出口）。将 PPT 式 (2) 展开指数：
+\begin{equation}\label{eq:afa-prod-expanded}
+  T_{i,t} = Y_{H,i,t} + Y_{H,i,t}^* = A_t \Phi_{i,t}^{\alpha\xi} k_{i,t}^{\alpha} n_{i,t}^{1-\alpha}.
+\end{equation}
+请留意指数细节：由于数据存量 $\Phi_{i,t}^\xi$ 位于资本复合项 $(\Phi_{i,t}^\xi k_{i,t})^\alpha$ 的括号之内，总产出对数据存量 $\Phi_{i,t}$ 的弹性为 $\alpha\xi$，对实物资本 $k_{i,t}$ 的弹性为 $\alpha$，对生产劳动 $n_{i,t}$ 的弹性为 $1-\alpha$。
+
+\begin{stepbox}{边际产出、边际成本 $\MC_t$、要素份额与定价手推}
+\textbf{第一步：计算资本、劳动、数据三项边际产出。}
+直接对 \eqref{eq:afa-prod-expanded} 分别求偏导：
+\begin{align}
+  \pdv{T_{i,t}}{k_{i,t}} &= \alpha A_t \Phi_{i,t}^{\alpha\xi} k_{i,t}^{\alpha-1} n_{i,t}^{1-\alpha} = \alpha \frac{T_{i,t}}{k_{i,t}}, \label{eq:afa-mpk}\\
+  \pdv{T_{i,t}}{n_{i,t}} &= (1-\alpha) A_t \Phi_{i,t}^{\alpha\xi} k_{i,t}^{\alpha} n_{i,t}^{-\alpha} = (1-\alpha) \frac{T_{i,t}}{n_{i,t}}, \label{eq:afa-mpn}\\
+  \pdv{T_{i,t}}{\Phi_{i,t}} &= \alpha\xi A_t \Phi_{i,t}^{\alpha\xi-1} k_{i,t}^{\alpha} n_{i,t}^{1-\alpha} = \alpha\xi \frac{T_{i,t}}{\Phi_{i,t}}. \label{eq:afa-mpphi}
+\end{align}
+
+\textbf{第二步：给定 $(\Phi_{i,t},\,T_{i,t})$，最小化当期可变生产成本 $r_t k_{i,t} + w_t n_{i,t}$。}
+因为 $\Phi_{i,t}$ 在第 $t$ 期期初已经预定，企业在当期选择 $(k_{i,t},\,n_{i,t})$ 求解：
+\begin{equation*}
+  \min_{k_{i,t},\,n_{i,t}} \; r_t k_{i,t} + w_t n_{i,t}
+  \qquad \text{s.t.} \qquad
+  A_t \Phi_{i,t}^{\alpha\xi} k_{i,t}^{\alpha} n_{i,t}^{1-\alpha} \ge T_{i,t}.
+\end{equation*}
+设该约束的拉格朗日乘子为 $\MC_{i,t}$（即多生产 1 单位中间品的边际成本），构造拉格朗日函数：
+\begin{equation*}
+  \mathcal{L}_C = r_t k_{i,t} + w_t n_{i,t} + \MC_{i,t} \left( T_{i,t} - A_t \Phi_{i,t}^{\alpha\xi} k_{i,t}^{\alpha} n_{i,t}^{1-\alpha} \right).
+\end{equation*}
+分别对 $k_{i,t}$ 与 $n_{i,t}$ 求偏导并代入 \eqref{eq:afa-mpk}–\eqref{eq:afa-mpn}：
+\begin{align}
+  \pdv{\mathcal{L}_C}{k_{i,t}} = 0 &\;\Longrightarrow\; r_t = \alpha \frac{T_{i,t}}{k_{i,t}} \MC_{i,t}
+  \;\Longleftrightarrow\; r_t k_{i,t} = \alpha\,\MC_{i,t} T_{i,t}, \label{eq:afa-foc-k}\\
+  \pdv{\mathcal{L}_C}{n_{i,t}} = 0 &\;\Longrightarrow\; w_t = (1-\alpha) \frac{T_{i,t}}{n_{i,t}} \MC_{i,t}
+  \;\Longleftrightarrow\; w_t n_{i,t} = (1-\alpha)\,\MC_{i,t} T_{i,t}. \label{eq:afa-foc-n}
+\end{align}
+将两式相加立刻得 $r_t k_{i,t} + w_t n_{i,t} = \MC_{i,t} T_{i,t}$；两式相除得资本–劳动比：
+\begin{equation*}
+  \frac{k_{i,t}}{n_{i,t}} = \frac{\alpha}{1-\alpha}\frac{w_t}{r_t}.
+\end{equation*}
+\stepnote{给定 $\Phi_{i,t}$，生产函数关于 $(k_{i,t}, n_{i,t})$ 呈一次齐次（规模报酬不变），故可变总成本与产量 $T_{i,t}$ 严格成正比，边际成本 $\MC_{i,t}$ 与产量 $T_{i,t}$ 无关。}
+
+\textbf{第三步：代回生产函数推出 $\MC_{i,t}$ 的显式表达式。}
+由 \eqref{eq:afa-foc-k}–\eqref{eq:afa-foc-n} 解出 $k_{i,t} = \frac{\alpha \MC_{i,t} T_{i,t}}{r_t}$ 与 $n_{i,t} = \frac{(1-\alpha)\MC_{i,t} T_{i,t}}{w_t}$，代回 \eqref{eq:afa-prod-expanded}：
+\begin{equation*}
+\begin{aligned}
+  T_{i,t} &= A_t \Phi_{i,t}^{\alpha\xi}
+             \left( \frac{\alpha \MC_{i,t} T_{i,t}}{r_t} \right)^{\alpha}
+             \left( \frac{(1-\alpha) \MC_{i,t} T_{i,t}}{w_t} \right)^{1-\alpha} \\
+          &= A_t \Phi_{i,t}^{\alpha\xi} \, \MC_{i,t} T_{i,t}
+             \left( \frac{\alpha}{r_t} \right)^{\alpha}
+             \left( \frac{1-\alpha}{w_t} \right)^{1-\alpha}.
+\end{aligned}
+\end{equation*}
+\stepnote{合并同类项：$(\MC_{i,t}T_{i,t})^\alpha (\MC_{i,t}T_{i,t})^{1-\alpha} = \MC_{i,t}T_{i,t}$。}
+两边约去 $T_{i,t} > 0$ 并解出 $\MC_{i,t}$：
+\begin{equation}\label{eq:afa-mc}
+  \MC_{i,t} = \frac{1}{A_t \Phi_{i,t}^{\alpha\xi}}
+              \left( \frac{r_t}{\alpha} \right)^{\alpha}
+              \left( \frac{w_t}{1-\alpha} \right)^{1-\alpha}.
+\end{equation}
+在对称均衡中所有企业持有相同数据存量 $\Phi_{i,t}=\Phi_t$，故边际成本跨品种相等 $\MC_{i,t}=\MC_t$。
+
+\textbf{第四步：推导出中间品企业的垄断竞争定价加成。}
+利用可变成本等于 $\MC_{i,t}(Y_{H,i,t}+Y_{H,i,t}^*)$，企业当期营业利润（扣除数据采购支出 $P_{\varphi,t}\varphi_t$ 之前）为：
+\begin{equation*}
+  \pi^{\op}_{i,t} = (P_{H,i,t} - \MC_{i,t}) Y_{H,i,t} + (P_{H,i,t}^* - \MC_{i,t}) Y_{H,i,t}^*.
+\end{equation*}
+按 PPT p.14 批发商简式需求 $Y_{H,i,t} = P_{H,i,t}^{-m} Y_{i,t}$ 与外国批发商需求 $Y_{H,i,t}^* = (d_P^* P_{H,i,t}^* / P_{i,t}^*)^{-m} Y_{i,t}^*$（在视 $Y_{i,t},\,Y_{i,t}^*,\,P_{i,t}^*$ 为给定的原附录设定下），分别对 $P_{H,i,t}$ 与 $P_{H,i,t}^*$ 求偏导：
+\begin{align*}
+  \pdv{\pi^{\op}_{i,t}}{P_{H,i,t}}
+  &= \pdv{}{P_{H,i,t}}\Big[ \left( P_{H,i,t}^{1-m} - \MC_{i,t} P_{H,i,t}^{-m} \right) Y_{i,t} \Big]
+   = \Big[ (1-m)P_{H,i,t}^{-m} + m\,\MC_{i,t} P_{H,i,t}^{-m-1} \Big] Y_{i,t} = 0, \\
+  \pdv{\pi^{\op}_{i,t}}{P_{H,i,t}^*}
+  &= \Big[ (1-m)(P_{H,i,t}^*)^{-m} + m\,\MC_{i,t} (P_{H,i,t}^*)^{-m-1} \Big] (d_P^*)^{-m} (P_{i,t}^*)^m Y_{i,t}^* = 0.
+\end{align*}
+第一式除以 $P_{H,i,t}^{-m-1} Y_{i,t}>0$，第二式除以 $(P_{H,i,t}^*)^{-m-1}(d_P^*)^{-m}(P_{i,t}^*)^m Y_{i,t}^*>0$（可见外国关税系数 $(d_P^*)^{-m}$ 作为乘数因子在等号两侧完全消去），均得：
+\begin{equation}\label{eq:afa-markup}
+  P_{H,i,t} = P_{H,i,t}^* = \frac{m}{m-1}\MC_{i,t}.
+\end{equation}
+\stepnote{在 PPT p.20 的基准校准 $m=5$ 下，加成系数为 $\frac{m}{m-1} = \frac{5}{4} = 1.25$。若在求导时保留本品种批发价格 $P_{i,t}(P_{H,i,t})$ 对企业定价的反馈，则需求弹性与加成会变为 Atkeson–Burstein 可变形式，详见下篇第~\ref{sec:open-nested-ces}~章。}
+\end{stepbox}
+
+接下来处理中间品企业的跨期决策：当期究竟买多少复合工作数据 $\varphi_t$？这里需要清晰把握式 \eqref{eq:afa-eq3} 的时间下标：
+\begin{itemize}
+  \item 在第 $t$ 期期初，数据存量 $\Phi_{i,t}$ 已经确定，直接进入当期生产函数 \eqref{eq:afa-prod-expanded}；
+  \item 在第 $t$ 期采购 $\varphi_t$ 单位复合工作数据，当期支付现金流 $P_{\varphi,t}\varphi_t$，但增量进入的是\textbf{下一期}的数据存量 $\Phi_{i,t+1} = (1-\delta_\Phi)\Phi_{i,t} + \varphi_t$，并从第 $t+1$ 期开始降低生产成本。
+\end{itemize}
+因为家庭拥有国内中间品企业，企业使用家庭的随机贴现因子 $M_{t,t+1} = \beta(C_{t+1}/C_t)^{-\sigma}$ 对未来利润流贴现。下面用 Bellman 方程与包络定理逐步推出数据资产 Euler 方程。
+
+\begin{stepbox}{Bellman 方程与包络定理手推数据资产 Euler 方程}
+\textbf{第一步：写出以 $\Phi_{i,t}$ 为状态变量的 Bellman 方程。}
+由数据积累式 \eqref{eq:afa-eq3} 消去当期采购量 $\varphi_t = \Phi_{i,t+1} - (1-\delta_\Phi)\Phi_{i,t}$。记 $V_t(\Phi_{i,t})$ 为企业在第 $t$ 期期初持有数据存量 $\Phi_{i,t}$ 时的最大折现现值：
+\begin{equation}\label{eq:afa-bellman}
+\begin{aligned}
+  V_t(\Phi_{i,t}) = \max_{P_{H,i,t},\,P_{H,i,t}^*,\,k_{i,t},\,n_{i,t},\,\Phi_{i,t+1}}
+  \Big\{ & P_{H,i,t}Y_{H,i,t} + P_{H,i,t}^* Y_{H,i,t}^* - r_t k_{i,t} - w_t n_{i,t} \\
+         & - P_{\varphi,t}\big[\Phi_{i,t+1} - (1-\delta_\Phi)\Phi_{i,t}\big]
+           + \E_t\!\big[ M_{t,t+1} V_{t+1}(\Phi_{i,t+1}) \big] \Big\},
+\end{aligned}
+\end{equation}
+受限于生产约束 $A_t \Phi_{i,t}^{\alpha\xi} k_{i,t}^\alpha n_{i,t}^{1-\alpha} \ge Y_{H,i,t} + Y_{H,i,t}^*$（对应拉格朗日乘子正是 $\MC_{i,t}$）。
+
+\textbf{第二步：对下期数据存量 $\Phi_{i,t+1}$ 求一阶条件。}
+在 Bellman 方程右端，$\Phi_{i,t+1}$ 仅出现在数据采购支出项与续存价值项中，求偏导得：
+\begin{equation}\label{eq:afa-bellman-foc}
+  -P_{\varphi,t} + \E_t\!\left[ M_{t,t+1} V_{t+1}'(\Phi_{i,t+1}) \right] = 0
+  \;\Longrightarrow\;
+  P_{\varphi,t} = \E_t\!\left[ M_{t,t+1} V_{t+1}'(\Phi_{i,t+1}) \right].
+\end{equation}
+\stepnote{今天多买 1 单位数据流使 $\Phi_{i,t+1}$ 增加 1 单位，当期成本为 $P_{\varphi,t}$，边际收益是该单位存量在下期带来的期望折现边际价值 $\E_t[M_{t,t+1} V_{t+1}'(\Phi_{i,t+1})]$。}
+
+\textbf{第三步：用包络定理求价值函数的边际价值 $V_t'(\Phi_{i,t})$。}
+将生产约束并入 Bellman 拉格朗日目标函数：
+\begin{equation*}
+\begin{aligned}
+  \mathcal{B}_t &= P_{H,i,t}Y_{H,i,t} + P_{H,i,t}^* Y_{H,i,t}^* - r_t k_{i,t} - w_t n_{i,t}
+                 - P_{\varphi,t}\big[\Phi_{i,t+1} - (1-\delta_\Phi)\Phi_{i,t}\big] \\
+                &\quad + \MC_{i,t}\left( A_t \Phi_{i,t}^{\alpha\xi} k_{i,t}^{\alpha} n_{i,t}^{1-\alpha} - Y_{H,i,t} - Y_{H,i,t}^* \right)
+                 + \E_t\!\big[ M_{t,t+1} V_{t+1}(\Phi_{i,t+1}) \big].
+\end{aligned}
+\end{equation*}
+根据包络定理（在最优点处，各控制变量的一阶条件均为零，因而只需对状态变量 $\Phi_{i,t}$ 的直接出现位置求偏导）：
+\begin{equation}\label{eq:afa-env}
+  V_t'(\Phi_{i,t}) = \pdv{\mathcal{B}_t}{\Phi_{i,t}}
+  = \MC_{i,t} \cdot \underbrace{\pdv{T_{i,t}}{\Phi_{i,t}}}_{=\,\alpha\xi \frac{Y_{H,i,t}+Y_{H,i,t}^*}{\Phi_{i,t}}}
+    + (1 - \delta_\Phi) P_{\varphi,t}.
+\end{equation}
+\stepnote{交叉验证：也可以直接对已最小化的可变成本 $-\MC_{i,t}(\Phi_{i,t})T_{i,t}$ 求 $\Phi_{i,t}$ 的偏导。由 \eqref{eq:afa-mc} 知 $\MC_{i,t} \propto \Phi_{i,t}^{-\alpha\xi}$，故 $-\pdv{\MC_{i,t}}{\Phi_{i,t}} T_{i,t} = -\left(-\frac{\alpha\xi}{\Phi_{i,t}}\MC_{i,t}\right) T_{i,t} = \alpha\xi \MC_{i,t}\frac{T_{i,t}}{\Phi_{i,t}}$，与式 \eqref{eq:afa-env} 第一项完全一致。}
+
+\textbf{第四步：将包络条件前推一期并代回一阶条件。}
+把式 \eqref{eq:afa-env} 中的时间下标从 $t$ 前推至 $t+1$，代入式 \eqref{eq:afa-bellman-foc}，得到完整的\textbf{数据资产 Euler 方程}：
+\begin{equation}\label{eq:afa-data-euler}
+  P_{\varphi,t} = \E_t\!\left\{ M_{t,t+1} \left[
+    \alpha\xi \frac{Y_{H,i,t+1} + Y_{H,i,t+1}^*}{\Phi_{i,t+1}} \MC_{i,t+1}
+    + (1 - \delta_\Phi) P_{\varphi,t+1}
+  \right] \right\}.
+\end{equation}
+
+\textbf{第五步：验算确定性稳态下的数据使用者成本与流量采购支出份额。}
+在确定性稳态下，$M_{t,t+1}=\beta$ 且各变量取稳态常值，式 \eqref{eq:afa-data-euler} 化为：
+\begin{equation*}
+  P_\varphi = \beta \left[ \alpha\xi \frac{T}{\Phi} \MC + (1-\delta_\Phi) P_\varphi \right]
+  \;\Longrightarrow\;
+  \underbrace{\left( \frac{1}{\beta} - 1 + \delta_\Phi \right)}_{\equiv\, u_\Phi} P_\varphi \Phi
+  = \alpha\xi\,\MC \cdot T.
+\end{equation*}
+再结合稳态积累条件 $\varphi = \delta_\Phi \Phi$（即 $\Phi = \varphi/\delta_\Phi$），两边代入得稳态数据流量采购支出占可变总成本之比：
+\begin{equation}\label{eq:afa-data-share}
+  \frac{P_\varphi \varphi}{\MC \cdot T} = \frac{\alpha\xi\delta_\Phi}{u_\Phi},
+  \qquad u_\Phi \equiv \frac{1}{\beta} - 1 + \delta_\Phi.
+\end{equation}
+代入 PPT p.20 参数 $\beta=0.99,\,\delta_\Phi=0.025,\,\alpha=1/3$，可得 $u_\Phi = \frac{1}{0.99}-1+0.025 \approx 0.035101$；当 $\xi=1$ 时，$\frac{\alpha\xi\delta_\Phi}{u_\Phi} \approx 0.2374$（占营业成本的 $23.74\%$）。这一比例在下篇第~\ref{sec:audit-four}~章检验企业稳态现金流利润时将发挥直接作用。
+\end{stepbox}
+
+\begin{eqcard}{第~\ref{sec:afa-firm}~章小结：中间品企业两阶段核心方程组}
+\begin{align*}
+  \varphi_{H,t} &= \chi\left(\frac{P_{\varphi,H,t}}{P_{\varphi,t}}\right)^{-\omega}\varphi_t, &
+  \varphi_{F,t} &= (1-\chi)\left(\frac{d_D^* f_t P_{\varphi,F,t}}{P_{\varphi,t}}\right)^{-\omega}\varphi_t, \\
+  P_{\varphi,t} &= \left[\chi P_{\varphi,H,t}^{1-\omega} + (1-\chi)(d_D^* f_t P_{\varphi,F,t})^{1-\omega}\right]^{\frac{1}{1-\omega}}, &
+  \MC_{i,t} &= \frac{1}{A_t \Phi_{i,t}^{\alpha\xi}}\left(\frac{r_t}{\alpha}\right)^\alpha\left(\frac{w_t}{1-\alpha}\right)^{1-\alpha}, \\
+  r_t k_{i,t} &= \alpha\,\MC_{i,t} T_{i,t},\quad w_t n_{i,t} = (1-\alpha)\MC_{i,t} T_{i,t}, &
+  P_{H,i,t} &= P_{H,i,t}^* = \frac{m}{m-1}\MC_{i,t}, \\
+  P_{\varphi,t} &= \E_t\!\left\{ M_{t,t+1}\left[ \alpha\xi\frac{T_{i,t+1}}{\Phi_{i,t+1}}\MC_{i,t+1} + (1-\delta_\Phi)P_{\varphi,t+1} \right] \right\}, &
+  T_{i,t} &\equiv Y_{H,i,t} + Y_{H,i,t}^*.
+\end{align*}
+\end{eqcard}
+
+% ==============================================================================
+\section{跨国数据商、一般均衡与纯商品贸易退化手推}\label{sec:afa-broker}
+
+本节补全演讲稿 p.17 跨国数据商的求解与零利润验证，整理 p.18 的七类市场出清方程，说明 p.19 纯商品贸易与封闭经济如何由开放系统退化得到，并串联读懂 p.20–p.31 的校准参数、表 2 区间与脉冲响应机制。
+
+\sourceref{14 号 AFA 演讲稿 p.17 式 (5)–(6)、p.18–p.31；对应 NBER WP 31416 §2.2 式 (10)–(11)、§2.3、§3–§4 及 Appendix A.2 式 (A.5)。}
+
+\subsection{跨国数据商最优化与自动零利润验证（对应 PPT p.17，含式 (5)–(6)）}
+
+本国数据商向本国代表性家庭买入原始数据 $D_t$（单价 $P_{D,t}$），再分别雇佣两支加工劳动 $l_{H,t}$ 与 $l_{H,t}^*$（工资均为 $w_t$），将原始数据清洗为供本国中间品企业使用的工作数据 $\varphi_{H,t}$ 与出口供外国中间品企业使用的工作数据 $\varphi_{H,t}^*$（PPT 式 (5)–(6)）：
+\begin{align}
+  \varphi_{H,t}   &= B D_t^{\gamma} l_{H,t}^{1-\gamma}, \label{eq:afa-eq5}\\
+  \varphi_{H,t}^* &= B D_t^{\gamma} (l_{H,t}^*)^{1-\gamma}, \label{eq:afa-eq6}
+\end{align}
+其中 $B>0$ 为数据加工效率，$0<\gamma<1$ 为原始数据在工作数据生成中的贡献份额。
+
+\begin{intuitionbox}{原始数据的非竞争性与加工劳动的竞争性}
+仔细观察式 \eqref{eq:afa-eq5} 与 \eqref{eq:afa-eq6}：\textbf{同一份完整的原始数据 $D_t$ 同时出现在两个生成函数中}，不存在“$D_{H,t} + D_{H,t}^* = D_t$”的切分约束——这正是数据作为非竞争性（non-rival）生产要素在跨境层面的精确刻画。相反，清洗与合规加工需要工程师与数据标注人员的工时，同一小时不能同时用于国内清洗和出口清洗，因此 $l_{H,t}$ 与 $l_{H,t}^*$ 是竞争性投入，须与商品生产劳动共同满足 $n_t + l_{H,t} + l_{H,t}^* = N_t$。
+\end{intuitionbox}
+
+PPT p.9 注明数据商是受自由进入约束的垄断者，均衡时利润为零（即市场可竞争条件下的零利润限价）。将工作数据向单位测度 $i\in[0,1]$ 的中间品企业出售（对称均衡下各品种售价相等，$P_{i,\varphi,H,t} \equiv P_{\varphi,H,t}$，$P_{i,\varphi,H,t}^* \equiv P_{\varphi,H,t}^*$），本国数据商的当期利润最大化问题为：
+\begin{equation}\label{eq:afa-di-obj}
+  \max_{D_t,\, l_{H,t},\, l_{H,t}^*} \;
+  \Pi^{\mathrm{DI}}_t
+  = \int_0^1 P_{i,\varphi,H,t} \varphi_{H,t} \dd i
+  + \int_0^1 P_{i,\varphi,H,t}^* \varphi_{H,t}^* \dd i
+  - P_{D,t} D_t - w_t (l_{H,t} + l_{H,t}^*).
+\end{equation}
+
+\begin{stepbox}{跨国数据商三项一阶条件、加工劳动配比与欧拉定理零利润验证}
+\textbf{第一步：代入对称价格与生成函数 \eqref{eq:afa-eq5}–\eqref{eq:afa-eq6}。}
+因为 $\int_0^1 P_{\varphi,H,t}\varphi_{H,t}\dd i = P_{\varphi,H,t}\varphi_{H,t}$ 且 $\int_0^1 P_{\varphi,H,t}^*\varphi_{H,t}^*\dd i = P_{\varphi,H,t}^*\varphi_{H,t}^*$，目标函数展开为：
+\begin{equation*}
+  \Pi^{\mathrm{DI}}_t
+  = P_{\varphi,H,t} B D_t^{\gamma} l_{H,t}^{1-\gamma}
+  + P_{\varphi,H,t}^* B D_t^{\gamma} (l_{H,t}^*)^{1-\gamma}
+  - P_{D,t} D_t - w_t l_{H,t} - w_t l_{H,t}^*.
+\end{equation*}
+
+\textbf{第二步：对同一份原始数据 $D_t$ 求偏导（双收入项同时求导）。}
+由于 $D_t$ 同时出现在国内收入与出口收入两项中，求偏导时两项贡献相加：
+\begin{equation*}
+  \pdv{\Pi^{\mathrm{DI}}_t}{D_t}
+  = P_{\varphi,H,t} B \gamma D_t^{\gamma-1} l_{H,t}^{1-\gamma}
+  + P_{\varphi,H,t}^* B \gamma D_t^{\gamma-1} (l_{H,t}^*)^{1-\gamma}
+  - P_{D,t} = 0.
+\end{equation*}
+提取公因子 $B \gamma D_t^{\gamma-1}$，得到原始数据需求方程：
+\begin{equation}\label{eq:afa-di-foc-d}
+  B \gamma D_t^{\gamma-1} \left[ P_{\varphi,H,t} l_{H,t}^{1-\gamma} + P_{\varphi,H,t}^* (l_{H,t}^*)^{1-\gamma} \right] = P_{D,t}.
+\end{equation}
+两边同乘以 $D_t$，并利用 $B D_t^{\gamma} l_{H,t}^{1-\gamma} = \varphi_{H,t}$ 与 $B D_t^{\gamma} (l_{H,t}^*)^{1-\gamma} = \varphi_{H,t}^*$，化为支出份额形式：
+\begin{equation}\label{eq:afa-di-share-d}
+  P_{D,t} D_t = \gamma \left( P_{\varphi,H,t} \varphi_{H,t} + P_{\varphi,H,t}^* \varphi_{H,t}^* \right).
+\end{equation}
+\stepnote{非竞争性要素的萨缪尔森加总特征在此显现：每多买 1 单位原始数据同时提高两类工作数据的产出，故原始数据的总报酬等于数据商国内与出口\textbf{合并营收}的 $\gamma$ 倍。}
+
+\textbf{第三步：对两类加工劳动 $l_{H,t}$ 与 $l_{H,t}^*$ 分别求偏导。}
+\begin{align}
+  \pdv{\Pi^{\mathrm{DI}}_t}{l_{H,t}} = 0 &\;\Longrightarrow\;
+  B (1-\gamma) P_{\varphi,H,t} D_t^{\gamma} l_{H,t}^{-\gamma} = w_t
+  \;\Longleftrightarrow\; w_t l_{H,t} = (1-\gamma) P_{\varphi,H,t} \varphi_{H,t}, \label{eq:afa-di-foc-lh}\\
+  \pdv{\Pi^{\mathrm{DI}}_t}{l_{H,t}^*} = 0 &\;\Longrightarrow\;
+  B (1-\gamma) P_{\varphi,H,t}^* D_t^{\gamma} (l_{H,t}^*)^{-\gamma} = w_t
+  \;\Longleftrightarrow\; w_t l_{H,t}^* = (1-\gamma) P_{\varphi,H,t}^* \varphi_{H,t}^*. \label{eq:afa-di-foc-lhs}
+\end{align}
+\stepnote{等式右端是由两边分别乘以 $l_{H,t}$ 与 $l_{H,t}^*$ 得到的：每条加工线的劳动成本占该条业务营收的 $(1-\gamma)$ 倍。}
+
+\textbf{第四步：推出两目的地加工劳动比例与工作数据供给比。}
+将式 \eqref{eq:afa-di-foc-lhs} 左侧除以式 \eqref{eq:afa-di-foc-lh} 左侧，右侧 $w_t/w_t = 1$：
+\begin{equation*}
+  \frac{B(1-\gamma) P_{\varphi,H,t}^* D_t^{\gamma} (l_{H,t}^*)^{-\gamma}}
+       {B(1-\gamma) P_{\varphi,H,t} D_t^{\gamma} l_{H,t}^{-\gamma}} = 1
+  \;\Longrightarrow\;
+  \frac{P_{\varphi,H,t}^*}{P_{\varphi,H,t}} \left( \frac{l_{H,t}^*}{l_{H,t}} \right)^{-\gamma} = 1.
+\end{equation*}
+将 $\left(l_{H,t}^*/l_{H,t}\right)^{-\gamma}$ 移至右侧并对两边同时取 $1/\gamma$ 次幂，得加工劳动配比：
+\begin{equation}\label{eq:afa-di-lratio}
+  \frac{l_{H,t}^*}{l_{H,t}} = \left( \frac{P_{\varphi,H,t}^*}{P_{\varphi,H,t}} \right)^{\frac{1}{\gamma}}.
+\end{equation}
+将该配比代回生成函数比值 $\varphi_{H,t}^*/\varphi_{H,t} = (l_{H,t}^*/l_{H,t})^{1-\gamma}$，立即可得相对工作数据供给曲线：
+\begin{equation}\label{eq:afa-di-phiratio}
+  \frac{\varphi_{H,t}^*}{\varphi_{H,t}} = \left( \frac{P_{\varphi,H,t}^*}{P_{\varphi,H,t}} \right)^{\frac{1-\gamma}{\gamma}}.
+\end{equation}
+\stepnote{当外国需求上升推高 $P_{\varphi,H,t}^*/P_{\varphi,H,t}$ 时，数据商以弹性 $1/\gamma$（在基准 $\gamma=0.5$ 下弹性为 $2$）将加工劳动从国内业务转向出口业务。}
+
+\textbf{第五步：逐项相加，用欧拉定理验证自动零利润。}
+将式 \eqref{eq:afa-di-share-d}、\eqref{eq:afa-di-foc-lh} 与 \eqref{eq:afa-di-foc-lhs} 的要素报酬形式逐项相加：
+\begin{equation*}
+\begin{aligned}
+  P_{D,t} D_t + w_t l_{H,t} + w_t l_{H,t}^*
+  &= \gamma\left( P_{\varphi,H,t}\varphi_{H,t} + P_{\varphi,H,t}^*\varphi_{H,t}^* \right)
+   + (1-\gamma) P_{\varphi,H,t}\varphi_{H,t}
+   + (1-\gamma) P_{\varphi,H,t}^*\varphi_{H,t}^* \\
+  &= (\gamma + 1 - \gamma) P_{\varphi,H,t}\varphi_{H,t}
+   + (\gamma + 1 - \gamma) P_{\varphi,H,t}^*\varphi_{H,t}^* \\
+  &= P_{\varphi,H,t}\varphi_{H,t} + P_{\varphi,H,t}^*\varphi_{H,t}^*.
+\end{aligned}
+\end{equation*}
+左端为数据商全部要素采购成本，右端为数据商全部营业收入，故均衡利润 $\Pi^{\mathrm{DI}}_t \equiv 0$ 自动满足。其数学本质在于：两项产出函数 $\varphi_{H,t}(D_t,l_{H,t})$ 与 $\varphi_{H,t}^*(D_t,l_{H,t}^*)$ 各自对投入向量 $(D_t, l_{H,t}, l_{H,t}^*)$ 呈一次齐次（齐次度 $\gamma + (1-\gamma)=1$），由欧拉齐次函数定理，按边际价值支付要素报酬必然恰好耗尽总收入。
+\end{stepbox}
+
+\subsection{一般均衡定义与纯商品贸易退化（对应 PPT p.18–p.19）}
+
+PPT p.18 以文字概括了两国开放经济一般均衡的三条要件：本国与外国的家庭均最大化效用、所有生产商与数据商均最大化利润、七类市场全部出清。下面把本国侧的七条市场出清条件全部写成精确公式（外国侧完全对称）：
+\begin{enumerate}
+  \item \textbf{最终品市场}：$Y_t = C_t + I_t$；
+  \item \textbf{批发品市场}（品种对称 $Y_{i,t}=Y_t$）：$Y_t = \left(Y_{H,t}^{\frac{m-1}{m}} + Y_{F,t}^{\frac{m-1}{m}}\right)^{\frac{m}{m-1}}$；
+  \item \textbf{中间品市场}：$Y_{H,t} + Y_{H,t}^* = A_t(\Phi_t^\xi K_t)^\alpha n_t^{1-\alpha}$；
+  \item \textbf{劳动市场}：$n_t + l_{H,t} + l_{H,t}^* = N_t$；
+  \item \textbf{资本市场}：$\int_0^1 k_{i,t}\dd i = K_t$（对称均衡下 $k_{i,t}=K_t$）；
+  \item \textbf{资产市场}：$B_{H,t} = 0$、$B_{F,t}^* = 0$、$B_{H,t}^* = B_{F,t}$（注：NBER WP §2.2 p.13 还补充了国际完备市场风险分担条件 $(C_t^*)^{-\sigma}/C_t^{-\sigma} = P_t^*$，PPT p.18 未显式写出）；
+  \item \textbf{数据市场}：原始数据供需相等（价格 $P_{D,t}$），四类工作数据流 $\varphi_{H,t},\,\varphi_{H,t}^*,\,\varphi_{F,t},\,\varphi_{F,t}^*$ 供需相等（对应价格 $P_{\varphi,H,t},\,P_{\varphi,H,t}^*,\,P_{\varphi,F,t},\,P_{\varphi,F,t}^*$）。
+\end{enumerate}
+
+为了剥离“跨境数据流动”相对于“纯商品贸易”的净贡献，PPT p.19 给出了\textbf{纯商品贸易模型（Goods Trade Model）}的退化写法。具体删减步骤如下：
+\begin{itemize}
+  \item \textbf{数据合成退化}：禁止跨境数据流动后，本国中间品企业只能购买本国工作数据，式 \eqref{eq:afa-eq4} 直接退化为
+  \begin{equation}\label{eq:afa-goodstrade-phi}
+    \varphi_t = \varphi_{H,t}, \qquad P_{\varphi,t} = P_{\varphi,H,t}.
+  \end{equation}
+  模型随之删去全部跨境数据变量 $\varphi_{F,t},\,\varphi_{H,t}^*,\,l_{H,t}^*,\,P_{\varphi,F,t},\,P_{\varphi,H,t}^*$ 以及数据贸易摩擦参数 $d_D^*,\,f_t$。
+  \item \textbf{数据商问题退化}：数据商只需清洗供本国使用的工作数据 $\varphi_{H,t} = B D_t^\gamma l_{H,t}^{1-\gamma}$，目标函数退化为 PPT p.19 所示形式：
+  \begin{equation*}
+    \max_{D_{H,t},\,l_{H,t}} \; \int_0^1 P_{i,\varphi,H,t} \varphi_{H,t} \dd i - P_{D,H,t} D_t - w_t l_{H,t},
+  \end{equation*}
+  附零利润条件 $\int_0^1 P_{i,\varphi,H,t}\varphi_{H,t}\dd i - P_{D,H,t} D_t - w_t l_{H,t} = 0$（此处选择变量 $D_{H,t}$ 与目标式中的 $D_t$ 均指本国原始数据，$P_{D,H,t}$ 即 $P_{D,t}$）。相应的一阶条件简化为两条：
+  \begin{equation*}
+    B\gamma P_{\varphi,H,t} D_t^{\gamma-1} l_{H,t}^{1-\gamma} = P_{D,t}, \qquad
+    B(1-\gamma) P_{\varphi,H,t} D_t^{\gamma} l_{H,t}^{-\gamma} = w_t.
+  \end{equation*}
+  \item \textbf{劳动出清与隐私指示量退化}：劳动出清变为 $n_t + l_{H,t} = N_t$，且因无数据出口，家庭效用 \eqref{eq:afa-hh-u} 中的指示量取 $\Ind = 0$。
+  \item \textbf{其余退化模型}：若进一步禁止商品贸易，则取消批发商层（$Y_{i,t} = Y_{H,i,t},\,Y_{F,i,t}=Y_{H,i,t}^*=0$），中间品需求弹性由 $m$ 变为 $\rho$，即退化为\textbf{封闭经济}；若仅允许单侧进口数据，则得到\textbf{单向开放模型（H 进口或 F 进口）}（五种制度的精确切换表详见下篇第~\ref{sec:wp-regimes}~章）。
+\end{itemize}
+
+\subsection{用推导结果读懂 PPT p.20–p.31 的校准、表 2 区间与脉冲响应}
+
+掌握上述一阶条件后，PPT 后半部分（p.20–p.31）的全部数值图表便有了清晰的代数脉络。
+
+\paragraph{1. 校准参数表（PPT p.20）与两处细节核对}
+表~\ref{tab:afa-params} 完整列出 PPT p.20 给出的 13 项基准参数取值与来源。对照 NBER WP Table 1（p.15），读者需要留意两处细小差别：第一，PPT p.20 将隐私冲击持久度记作 $\rho_e$，实际对应 p.11 式 \eqref{eq:afa-pi-ar1} 中的 $\rho_\pi$；第二，PPT p.20 未列出 p.11 效用函数中的出口额外隐私系数 $b$（NBER WP Table 1 标明 $b = 1$）。至于数据重要性 $\xi,\,\xi^*$、替代弹性 $\omega$、贸易壁垒 $d_P$ 与数据壁垒 $d_D^*$，作者在后续静态比较与脉冲响应中系统变动其取值。
+
+\begin{table}[H]
+\centering
+\caption{14 号 AFA 演讲稿 p.20 参数校准表（附与 NBER WP Table 1 的核对说明）}
+\label{tab:afa-params}
+\begin{tabularx}{\textwidth}{P{2.2cm} L P{1.8cm} P{4.4cm}}
+\toprule
+\theadrow \textbf{参数符号} & \textbf{经济含义} & \textbf{基准取值} & \textbf{来源说明} \\
+\midrule
+$\beta$ & 主观贴现因子 & $0.99$ & 标准设定（季度） \\
+$\sigma$ & 跨期替代弹性的倒数 & $2$ & 标准设定 \\
+$\eta$ & Frisch 劳动供给弹性的倒数 & $1.3$ & 标准设定 \\
+$1-\alpha$ & 商品生产中的劳动份额（$\alpha=1/3$） & $2/3$ & 标准设定 \\
+$\delta_k$（p.12 写 $\delta_K$） & 实物资本折旧率 & $0.025$ & 标准设定 \\
+$\Omega$ & 效用函数中的闲暇/劳动负效用权重 & $1.315$ & Christensen \& Dib (2008) \\
+$\rho$ & 最终品品种间替代弹性 & $21$ & Fernández-Villaverde et al. (2015) \\
+$m$ & 国产与进口中间品替代弹性 & $5$ & Alessandria et al. (2021) \\
+$\rho_A,\,\rho_e,\,\rho_f$ & 外生冲击持久度（$\rho_e$ 即 p.11 的 $\rho_\pi$） & $0.95$ & Alessandria et al. (2013) \\
+$\delta_\Phi$ & 数据存量折旧率 & $0.025$ & 基准设定（同 $\delta_k$） \\
+$\chi$ & 复合数据中本国工作数据的权重 & $0.5$ & 基准对称设定 \\
+$B$ & 工作数据生成效率系数 & $1$ & 基准归一化 \\
+$\gamma$ & 工作数据生成中的原始数据份额 & $0.5$ & 基准设定 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{2. 稳态福利、数据鸿沟陷阱与表 2 可行区间（PPT p.21–p.29）}
+PPT p.21–p.25 固定外国数据重要性 $\xi^*$（分别取 $0.5,\,1.0,\,1.5$），让本国 $\xi$ 在 $[0, 1.75]$ 变动，比较开放均衡福利 $(U, U^*)$ 相对封闭均衡 $(U_c, U_c^*)$ 以及纯商品贸易均衡 $(U_g, U_g^*)$ 的变化：
+\begin{itemize}
+  \item \textbf{为什么会出现“数据鸿沟陷阱”（p.6、p.23）}：由边际成本式 \eqref{eq:afa-mc} 可知，高 $\xi^*$ 国因数据对资本的增效作用更强，单位产品边际成本更低，由加成式 \eqref{eq:afa-markup} 定出的中间品价格也更低。在两国共用计价单位的设定下，高 $\xi^*$ 国商品便宜而低 $\xi$ 国商品昂贵，高 $\xi^*$ 国出口数量多但进口数量少（面临实际贬值）。当数据鸿沟 $|\xi-\xi^*|$ 过大时，贸易带来的市场扩张收益不足以弥补贸易条件恶化，高 $\xi^*$ 国福利低于封闭基准（$U^* < U_c^*$），从而拒绝贸易。
+  \item \textbf{表 2 两类区间的读法（PPT p.24）}：表 2 上半部报告\textbf{贸易可行区间}（满足 $U - U_c > 0$ 且 $U^* - U_c^* > 0$ 的本国 $\xi$ 范围），下半部报告\textbf{数据流正净效应区间}（满足 $U - U_g > 0$ 且 $U^* - U_g^* > 0$ 的范围）。以 $\xi^* = 1.0$ 为例：纯商品贸易可行区间为 $[0.75, 1.22]$；放开无壁垒双向数据流（$d_D^* = 1$）后，可行区间扩展至 $[0.48, 1.61]$；若数据进口壁垒升至 $d_D^* = 1.5$ 或 $2$，区间随之收窄至 $[0.49, 1.39]$ 与 $[0.50, 1.33]$。跨境数据流之所以能拓宽可行区间，是因为高 $\xi^*$ 国可以从低 $\xi$ 国进口工作数据 $\varphi_H^*$，减少本国原始数据开采与隐私损失，缓解商品低价出口的福利代价。
+  \item \textbf{要素错位分工与政策组合（PPT p.26–p.29）}：在数据流开放下，由原始数据份额式 \eqref{eq:afa-di-share-d} 与加工劳动配比式 \eqref{eq:afa-di-lratio} 共同决定，低 $\xi$ 国提供更多原始数据（承担更高隐私负效用），高 $\xi$ 国集中使用更多工作数据并生产更多最终品；在可行区间内，低 $\xi$ 国获得更大福利改善（“后发优势”）。p.28–p.29 的政策福利热力图进一步表明，高商品壁垒与高数据壁垒均损害本国福利，且商品贸易壁垒的影响幅度远大于数据壁垒；本国总是偏好低商品壁垒，而当对方提高数据出口壁垒时，本国反倒倾向于维持较低数据壁垒。
+\end{itemize}
+
+\paragraph{3. 转型动态与三类冲击的脉冲响应逻辑（PPT p.30–p.31）}
+在两国对称的基准上，PPT p.30–p.31 总结了三类正向 $1\%$ 外生冲击后的响应差异：
+\begin{itemize}
+  \item \textbf{生产率冲击 $A_t$ 引发的工作数据周期性反转}：在封闭经济与纯商品贸易模型中，数据只能来自本国，面对正向 $A_t$ 冲击时，企业转向扩充相对廉价的资本与劳动，挤出工作数据需求，导致 $\varphi_t$ 与 $\Phi_t$ 呈\textbf{逆周期下降}。开放跨境数据流后，本国生产率上升推高国内工作数据价格 $P_{\varphi,H,t}$，一方面由式 \eqref{eq:afa-data-ratio} 吸引更多外国工作数据进口 $\varphi_{F,t}$，另一方面由式 \eqref{eq:afa-di-lratio} 使本国数据商缩减出口加工劳动 $l_{H,t}^*$、减少数据出口 $\varphi_{H,t}^*$，数据向高生产率国家集聚，使 $\varphi_t$ 与 $\Phi_t$ 转为\textbf{顺周期上升}。
+  \item \textbf{隐私冲击 $\pi_t$ 与进口成本冲击 $f_t$ 的反向作用机制}：正向隐私冲击 $\pi_t$ 直接经家庭供给式 \eqref{eq:afa-hh-foc-d} 推高本国原始数据价格 $P_{D,t}$，从供给侧同时收缩本国生成的 $\varphi_{H,t}$ 与 $\varphi_{H,t}^*$；正向进口成本冲击 $f_t$ 直接经式 \eqref{eq:afa-data-ratio} 抬高外国数据到岸价 $d_D^* f_t P_{\varphi,F,t}$，从需求侧压低本国对外国数据的进口 $\varphi_{F,t}$。两类冲击分别打击本国与外国数据部门，因此提高数据替代弹性 $\omega$ 在两类冲击下会对本国数据流波动产生相反方向的放大与缓冲效应。
+\end{itemize}
+
+% ==============================================================================
+\section{AFA 演讲稿与 NBER WP 31416 逐式对照表}\label{sec:afa-map}
+
+为方便读者将本上篇学习的 14 号 AFA 演讲稿无缝对接到下篇精读的 NBER Working Paper 31416（2025 年 3 月修订版），表~\ref{tab:afa-vs-wp} 逐一映射两份文本的全部核心方程编号、页码位置、记号差别以及本教程补全推导的对应章节。
+
+\begingroup
+\small
+\begin{longtable}{P{2.5cm} P{2.6cm} P{3.3cm} P{4.3cm} P{2.1cm}}
+\caption{14 号 AFA 演讲稿（33 页）与 NBER WP 31416（2025 修订版）逐式对照表}
+\label{tab:afa-vs-wp}\\
+\toprule
+\theadrow \textbf{模块内容} & \textbf{14 号 AFA 演讲稿} & \textbf{NBER WP 31416（2025 版）} & \textbf{记号与展开差异} & \textbf{本教程推导} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{r}{\footnotesize\color{muted}续表~\ref{tab:afa-vs-wp}：14 号 AFA 演讲稿与 NBER WP 31416 逐式对照表}\\
+\toprule
+\theadrow \textbf{模块内容} & \textbf{14 号 AFA 演讲稿} & \textbf{NBER WP 31416（2025 版）} & \textbf{记号与展开差异} & \textbf{本教程推导} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r}{\footnotesize\color{muted}下页续}\\
+\endfoot
+\bottomrule
+\endlastfoot
+
+模型流程图与主体总览 &
+p.9–p.10（示意图） &
+§2.1 p.6–p.9、§2.2 p.9–p.12（无总流程图，文字说明） &
+AFA p.10 外国端 $\varphi_F$ 与 $\varphi_F^*$ 星号标反，生产劳动误标为 $N$；WP 脚注 12 明确 $\varphi_{F,t}^*$ 为外国自用、$\varphi_{F,t}$ 供本国使用 &
+第~\ref{sec:afa-roadmap}~章、第~\ref{sec:wp-open}~章 \\
+\addlinespace[3pt]
+
+家庭效用函数 &
+p.11–p.12（无编号） &
+§2.1 p.6 式 (1)（封闭 $\Ind=0$）；§2.2 p.10（开放 $\Ind=1$） &
+方程完全一致；AFA 省略全部 FOC，WP 附录 A.1 p.A-1 与 A.2 p.A-2 给出 FOC 结果但省去拉格朗日推导 &
+第~\ref{sec:afa-hh}~章、第~\ref{sec:wp-closed}~章 \\
+\addlinespace[3pt]
+
+隐私风险冲击 AR(1) &
+p.11（无编号，$\rho_\pi$）；p.20 表记 $\rho_e$ &
+§2.1 p.7（无编号，$\rho_\pi$）；Table 1 p.15 记 $\rho_\pi$ &
+AFA p.20 参数表将持久度 $\rho_\pi$ 误印为 $\rho_e$，WP 正文与 Table 1 统一记为 $\rho_\pi$ &
+第~\ref{sec:afa-hh}、\ref{sec:afa-broker}~章 \\
+\addlinespace[3pt]
+
+家庭预算与资本积累 &
+p.12（无编号，直接写开放预算与 $\delta_K$） &
+§2.1 p.7（封闭预算、式 (2) 写 $\delta_k$）；§2.2 p.10（开放预算） &
+AFA 跳过封闭预算直接写含 $B_{H,t},B_{F,t}$ 的开放预算，且 p.12 用 $\delta_K$、p.20 用 $\delta_k$；WP p.10 明确外国价格 $P_t^*$ &
+第~\ref{sec:afa-hh}~章、第~\ref{sec:wp-closed}~章 \\
+\addlinespace[3pt]
+
+最终品连续体 CES &
+p.13（无编号，技术与利润目标） &
+§2.1 p.7（技术）；附录 A.1 p.A-1 利润目标、式 (A.1)–(A.2) &
+AFA 仅列技术与目标，省略条件需求 (A.1) 与零利润价格指数 (A.2) 的推导 &
+第~\ref{sec:afa-ces}~章、第~\ref{sec:wp-closed}~章 \\
+\addlinespace[3pt]
+
+批发商 CES 聚合 &
+p.14 式 (1) 及利润目标（省 $P_{i,t}$） &
+§2.2 p.10 式 (6)；附录 A.2 p.A-2 式 (A.3) 及价格指数 &
+方程号由 WP (6) 提前为 AFA (1)；两者均提前令 $P_{i,t}=1$，AFA 省去 (A.3) 与批发价格指数 &
+第~\ref{sec:afa-ces}~章、第~\ref{sec:open-nested-ces}~章 \\
+\addlinespace[3pt]
+
+中间品生产函数与 $A_t$ &
+p.15 式 (2)（直接写开放总产量） &
+§2.1 p.8 式 (4)（封闭）；§2.2 p.11 式 (7)（开放） &
+AFA 略去封闭式 (4)；AFA 省略 $\MC_t$、资本/劳动需求与加成 $P_{H,i,t}=P_{H,i,t}^*=\frac{m}{m-1}\MC_t$（WP p.A-3） &
+第~\ref{sec:afa-firm}~章、第~\ref{sec:wp-open}~章 \\
+\addlinespace[3pt]
+
+企业数据存量积累 &
+p.15 式 (3) &
+§2.1 p.8 式 (3)（封闭）；§2.2 p.11 式 (8)（开放） &
+表达式完全一致；AFA 省略数据资产 Euler 方程，WP 附录 A.1/A.2 给出结果但未写 Bellman 与包络定理步骤 &
+第~\ref{sec:afa-firm}~章、第~\ref{sec:wp-closed}~章 \\
+\addlinespace[3pt]
+
+数据来源 CES 与进口成本 &
+p.15 式 (4)；p.16 $d_D^* f_t P_{\varphi,F,t}$ 与 $f_t$ 过程 &
+§2.2 p.11 式 (9) 与 $f_t$ 过程；附录 A.2 p.A-3 式 (A.4) &
+AFA 未给出最小化问题 (A.4)、两来源条件需求公式与复合数据价格指数 $P_{\varphi,t}$ &
+第~\ref{sec:afa-firm}~章、第~\ref{sec:wp-open}~章 \\
+\addlinespace[3pt]
+
+跨国数据商生成函数 &
+p.17 式 (5)–(6) &
+§2.1 p.9 式 (5)（封闭）；§2.2 p.12 式 (10)–(11)；附录 A.2 式 (A.5) &
+AFA 仅列两项生成函数，省略目标函数 (A.5)、零利润条件及原始数据与两类加工劳动的三条 FOC &
+第~\ref{sec:afa-broker}~章、第~\ref{sec:wp-open}~章 \\
+\addlinespace[3pt]
+
+一般均衡与纯商品贸易 &
+p.18（文字概括）；p.19（纯商品贸易 $\varphi_t=\varphi_{H,t}$） &
+§2.1 p.9、§2.2 p.12–p.13（含风险分担）；§2.3 p.13（三类部分开放） &
+AFA p.18 未列数学出清式与风险分担 $(C_t^*)^{-\sigma}/C_t^{-\sigma}=P_t^*$；p.19 数据商目标式与 WP p.13 一致 &
+第~\ref{sec:afa-broker}~章、第~\ref{sec:wp-regimes}~章 \\
+\addlinespace[3pt]
+
+参数校准与可行区间 &
+p.20 参数表（13 行）；p.24 区间表 &
+§3.1 p.15 Table 1（14 行，含 $b=1$）；§3.2 p.21 Table 2 &
+AFA p.20 漏列 $b=1$；AFA p.24 区间数值与 WP Table 2 逐格一致 &
+第~\ref{sec:afa-broker}~章、第~\ref{sec:wp-welfare}~章 \\
+\end{longtable}
+\endgroup
+
+\begin{intuitionbox}{从上篇过渡到下篇：接下来深入推演什么？}
+至此，读者已经顺着 14 号 AFA 演讲稿的 33 页篇幅，亲手推出了两国开放经济全部五类主体的核心方程组。接下来进入\textbf{下篇（NBER WP 31416 完整推演、动态展开与模型改错实战）}，将在上篇基础上向四个方向继续掘进：
+\begin{enumerate}
+  \item \textbf{封闭基准与 10 变量解析消元（第~\ref{sec:wp-closed}–\ref{sec:wp-closed-ss}~章）}：补齐 AFA 稿跳过的封闭经济完整体系，把 10 个稳态内生变量逐步消元为单一产出方程并代入 Table 1 基准参数逐项手算数值解。
+  \item \textbf{开放嵌套 CES 弹性与五种制度切换（第~\ref{sec:wp-open}–\ref{sec:wp-regimes}~章）}：对比原附录固定加成 $m/(m-1)$ 与保留 $P_{i,t}(P_{H,i,t})$ 反馈时的严格 Atkeson–Burstein 可变弹性 $\varepsilon_H = m(1-s_H)+\rho s_H$，并用洛必达法则推导数据 CES 在 $\omega\to 1,\,0^+,\,\infty$ 的极限及五种制度精确切换。
+  \item \textbf{稳态福利分解与对数线性化动态（第~\ref{sec:wp-welfare}–\ref{sec:wp-loglin}~章）}：把稳态福利转化为消费等价变化，并手推全套一阶对数线性化动态系统以复现三类冲击的传导通道。
+  \item \textbf{四项结构性硬伤检验与逐式修复（第~\ref{sec:audit-four}–\ref{sec:fixes-four}~章）}：对原模型展开独立数学体检——包括企业稳态负利润与无限扩张/永久停购偏离、嵌套 CES 加成跳变、壁垒楔子会计缺口与不对称稳态单位权重风险分担——并把修复后的完整方程组逐式推演出来。
+\end{enumerate}
+\end{intuitionbox}

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 435" width="1000" height="435">
+  <defs>
+    <style>
+      .t { font-family: "Microsoft YaHei", "Noto Sans SC", "PingFang SC", sans-serif; }
+      .axis { font-size: 13px; font-weight: 700; fill: #4B5563; }
+      .zone { font-size: 13px; font-weight: 800; letter-spacing: 0.02em; }
+      .card-t { font-size: 13.5px; font-weight: 800; fill: #1F2937; }
+      .card-s { font-size: 11px; font-weight: 500; fill: #4B5563; }
+      .sub { font-size: 11.5px; font-weight: 600; fill: #6B7280; }
+    </style>
+    <marker id="arr-axis" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#64748B"/>
+    </marker>
+    <marker id="arr-green" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,1 L11,6 L0,11 Z" fill="#1B6B46"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="435" fill="#FFFFFF"/>
+
+  <!-- Background Regions -->
+  <!-- Well-posed upper zone -->
+  <rect x="74" y="20" width="896" height="252" rx="12" fill="#F5FBF7" stroke="#B7DEC9" stroke-width="1.3"/>
+  <text x="92" y="42" class="t zone" fill="#1B6B46">良定有限最优区（满足二阶条件：参数凹性 / 信息预测饱和 / 外部规模 / 自由进入）</text>
+
+  <!-- Unbounded lower danger zone -->
+  <rect x="74" y="286" width="896" height="104" rx="12" fill="#FDF2F2" stroke="#F2C4C0" stroke-width="1.3"/>
+  <text x="92" y="324" class="t zone" fill="#B42318">超线性无界区（θ = α·ξ·(e−1) &gt; 1）</text>
+  <text x="92" y="348" class="t card-s" fill="#991B1B">原 FOC 正根为严格极小点，停购严格占优</text>
+  <text x="92" y="368" class="t card-s" fill="#991B1B">线性价格无法压制尾部，稳态现值深度失真</text>
+
+  <!-- Threshold dashed divider -->
+  <line x1="74" y1="279" x2="970" y2="279" stroke="#B42318" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <rect x="786" y="268" width="170" height="22" rx="11" fill="#FFFFFF" stroke="#B42318" stroke-width="1"/>
+  <text x="871" y="283" text-anchor="middle" class="t" font-size="11" font-weight="800" fill="#B42318">凹性临界线 θ = 1</text>
+
+  <!-- Vertical subtle column split: Closed/Single vs Two/Multi-country -->
+  <line x1="398" y1="52" x2="398" y2="386" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="236" y="64" text-anchor="middle" class="t sub">封闭经济 / 单国增长与信息模型</text>
+  <text x="684" y="64" text-anchor="middle" class="t sub">两国 / 多国跨境数据贸易与政策博弈模型</text>
+
+  <!-- Axes -->
+  <line x1="60" y1="398" x2="60" y2="26" stroke="#64748B" stroke-width="2" marker-end="url(#arr-axis)"/>
+  <line x1="60" y1="398" x2="964" y2="398" stroke="#64748B" stroke-width="2" marker-end="url(#arr-axis)"/>
+  <text x="28" y="212" text-anchor="middle" class="t axis" transform="rotate(-90 28 212)">企业最优化良定性</text>
+  <text x="515" y="424" text-anchor="middle" class="t axis">模型空间维度：封闭单国  →  两国一般均衡  →  多国量化与政策协调</text>
+
+  <!-- Left Upper: Closed / Single-country Well-Posed Papers -->
+  <g transform="translate(92, 82)">
+    <rect width="286" height="52" rx="9" fill="#FFFFFF" stroke="#1E4E8C" stroke-width="1.5"/>
+    <rect width="5" height="52" rx="2.5" fill="#1E4E8C"/>
+    <text x="16" y="22" class="t card-t" fill="#1E4E8C">Jones &amp; Tonetti (2020, AER)</text>
+    <text x="16" y="40" class="t card-s">明确施加 η &lt; 1/σ（Fn. 2）保证企业有限最优</text>
+  </g>
+
+  <g transform="translate(92, 146)">
+    <rect width="286" height="52" rx="9" fill="#FFFFFF" stroke="#1E4E8C" stroke-width="1.5"/>
+    <rect width="5" height="52" rx="2.5" fill="#1E4E8C"/>
+    <text x="16" y="22" class="t card-t" fill="#1E4E8C">Cong et al. (2022, JEDC)</text>
+    <text x="16" y="40" class="t card-s">Prop. 3.2 显式约束 η(γ−1) &lt; 1 防止利润发散</text>
+  </g>
+
+  <g transform="translate(92, 210)">
+    <rect width="286" height="52" rx="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+    <rect width="5" height="52" rx="2.5" fill="#0F766E"/>
+    <text x="16" y="22" class="t card-t" fill="#0F766E">Farboodi &amp; Veldkamp (2026, ReStud)</text>
+    <text x="16" y="40" class="t card-s">Kalman 预测误差下界令信息收益天然饱和</text>
+  </g>
+
+  <!-- Center-Right Upper: Repaired CCWZ + Open/Multi-country Literature -->
+  <!-- Repaired CCWZ (target of green arrow) -->
+  <g transform="translate(418, 178)">
+    <rect width="248" height="80" rx="10" fill="#EEF7F2" stroke="#1B6B46" stroke-width="2.2"/>
+    <text x="14" y="24" class="t card-t" fill="#1B6B46">修复后 CCWZ 基准（本文方案）</text>
+    <text x="14" y="44" class="t card-s">① 有界服务 g(Φ) / CRS 份额 / 许可合同</text>
+    <text x="14" y="62" class="t card-s">② 标准 GM 嵌套 + 壁垒入账 + B=0 闭合</text>
+  </g>
+
+  <!-- CCWZ Original in Red Danger Zone -->
+  <g transform="translate(418, 318)">
+    <rect width="248" height="60" rx="10" fill="#FFFFFF" stroke="#B42318" stroke-width="2.2"/>
+    <text x="14" y="24" class="t card-t" fill="#B42318">CCWZ (2023 / 2025 原版)</text>
+    <text x="14" y="44" class="t card-s">封闭 θ=20/3（净利 −17.85%）；开放 θ=4/3</text>
+  </g>
+
+  <!-- Green repair arrow from original CCWZ up to Repaired CCWZ -->
+  <line x1="542" y1="316" x2="542" y2="262" stroke="#1B6B46" stroke-width="3.6" marker-end="url(#arr-green)"/>
+  <rect x="551" y="280" width="90" height="22" rx="11" fill="#1B6B46"/>
+  <text x="596" y="295" text-anchor="middle" class="t" font-size="11" font-weight="800" fill="#FFFFFF">逐项修复</text>
+
+  <!-- Top-Middle: Dubus et al. -->
+  <g transform="translate(418, 82)">
+    <rect width="248" height="76" rx="9" fill="#FFFFFF" stroke="#6E1B57" stroke-width="1.6"/>
+    <rect width="5" height="76" rx="2.5" fill="#6E1B57"/>
+    <text x="16" y="23" class="t card-t" fill="#6E1B57">Dubus et al. (2026, WP)</text>
+    <text x="16" y="42" class="t card-s">连续开放度 + 需求侧网络效应</text>
+    <text x="16" y="59" class="t card-s">自由进入闭合与战略协调博弈</text>
+  </g>
+
+  <!-- Far Right: Multi-country Quantitative & Growth Papers -->
+  <g transform="translate(686, 82)">
+    <rect width="268" height="52" rx="9" fill="#FFFFFF" stroke="#6E1B57" stroke-width="1.6"/>
+    <rect width="5" height="52" rx="2.5" fill="#6E1B57"/>
+    <text x="16" y="22" class="t card-t" fill="#6E1B57">王永进等 (2025,《金融研究》)</text>
+    <text x="16" y="40" class="t card-s">38 国 Caliendo–Parro 量化；行业外部规模</text>
+  </g>
+
+  <g transform="translate(686, 146)">
+    <rect width="268" height="52" rx="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6"/>
+    <rect width="5" height="52" rx="2.5" fill="#0F766E"/>
+    <text x="16" y="22" class="t card-t" fill="#0F766E">Lee (2025, KIEP WP)</text>
+    <text x="16" y="40" class="t card-s">多国数据进入研发部门内生增长（独立相邻）</text>
+  </g>
+
+  <g transform="translate(686, 210)">
+    <rect width="268" height="52" rx="9" fill="#FFFFFF" stroke="#1E4E8C" stroke-width="1.6"/>
+    <rect width="5" height="52" rx="2.5" fill="#1E4E8C"/>
+    <text x="16" y="22" class="t card-t" fill="#1E4E8C">王立勇、常清等 (2026,《经济研究》)</text>
+    <text x="16" y="40" class="t card-s">CCWZ 团队延续：双重非竞争多国增长与实证</text>
+  </g>
+</svg>

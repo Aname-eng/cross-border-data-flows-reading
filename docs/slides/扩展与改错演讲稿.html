@@ -1,0 +1,1400 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模型改错、扩展推导与前沿文献对比｜专题演讲稿手册</title>
+<style>
+:root {
+  --bg: #FFFFFF;
+  --surface: #FAFBFD;
+  --ink: #1F2937;
+  --muted: #5B6472;
+  --line: #DCE2EA;
+  --line-nankai: #D9C3D3;
+  --nankai: #6E1B57;
+  --nankai-dark: #541242;
+  --nankai-soft: #F7F2F6;
+  --blue: #1E4E8C;
+  --blue-soft: #F3F6FA;
+  --teal: #0F766E;
+  --teal-soft: #EEF8F6;
+  --red: #B42318;
+  --red-soft: #FDF2F2;
+  --red-border: #F2C4C0;
+  --green: #1B6B46;
+  --green-soft: #EEF7F2;
+  --green-border: #B7DEC9;
+  --sidebar-w: 276px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Microsoft YaHei", "Noto Sans SC", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.72;
+}
+
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--nankai);
+}
+.masthead-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.brand-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--nankai);
+  line-height: 1.25;
+}
+.brand-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.mast-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid var(--line-nankai);
+  color: var(--nankai);
+  background: var(--nankai-soft);
+  transition: background .15s, color .15s;
+}
+.btn:hover {
+  background: var(--nankai);
+  color: #FFFFFF;
+}
+.btn-primary {
+  background: var(--nankai);
+  color: #FFFFFF;
+  border-color: var(--nankai);
+}
+.btn-primary:hover {
+  background: var(--nankai-dark);
+}
+
+.page-shell {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 28px 24px 72px;
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.sidebar {
+  position: sticky;
+  top: 78px;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--nankai);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.nav-group-title {
+  margin: 12px 0 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--nankai);
+}
+.nav-group-title:first-child { margin-top: 0; }
+.nav-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  margin: 2px 0;
+  border-radius: 6px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.nav-link small {
+  color: var(--muted);
+  font-size: 11.5px;
+  flex-shrink: 0;
+}
+.nav-link:hover {
+  background: var(--nankai-soft);
+  color: var(--nankai);
+}
+.nav-link.nav-audit:hover {
+  background: var(--red-soft);
+  color: var(--red);
+}
+.nav-link.nav-repair:hover {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.main-col { min-width: 0; }
+.hero-panel {
+  padding: 28px 30px;
+  margin-bottom: 28px;
+  border: 1px solid var(--line-nankai);
+  border-left: 6px solid var(--nankai);
+  border-radius: 10px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FAF5F9 100%);
+}
+.hero-eyebrow {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--nankai);
+  margin-bottom: 6px;
+}
+.hero-panel h1 {
+  margin: 0 0 6px;
+  font-size: 28px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.hero-en {
+  font-size: 15px;
+  color: var(--muted);
+  font-style: italic;
+  margin-bottom: 12px;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  font-size: 13.5px;
+  color: var(--ink);
+  margin-top: 10px;
+}
+.hero-meta span {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+}
+
+.chapter-block { margin-bottom: 34px; }
+.sec-head-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  background: var(--nankai-soft);
+  border-left: 5px solid var(--nankai);
+}
+.sec-head-bar.is-audit {
+  background: var(--red-soft);
+  border-left-color: var(--red);
+}
+.sec-head-bar.is-repair {
+  background: var(--green-soft);
+  border-left-color: var(--green);
+}
+.sec-head-bar h2 {
+  margin: 0;
+  font-size: 19px;
+  color: var(--nankai);
+}
+.sec-head-bar.is-audit h2 { color: var(--red); }
+.sec-head-bar.is-repair h2 { color: var(--green); }
+.sec-count {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.slide-card {
+  margin-bottom: 18px;
+  padding: 18px 22px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  scroll-margin-top: 84px;
+}
+.slide-card.is-audit { border-left: 4px solid var(--red); }
+.slide-card.is-repair { border-left: 4px solid var(--green); }
+.slide-card.is-divider { background: #FCFDFF; border-left: 4px solid var(--blue); }
+.slide-card.is-appendix { background: #FAFBFD; border-left: 4px solid var(--muted); }
+
+.slide-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.slide-head-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.slide-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.badge-nankai { background: var(--nankai-soft); color: var(--nankai); }
+.badge-blue { background: var(--blue-soft); color: var(--blue); }
+.badge-red { background: var(--red-soft); color: var(--red); }
+.badge-green { background: var(--green-soft); color: var(--green); }
+.badge-muted { background: #EEF2F6; color: #475569; }
+
+.slide-kicker { font-size: 12px; color: var(--muted); }
+.slide-jump {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--nankai);
+  text-decoration: none;
+}
+.slide-jump:hover { text-decoration: underline; }
+.slide-title {
+  margin: 0 0 10px;
+  font-size: 18px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.cue-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.cue-pill {
+  font-size: 12.5px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  border: 1px solid #D7E3F3;
+}
+
+.eq-strip {
+  margin: 10px 0 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--nankai-soft);
+  border-left: 3.5px solid var(--nankai);
+  overflow-x: auto;
+}
+.slide-card.is-audit .eq-strip {
+  background: var(--red-soft);
+  border-left-color: var(--red);
+}
+.slide-card.is-repair .eq-strip {
+  background: var(--green-soft);
+  border-left-color: var(--green);
+}
+.eq-item + .eq-item {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(110, 27, 87, 0.22);
+}
+.eq-cap {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--nankai);
+  margin-bottom: 4px;
+}
+.slide-card.is-audit .eq-cap { color: var(--red); }
+.slide-card.is-repair .eq-cap { color: var(--green); }
+.eq-math { font-size: 15px; }
+
+.takeaway-snippet {
+  margin: 8px 0 12px;
+  padding: 9px 14px;
+  border-radius: 6px;
+  background: var(--teal-soft);
+  border-left: 3.5px solid var(--teal);
+  font-size: 14px;
+}
+
+.speech-box {
+  margin-top: 8px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.speech-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--nankai);
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+.speech-box p { margin: 0 0 8px; text-align: justify; }
+.speech-box p:last-child { margin-bottom: 0; }
+.slide-foot { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+.slide-foot a { color: var(--nankai); }
+
+.appendix-manual {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 3px solid var(--nankai);
+}
+.section-banner {
+  padding: 22px 26px;
+  border-radius: 10px;
+  margin-bottom: 24px;
+  border: 1px solid var(--red-border);
+  border-left: 6px solid var(--red);
+  background: var(--red-soft);
+}
+.section-banner.banner-green {
+  border-color: var(--green-border);
+  border-left-color: var(--green);
+  background: var(--green-soft);
+}
+.banner-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--red);
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+.section-banner.banner-green .banner-eyebrow { color: var(--green); }
+.section-banner h2 { margin: 0 0 8px; font-size: 24px; color: var(--ink); }
+.section-banner p { margin: 0; font-size: 14.5px; color: #374151; }
+
+.manual-block {
+  margin-bottom: 28px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #FFFFFF;
+  scroll-margin-top: 84px;
+}
+.manual-block h3 {
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid var(--line-nankai);
+  font-size: 19px;
+  color: var(--nankai);
+}
+.manual-block h4 { margin: 18px 0 8px; font-size: 16px; color: var(--blue); }
+.manual-block p { margin: 0 0 10px; text-align: justify; }
+
+.eq-box-manual {
+  margin: 10px 0 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--nankai-soft);
+  border-left: 4px solid var(--nankai);
+  max-width: 100%;
+  overflow-x: auto;
+}
+.repair-card .eq-box-manual,
+.callout-card .eq-box-manual {
+  font-size: 0.86em;
+  padding: 8px 10px;
+}
+.eq-box-manual.red { background: var(--red-soft); border-left-color: var(--red); }
+mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+}
+
+.table-scroll { overflow-x: auto; margin: 12px 0; }
+.acad-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.2px;
+  line-height: 1.48;
+}
+.acad-table thead th {
+  padding: 8px 8px;
+  text-align: left;
+  color: var(--nankai);
+  background: var(--nankai-soft);
+  border-top: 2px solid var(--nankai);
+  border-bottom: 1.5px solid var(--nankai);
+  font-weight: 700;
+}
+.acad-table tbody td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.acad-table tbody tr:last-child td { border-bottom: 2px solid var(--nankai); }
+.acad-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.acad-table .neg { color: var(--red); font-weight: 700; }
+.acad-table .pos { color: var(--green); font-weight: 700; }
+
+.tag-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tag-pill.red { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border); }
+
+.callout-grid, .repair-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 12px 0;
+}
+.callout-card {
+  min-width: 0;
+  overflow-wrap: break-word;
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--nankai);
+  background: var(--surface);
+}
+.callout-card.red { border-top-color: var(--red); background: #FFFAFA; }
+.callout-card.green { border-top-color: var(--green); background: #F7FCF9; }
+.callout-card.blue { border-top-color: var(--blue); background: #F8FAFD; }
+.callout-title { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+
+.repair-card {
+  min-width: 0;
+  overflow-wrap: break-word;
+  padding: 15px 17px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #FFFFFF;
+}
+.repair-card.green { border-left: 4px solid var(--green); background: #F8FCF9; }
+.repair-card.nankai { border-left: 4px solid var(--nankai); background: #FCF9FB; }
+.repair-card.blue { border-left: 4px solid var(--blue); background: #F7FAFD; }
+.repair-tag { font-size: 12px; font-weight: 700; color: var(--green); margin-bottom: 4px; }
+.repair-card.nankai .repair-tag { color: var(--nankai); }
+.repair-card.blue .repair-tag { color: var(--blue); }
+.repair-card h5 { margin: 0 0 6px; font-size: 15.5px; color: var(--ink); }
+.repair-card p { margin: 0 0 8px; font-size: 14px; }
+.repair-card p:last-child { margin-bottom: 0; }
+
+.roadmap-list { margin: 8px 0 0 20px; padding: 0; }
+.roadmap-list li { margin-bottom: 8px; }
+code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--nankai-soft);
+  color: var(--nankai);
+  font-size: 0.9em;
+}
+.doc-footer {
+  margin-top: 32px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 980px) {
+  .page-shell { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .callout-grid, .repair-grid { grid-template-columns: 1fr; }
+}
+
+@media print {
+  @page { size: A4; margin: 16mm 15mm 18mm; }
+  .masthead, .sidebar, .slide-jump { display: none !important; }
+  .page-shell { display: block; padding: 0; max-width: none; }
+  body { font-size: 11pt; line-height: 1.55; }
+  .slide-card, .manual-block, .eq-box-manual, .callout-card, .repair-card {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+  .appendix-manual { break-before: page; }
+}
+</style>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <img class="brand-logo" src="assets/nankai-logo.png" alt="南开大学校徽" onerror="this.style.display='none'">
+      <div>
+        <div class="brand-title">模型改错、扩展推导与跨境数据流前沿文献 · 专题演讲稿手册</div>
+        <div class="brand-sub">南开大学 · 云鹰读书会专题研讨｜CCWZ 逐式修复、2024–2026 前沿与路线 A/B/C</div>
+      </div>
+    </div>
+    <div class="mast-actions">
+      <a class="btn" href="extensions.html">扩展专题课件</a><a class="btn" href="#extensions-reference">直达速查附录</a><a class="btn" href="演讲稿与改错详解.html">返回主汇报演讲稿</a>
+      <button class="btn btn-primary" type="button" onclick="window.print()">打印 / 存为 PDF</button>
+    </div>
+  </div>
+</header>
+
+<div class="page-shell">
+  <aside class="sidebar" aria-label="文档目录">
+    <div class="nav-group-title">一、逐页演讲稿（32 页）</div><a class="nav-link" href="#sec-group-00"><span>封面与专题导航</span><small>P01–P02</small></a><a class="nav-link nav-audit" href="#sec-group-01"><span>01 · 原模型四项硬伤复盘与定位</span><small>P03–P05</small></a><a class="nav-link nav-repair" href="#sec-group-02"><span>02 · 逐项改错的完整方程级方案</span><small>P06–P10</small></a><a class="nav-link" href="#sec-group-03"><span>03 · 基于 CCWZ 的后续改进文献</span><small>P11–P15</small></a><a class="nav-link" href="#sec-group-04"><span>04 · 同主题平行建模范式与实证设计</span><small>P16–P20</small></a><a class="nav-link nav-repair" href="#sec-group-05"><span>05 · 面向 CCWZ 的三条扩展模型推导</span><small>P21–P27</small></a><a class="nav-link" href="#sec-group-06"><span>06 · 重算路线、选型指南与致谢</span><small>P28–P29</small></a><a class="nav-link" href="#sec-group-A"><span>精选问答附录（A1–A3）</span><small>P30–P32</small></a><div class="nav-group-title">二、扩展方程与范式速查</div><a class="nav-link nav-repair" href="#ext-app-routes"><span>三条扩展核心方程速查</span><small>推导</small></a><a class="nav-link" href="#ext-app-paradigms"><span>六类范式闭合机制对照</span><small>汇总</small></a>
+  </aside>
+
+  <main class="main-col">
+    <section class="hero-panel">
+      <div class="hero-eyebrow">云鹰读书会 · 专题扩展逐页演讲稿与推导速查手册</div>
+      <h1>模型改错、扩展推导与跨境数据流前沿文献对比</h1>
+      <div class="hero-en">Corrections, Structural Extensions, and Frontier Paradigms Beyond CCWZ (2023/2025)</div>
+      <p style="margin:0;">本手册与独立专题 Reveal.js 课件逐页同步，完整收录全部 <strong>32 页</strong>（29 页主线 + 3 页精选问答附录）的标题、核心推导公式与完整逐页演讲稿，并附《三条扩展模型推导总览与六类范式闭合机制速查》附录，支持浏览器直接阅读与 A4 打印。</p>
+      <div class="hero-meta">
+        <span>主线页数：29 页</span>
+        <span>问答附录：3 页</span>
+        <span>符号与数值校验：23/23 项通过</span>
+      </div>
+    </section>
+
+    <section class="chapter-block" id="sec-group-00">
+  <div class="sec-head-bar"><h2>封面与专题导航</h2><span class="sec-count">2 页</span></div>
+<article class="slide-card" id="slide-ext-cover">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 01 页</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-cover">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">封面</h3>
+  <div class="cue-row"><span class="cue-pill">配图：南开大学校徽</span></div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>各位老师、各位同学大家好。这场专题报告承接主汇报对 Chang、Cong、Wang 与 Zhang（NBER WP 31416，简称 CCWZ）原论文的研读，专门聚焦三个更深入的研究问题：第一，原模型四项结构性硬伤的代数机理以及逐式可落地的改错方程；第二，2024 至 2026 年间直接承接 CCWZ 的后续研究与同主题五类平行建模范式，重点拆解其他学派如何规避 CCWZ 的有限最优陷阱；第三，在修复后的良定基准之上，完整推导安全许可与合规、数据质量与算力互补、内生吸收能力积累三条可扩展模型，并给出对应的实证识别预测。</p>
+  </div>
+</article>
+<article class="slide-card" id="slide-ext-toc">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 02 页</span>
+      <span class="slide-kicker">CONTENTS · 专题结构</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-toc">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">目录</h3>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>整份专题课件共六个主线章节加三页问答附录。前两章把四项模型硬伤和精确到公式层面的改错方案一次讲透；第三和第四章系统梳理 2024 到 2026 年的国际前沿文献，既看谁直接延续或改造了 CCWZ，也横向比较五类平行学派的闭合方式；第五章进入完整的数学推导，给出三条可直接作为后续论文骨架的扩展模型；第六章收束为重算路线图与选型建议。先进入第一章，快速复盘原模型的四项核心硬伤。</p>
+  </div>
+  <div class="slide-foot">来源：云鹰读书会 · 专题汇报导航（共 29 页主线 + 3 页问答附录）</div>
+</article>
+</section><section class="chapter-block" id="sec-group-01">
+  <div class="sec-head-bar is-audit"><h2>01 · 原模型四项硬伤复盘与定位</h2><span class="sec-count">3 页</span></div>
+<article class="slide-card is-audit" id="slide-ext-sec-01">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-red">第 03 页</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-sec-01">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">01 · 原模型四项硬伤复盘与定位</h3>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>第一章用两页高度凝练地复盘 CCWZ 原模型中经符号推导与数值核验确认的四项结构性缺陷，为第二章的逐式改错提供直接靶点。</p>
+  </div>
+  <div class="slide-foot">来源：云鹰读书会 · 01 原模型四项硬伤复盘与定位</div>
+</article>
+<article class="slide-card is-audit" id="slide-ext-flaw1-recap">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-red">第 04 页</span>
+      <span class="slide-kicker">01 · 原模型四项硬伤复盘 · 核心问题 1/4</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-flaw1-recap">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">硬伤一复盘：超线性利润指数、稳态亏损与停购占优</h3>
+  <div class="cue-row"><span class="cue-pill">配图：基准稳态毛利与数据支出对比及停购现值对比</span></div>
+  <div class="eq-strip">
+    <div class="eq-item"><div class="eq-cap">经营毛利超线性与现值分解（$\theta = \alpha\xi(e-1) &gt; 1$）</div><div class="eq-math">$$
+V(\{\Phi_t\}) = \text{常数} + \sum_{t=1}^{\infty}\beta^t\big[C_e\Phi_t^\theta - u_\Phi q\Phi_t\big]
+$$</div></div>
+  </div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>第一项硬伤是全模型的核心隐患。给定数据存量 $\Phi_i$，企业优化商品产量后的当期经营毛利为 $C_e\Phi_i^\theta$，其中 $\theta=\alpha\xi(e-1)$。代入 Table 1 参数，封闭经济 $\theta=20/3$，开放经济 $\theta=4/3$，扫描至 $\xi=1.75$ 时达到 $7/3$，全部跨越了 1 的凹性红线。将终身贴现现值按状态方程重排，可以看到每期函数 $C_e\Phi_t^\theta - u_\Phi q\Phi_t$ 处处严格凸，作者的稳态 Euler 根恰好落在全局谷底。因此不但向上无界发散，即便强加共同数据包上限阻止买多，企业选择永久停购也严格占优：封闭稳态净亏损 $-17.85\%$，停购现值 $+0.291$ 对比稳态 $-17.85$；开放 $\xi=1$ 虽有微正现金流 $+1.01\%$，停购现值 $4.666$ 仍是稳态 $1.007$ 的 4.63 倍，一旦 $\xi&gt;1.053$ 现金利润也直接转负。而前序的 Jones–Tonetti (2020) 和 Cong 等 (2022) 都在论文中明文施加了对应的凹性边界。</p>
+  </div>
+  <div class="slide-foot">来源：基于 CCWZ Table 1–2 与 Appendix A.1–A.2 推导；完整数值复核见 <a href="#slide-ext-a2-check-summary">附录 A2</a>。</div>
+</article>
+<article class="slide-card is-audit" id="slide-ext-flaw234-recap">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-red">第 05 页</span>
+      <span class="slide-kicker">01 · 原模型四项硬伤复盘 · 结构闭合问题 2/4–4/4</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-flaw234-recap">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">硬伤二、三、四复盘：加成跳变、壁垒漏出与不对称转移</h3>
+  <div class="eq-strip">
+    <div class="eq-item"><div class="eq-math">$$
+\varepsilon_H = m(1-s_H)+\rho s_H = 13
+$$</div></div>
+    <div class="eq-item"><div class="eq-math">$$
+\Delta_{\text{leak},t} = \sum (d_P-1)P_F Y_F + \sum (d_D^*f_t-1)P_{\varphi,F}\varphi_F
+$$</div></div>
+    <div class="eq-item"><div class="eq-math">$$
+\frac{P^* C^*}{C} = \sqrt{P^*}
+$$</div></div>
+  </div>
+  <div class="takeaway-snippet"><strong>四项硬伤相互独立：</strong>即便只修嵌套加成（$\varepsilon_H=13 \implies \theta=4&gt;1$），企业有限最优仍失效；定量重算须四管齐下、同步闭合。</div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>另外三项硬伤分别落在定价、宏观会计和跨国资产市场闭合三个环节。硬伤二是因为把 Galí–Monacelli 的两层嵌套颠倒过来，品种内部成了两国双寡头，却在求导前冻结了品种价格 $P_{i,t}=1$，漏掉了份额反馈项 $(m-\rho)s_H$，把严格加成 $1.083$ 错推成了 $1.25$，净加成率从封闭的 5% 猛跳到开放的 25%。硬伤三是商品与数据壁垒乘数缺少宏观入账去向，两类楔子差额在世界账户中凭空蒸发，剥夺了大国关税的税收返还收益，导致 Figure 5 得出恒为零壁垒的角点解。硬伤四是在预算只写无风险债券的情况下，于不对称稳态强设单位权重完全风险分担，在 $\sigma=2$ 时推出外国与本国名义消费支出比等于 $\sqrt{P^*}$，强迫高能力国向低能力国提供永久消费转移。这四项缺陷彼此独立，第二章我们逐项给出精确的方程修复方案。</p>
+  </div>
+  <div class="slide-foot">来源：CCWZ (2025 rev.), §2.2 pp. 10–13, eqs. (6)–(11), Appendix A.2；符号与数值核验汇总见附录 A2。</div>
+</article>
+</section><section class="chapter-block" id="sec-group-02">
+  <div class="sec-head-bar is-repair"><h2>02 · 逐项改错的完整方程级方案</h2><span class="sec-count">5 页</span></div>
+<article class="slide-card is-repair" id="slide-ext-sec-02">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-green">第 06 页</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-sec-02">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">02 · 逐项改错的完整方程级方案</h3>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>第二章把四项改错落实到具体的替换方程。针对第一项有限最优问题，我们并列给出三条完整可落地的数学路径——有界有效数据服务、规模报酬不变重设以及显式有限数据包许可合同；随后逐一写出嵌套 CES、壁垒会计、不对称贸易平衡以及三处局部笔误的修正公式。</p>
+  </div>
+  <div class="slide-foot">来源：云鹰读书会 · 02 逐项改错的完整方程级方案</div>
+</article>
+<article class="slide-card is-repair" id="slide-ext-fix1-bounded">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-green">第 07 页</span>
+      <span class="slide-kicker">02 · 逐项改错方程方案 · 企业有限最优闭合 1/2</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-fix1-bounded">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">改错一（路径 1A，推荐基准）：有界有效数据服务 $g(\Phi)$</h3>
+  <div class="cue-row"><span class="cue-pill">配图：原幂函数与有界有效数据服务对比</span></div>
+  <div class="eq-strip">
+    <div class="eq-item"><div class="eq-math">$$
+Y_{i,t} = A_t\big[g(\Phi_{i,t})k_{i,t}\big]^\alpha n_{i,t}^{1-\alpha}
+$$</div></div>
+    <div class="eq-item"><div class="eq-math">$$
+g(\Phi) = \bar{g}\exp\!\left\{\frac{\xi}{\kappa}\left[1-\left(\frac{\Phi}{\bar\Phi}\right)^{-\kappa}\right]\right\},\quad \kappa &gt; 0
+$$</div></div>
+    <div class="eq-item"><div class="eq-math">$$
+\varepsilon_g(\Phi) \equiv \frac{d\ln g}{d\ln\Phi} = \xi\left(\frac{\Phi}{\bar\Phi}\right)^{-\kappa}
+$$</div></div>
+    <div class="eq-item"><div class="eq-math">$$
+P_{\varphi,t} = \mathbb{E}_t\!\left\{M_{t,t+1}\left[\alpha\varepsilon_g(\Phi_{t+1})MC_{t+1}\frac{Y_{t+1}}{\Phi_{t+1}} + (1-\delta_\Phi)P_{\varphi,t+1}\right]\right\}
+$$</div></div>
+  </div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>修复硬伤一的首选基准方案是有界有效数据服务 $g(\Phi)$。在生产函数中用光滑饱和函数 $g(\Phi)$ 替代无限发散的 $\Phi^\xi$：在参考稳态 $\bar\Phi$ 处，其水平和弹性完全匹配原校准 $\xi$；当企业试图无限堆积数据时，有效服务收敛到上界 $\bar g e^{\xi/\kappa}$，从而保证经营毛利有上界，线性采购成本在远端必然占优。数据 Euler 只需把固定参数 $\xi$ 换为状态依赖弹性 $\varepsilon_g(\Phi)=\xi(\Phi/\bar\Phi)^{-\kappa}$。但要注意一个关键的数学细节：光有远端有界还不够，为确保稳态点本身是局部极大值而非局部谷底，曲率参数还必须满足严格局部凹性条件 $\kappa &gt; \alpha\xi(e-1)-1$——开放基准需 $\kappa&gt;1/3$，封闭基准需 $\kappa&gt;17/3$——并核验稳态现值不低于停购现值，这样才算同时封堵了向上发散和向下停购两条偏离路径。</p>
+  </div>
+  <div class="slide-foot">来源：替换 CCWZ eqs. (4), (7) 与数据 Euler；承接 Farboodi–Veldkamp 信息饱和直觉。</div>
+</article>
+<article class="slide-card is-repair" id="slide-ext-fix1-crs-contract">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-green">第 08 页</span>
+      <span class="slide-kicker">02 · 逐项改错方程方案 · 企业有限最优闭合 2/2</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-fix1-crs-contract">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">改错一（路径 1B &amp; 1C）：CRS 重设与显式许可合同</h3>
+  <div class="eq-strip">
+    <div class="eq-item"><div class="eq-cap">CRS Cobb–Douglas 生产函数（$\alpha_D+\alpha_K&lt;1$）</div><div class="eq-math">$$
+Y_{i,t} = A_t \Phi_{i,t}^{\alpha_D} k_{i,t}^{\alpha_K} n_{i,t}^{1-\alpha_D-\alpha_K}
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">全局严格凹性与稳态利润恒正（解析闭式）</div><div class="eq-math">$$
+\theta_{\text{CRS}} = \frac{\alpha_D(e-1)}{1+\alpha_D(e-1)} \in (0,1)
+$$</div></div>
+    <div class="eq-item"><div class="eq-math">$$
+\frac{F_{\text{CRS}}}{R} = \frac{1}{e} + \left(1-\frac{\delta_\Phi}{u_\Phi}\right)\alpha_D\frac{e-1}{e} &gt; \frac{1}{e} &gt; 0
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">显式可行集与订阅合同重构：数据商每期生产规模为 $\bar\varphi_t$ 的共同数据包，企业选择集改为 $0\le\varphi_{i,t}\le\bar\varphi_t$（或二元订阅 $s_{i,t}\in\{0,1\}$）。若按单位量计费则须写 Kuhn–Tucker 条件</div><div class="eq-math">$$
+V^{\text{marg}}_{i,t} - P_{\varphi,t} - \mu_{i,t}=0,\qquad \mu_{i,t}(\bar\varphi_t-\varphi_{i,t})=0
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">固定接入许可费 $F_{\text{lic},t}$ 与数据商零利润重写：取消线性边际价，企业参与约束为 $V(\text{订阅})\ge V_{\text{coast}}$，数据商自由进入零利润改写为</div><div class="eq-math">$$
+\int_0^1 F_{\text{lic},i,t}\,di = P_{D,t}D_t + w_t(l_{H,t}+l_{H,t}^*)
+$$</div></div>
+  </div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>如果不采用有界服务函数，这一页提供两条同样严谨的替代路径。左边路径 1B 是规模报酬不变重设：把数据存量直接写进三要素指数之和等于 1 的标准 Cobb–Douglas 生产函数。经过精确推导，优化产量后的毛利指数 $\theta_{\text{CRS}}=\frac{\alpha_D(e-1)}{1+\alpha_D(e-1)}$ 无论数据份额和需求弹性取多大，永远严格小于 1！而且稳态净利润份额恒严格大于 $1/e&gt;0$：即使在 $\rho=21$ 的封闭基准里，数据份额取 10%、25% 还是 40%，企业净利润都是 7.5% 到 15.7% 的稳健正值，直接与作者想匹配的 10%–40% 行业数据份额无缝衔接。右边路径 1C 面向坚持“所有企业共用同一数据包”的合同解释：仅加采购上限无法防止企业向下停购，必须把线性单价改为固定接入许可费或两部定价，同步重写企业动态参与约束和数据商的零利润收入方程。右下角也列出凸安装成本的 Euler 修正，但封闭基准要求阶数大于 6.67，更适合做稳健性检验。</p>
+  </div>
+  <div class="slide-foot">来源：独立解析推导与符号验证；CRS 精确数值对比见 <a href="#slide-ext-a2-check-summary">附录 A2</a>。</div>
+</article>
+<article class="slide-card is-repair" id="slide-ext-fix2-3-equations">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-green">第 09 页</span>
+      <span class="slide-kicker">02 · 逐项改错方程方案 · 加成与宏观会计修复</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-fix2-3-equations">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">改错二与改错三：嵌套加成统一与壁垒三口径闭合</h3>
+  <div class="eq-strip">
+    <div class="eq-item"><div class="eq-cap">改法 A（推荐，恢复标准 Galí–Monacelli 嵌套）：外层按贸易弹性 $m$ 合成国别商品篮子，内层按 $\rho$ 聚合连续测度厂商</div><div class="eq-math">$$
+Y_t = \left(\gamma_H^{\frac{1}{m}}Y_{H,t}^{\frac{m-1}{m}} + (1-\gamma_H)^{\frac{1}{m}}Y_{F,t}^{\frac{m-1}{m}}\right)^{\frac{m}{m-1}}
+$$</div></div>
+    <div class="eq-item"><div class="eq-math">$$
+Y_{H,t} = \left(\int_0^1 Y_{H,i,t}^{\frac{\rho-1}{\rho}}\,di\right)^{\frac{\rho}{\rho-1}},\quad Y_{F,t} = \left(\int_0^1 Y_{F,i,t}^{\frac{\rho-1}{\rho}}\,di\right)^{\frac{\rho}{\rho-1}}
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">改法 B（保留原嵌套，采用 Atkeson–Burstein 可变加成）</div><div class="eq-math">$$
+P_{H,i,t} = \frac{\varepsilon_{H,i,t}}{\varepsilon_{H,i,t}-1}MC_t,\qquad \varepsilon_{H,i,t} = m(1-s_{H,i,t})+\rho s_{H,i,t}
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">口径 1 · 关税定额返还（推荐用于 Figure 5 政策博弈）：在家庭预算右侧加入政府返还（外国 $T_t^*$ 对称）</div><div class="eq-math">$$
+T_t = (d_P-1)P_{F,t}Y_{F,t} + (d_D^*f_t-1)P_{\varphi,F,t}\varphi_{F,t}
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">口径 2 · 真实冰山运输损耗：将中间品生产约束与数据商出口产出约束分别改写为</div><div class="eq-math">$$
+Y_{H,i,t}+d_P^*Y_{H,i,t}^* = A_t(\Phi_{i,t}^\xi k_{i,t})^\alpha n_{i,t}^{1-\alpha},\quad d_D\varphi_{H,t}^* = BD_t^\gamma(l_{H,t}^*)^{1-\gamma}
+$$</div></div>
+  </div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>这一页给出硬伤二与硬伤三的精确方程修复。左侧修复嵌套 CES：推荐改法 A，恢复标准 Galí–Monacelli 嵌套顺序，让外层按 $m$ 合成国别篮子、内层按 $\rho$ 整合连续企业，这样封闭与开放经济下企业加成统一为 $1.05$，消除净加成率跳升 5 倍的人为扭曲；如果确实要刻画同品种两国双寡头竞争，就按改法 B 采用严格 Atkeson–Burstein 可变加成。右侧修复壁垒楔子：三条口径择一而行，绝不混用——做最优关税与政策博弈时选口径 1，把 $T_t, T_t^*$ 返还给两国居民，符号验证表明世界账户漏出立刻归零；做物理运输或数据损耗分析时选口径 2，把 $d_P^*, d_D$ 写入产出约束；做合规审核分析时选口径 3，把合规劳动计入劳动市场出清。一旦补齐关税返还，大国改善贸易条件的最优关税渠道就会恢复，Figure 5 的 $d_P=1$ 角点解需要重算检验。</p>
+  </div>
+  <div class="slide-foot">来源：三条壁垒口径依据研究问题择一使用，补齐关税返还后须重新求解 Figure 5 最优政策反应曲线。</div>
+</article>
+<article class="slide-card is-repair" id="slide-ext-fix4-local-recompute">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-green">第 10 页</span>
+      <span class="slide-kicker">02 · 逐项改错方程方案 · 外部闭合与局部清理</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-fix4-local-recompute">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">改错四、局部方程修正与一般均衡重算次序</h3>
+  <div class="eq-strip">
+    <div class="eq-item"><div class="eq-cap">改错四：不对称稳态改用贸易平衡闭合（或内生确定 Pareto 权重）</div><div class="eq-math">$$
+P_{H,t}^* Y_{H,t}^* - P_{F,t} Y_{F,t} + P_{\varphi,H,t}^* \varphi_{H,t}^* - P_{\varphi,F,t} \varphi_{F,t} = 0
+$$</div></div>
+  </div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>这一页完成第二章的收尾。上方修复硬伤四：在不对称稳态比较中去掉单位权重风险分担，直接用商品净出口加工作数据净出口等于零的贸易平衡条件闭合，消除隐含的永久消费转移；若动态分析需要完备市场，Pareto 权重 $\vartheta$ 必须由初始净资产为零的跨期预算内生求解。中间简表顺手清理三处局部方程笔误：把随机贴现因子放回联合期望内、给数据商补上价格竞争约束、以及处理纯商品贸易直接令 $\varphi=\varphi_H$ 相对 CES 极限 $\chi^{1/(\omega-1)}=0.8409$ 带来的 15.91% 有效数据跳变。底部给出严格的四步重算路线。接下来我们跳出原论文，在第三章和第四章系统检视 2024 到 2026 年的国际前沿文献。</p>
+  </div>
+  <div class="slide-foot">来源：四步重算顺序确保每一层量化结论都建立在良定最优化与完整会计闭合之上。</div>
+</article>
+</section><section class="chapter-block" id="sec-group-03">
+  <div class="sec-head-bar"><h2>03 · 基于 CCWZ 的后续改进文献</h2><span class="sec-count">5 页</span></div>
+<article class="slide-card is-divider" id="slide-ext-sec-03">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-blue">第 11 页</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-sec-03">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">03 · 基于 CCWZ 的后续改进文献</h3>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>第三章专门回答一个大家关心的问题：CCWZ 2023 年初版面世以来，近三年里作者团队自己和其他学者在它的基础上做了哪些实质性推进？我们把 2024 到 2026 年已发表的顶刊论文与新近工作论文分为三组逐一拆解，随后标出尚未被填补的理论空白。</p>
+  </div>
+  <div class="slide-foot">来源：云鹰读书会 · 03 基于 CCWZ 的后续改进文献（2024–2026 前沿检索汇总）</div>
+</article>
+<article class="slide-card" id="slide-ext-lit-chinese-ge">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 12 页</span>
+      <span class="slide-kicker">03 · 基于 CCWZ 的后续改进文献 · 增长与多国量化</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-lit-chinese-ge">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">作者团队延续与中文多国量化一般均衡推进</h3>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>第一组看作者团队自身的延续与中文顶尖期刊的多国量化推进。左边是 CCWZ 三位共同作者王立勇、常清、张龙天与黄京磊发表于 2026 年《经济研究》第 2 期的新作：他们把 CCWZ 的两国静态福利框架扩展成多国一般均衡增长模型，提出“双重非竞争性”，并用 119 个国家 2010 到 2022 年的面板检验出数据进出口都拉动增长、但技术领先国获益更大从而驱动“大分流”的格局。右边是南开大学王永进老师团队 2024 至 2026 年的三篇重磅论文：2024 年《经济研究》拆解区域与单边开放协调；2025 年《金融研究》直接引用 CCWZ，但换成 38 国 44 行业的 Caliendo–Parro 框架，将数据规模设为行业外部规模经济，不仅自然规避了单企业优化发散，还量化了 GDPR 与美国歧视壁垒下的产业补贴反制；2026 年《经济学（季刊）》进一步把 CCWZ 的竞争性数据商升级为含算力差异的垄断/竞争数据中间商，揭示“算力鸿沟”会反过来催生传统制造业的贸易保护主义。</p>
+  </div>
+  <div class="slide-foot">来源：王立勇等 (2026《经济研究》); 王永进等 (2024《经济研究》; 2025《金融研究》; 2026《经济学（季刊）》).</div>
+</article>
+<article class="slide-card" id="slide-ext-lit-io-geo">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 13 页</span>
+      <span class="slide-kicker">03 · 基于 CCWZ 的后续改进文献 · 国际理论与区位推进</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-lit-io-geo">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">理论政策协调、数据中心选址与市场扩大扭曲</h3>
+  <div class="takeaway-snippet"><strong>机制共同点：</strong>三篇研究均在 CCWZ 基础上细化了市场结构或地理边际，且分别借助<strong>自由进入零利润</strong>或<strong>合规配额约束</strong>避开了单企业无限购数发散。</div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>第二组看欧美学者在理论博弈与设施地理上的直接推进。Dubus 等人 2026 年的论文直接与 CCWZ 对话，把数据开放从离散开关改成连续变量，并在自由进入垄断竞争模型中揭示了一个深刻结论：要不要国际协调完全取决于需求曲率——标准 CES 下各国福利相互独立、纳什开放已经有效，只有在可变替代弹性叠加高进入成本时，外国数据开放挤出品种的负外部性才会让单边开放过度。Kässi 与 Lehdonvirta 同样明确引用 CCWZ，他们用 158 个国家数据中心开业面板证明，GDPR 级跨境限制虽然压低全球总算力，却迫使算力设施向境内迁移，使下游经济体和高 GDP 经济体数据中心开业激增 49% 和 32%——提醒我们不能把“境内数据中心增加”错当成福利上升。Mao、Sun 与 Zeng 则沿市场规模扩张方向刻画了非竞争数据池下的社会最优与效率中性点。</p>
+  </div>
+  <div class="slide-foot">来源：Dubus, Köthenbürger, Parenti &amp; Ushchev (2026); Kässi &amp; Lehdonvirta (2026); Mao, Sun &amp; Zeng (2026).</div>
+</article>
+<article class="slide-card" id="slide-ext-lit-micro-id">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 14 页</span>
+      <span class="slide-kicker">03 · 基于 CCWZ 的后续改进文献 · 微观识别与经验检验</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-lit-micro-id">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">从纯数值校准走向微观因果与结构识别</h3>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>第三组聚焦微观因果识别。CCWZ 本身只做了参数化数值校准，而近三年的实证文献迅速补上了结构估计与准自然实验证据。Quan 在 AFA 2024 报告的结构模型中直接引用 CCWZ，借欧盟 GDPR 冲击同时识别供给端跨国企业市场份额（美国数据密集型企业在欧份额降 8%）与需求端应用评分（降 6%），测算出欧盟数字福利损失约 4.05%、美国约 1.4%。Hu、Zhan、Wen 与 Yu 2026 年发表在 <em>Review of International Economics</em> 的论文利用 GDPR 检验中国企业的跨国专利引文，发现引用欧盟专利的概率下降 0.015、引文强度下降 23%，直接证明数据流动受阻会切断跨国知识溢出。Dong 等人利用中国上市公司与 TAPED 协定暴露度，证实跨境数据流拉动的是实质性创新而非策略性创新，且显著受企业吸收能力调节。此外，Liu 等人检验了国内价值链稳定性，Xie 与 Zhang 则把数据来源从消费者数据拓展到生产者数据与自然数据。</p>
+  </div>
+  <div class="slide-foot">来源：Quan (2023 SSRN / AFA 2024); Hu, Zhan, Wen &amp; Yu (2026 ROIE 34(5)); Dong et al. (2026); Liu et al. (2024); Xie &amp; Zhang (2024).</div>
+</article>
+<article class="slide-card" id="slide-ext-lit-gap">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 15 页</span>
+      <span class="slide-kicker">03 · 基于 CCWZ 的后续改进文献 · 文献空白定位</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-lit-gap">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">后续文献的共同绕行与尚未填补的理论缺口</h3>
+  <div class="takeaway-snippet"><strong>承上启下：</strong>先看第四章五类平行学派的闭合智慧，再在第五章逐一推导填补上述缺口的三条结构扩展模型。</div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>把第三章十余篇直接后续文献放在一起，浮现出一个醒目的格局：几乎所有后续研究都在承接 CCWZ 问题意识的同时“换掉了模型骨架”——有的换成 Caliendo–Parro 行业外部规模，有的换成需求侧自由进入，有的转向跨国面板和准自然实验。因此直到目前，还没有一篇文献回到 CCWZ 极具特色的两国动态加工与存量骨架内，把四项方程硬伤逐一修好并重算福利与动态。这恰恰界定了我们本专题的核心增量空间。在动手推导扩展模型前，我们先进入第四章，横向检视同主题其他五类学派是怎么建模的，特别是他们怎样从源头上避免掉进有限最优陷阱。</p>
+  </div>
+  <div class="slide-foot">来源：基于 2023–2026 年中英文文献谱系核查总结；平行范式对比见下一章。</div>
+</article>
+</section><section class="chapter-block" id="sec-group-04">
+  <div class="sec-head-bar"><h2>04 · 同主题平行建模范式与实证设计</h2><span class="sec-count">5 页</span></div>
+<article class="slide-card is-divider" id="slide-ext-sec-04">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-blue">第 16 页</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-sec-04">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">04 · 同主题平行建模范式与实证设计</h3>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>第四章把视野扩大到整个数据经济学与数字贸易前沿，梳理同主题五类平行学派的建模思想、2024–2026 年新近顶刊成果以及各自的有限最优闭合机制。</p>
+  </div>
+  <div class="slide-foot">来源：云鹰读书会 · 04 同主题平行建模范式与实证设计</div>
+</article>
+<article class="slide-card" id="slide-ext-paradigm-map">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 17 页</span>
+      <span class="slide-kicker">04 · 同主题平行建模范式 · 全景定位与凹性机制</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-paradigm-map">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">横向建模范式坐标图：各学派如何避开有限最优陷阱</h3>
+  <div class="cue-row"><span class="cue-pill">配图：跨境数据经济建模范式二维坐标对照图</span></div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>这张坐标图把整个领域的主流理论模型放进同一个平面。横轴反映国家与贸易维度，纵轴反映企业数据优化是否良定闭合。可以看到 CCWZ 落在右下红区——它在国际贸易维度向前迈了一大步，但在纵轴上因为无上界线性购数且 $\theta&gt;1$ 而掉入了超线性发散区。而上方良定区里的其他学派，全部通过下面这四种结构机制避开了陷阱：一是显式施加参数凹性边界，二是借助贝叶斯或 Kalman 滤波的预测误差下界形成自然饱和，三是把数据规模放在行业外部或国家研发部门，四是通过需求侧网络效应配合自由进入零利润或有限信号空间闭合规模。绿色箭头指出的方向，就是我们用第二章四项修复把 CCWZ 拉回右上良定区的位置。</p>
+  </div>
+  <div class="slide-foot">来源：横向对比基准 CCWZ 与五类平行范式；Farboodi &amp; Veldkamp 已于 2026 年 7 月正式发表于 ReStud。</div>
+</article>
+<article class="slide-card" id="slide-ext-paradigm-info-compute">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 18 页</span>
+      <span class="slide-kicker">04 · 同主题平行建模范式 · 信息经济学与基础设施实证</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-paradigm-info-compute">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">范式一与范式二：信息预测饱和与数据—算力强互补</h3>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>这一页深入看对 CCWZ 技术修复启发性突出的两类范式。左边是信息预测学派：Farboodi 和 Veldkamp 2026 年正式发表于 <em>ReStud</em> 的代表作把数据定义为含噪信号，用 Kalman 滤波递归更新预测精度；由于外部世界持续出现新冲击，预测误差永远不可能降到零，边际数据回报因此天然饱和，这是我们设计有界服务 $g(\Phi)$ 与路线 B 饱和乘数的微观理论基石。国内李兆睿和许志伟 2024 年发表在《管理世界》的 DSGE 论文也沿这条信息摩擦路径展开。右边是数据与算力互补实证学派：Demirer 等发表于 <em>JPE</em> 的研究用全球云微数据识别出数据与算力的替代弹性只有 0.33 到 0.44，属于强互补要素，同时拆开了 GDPR 导致的“隐含数据成本升 21%”与“企业总成本仅升 0.1%–0.6%”；Sun 和 Trefler 2026 年发表在 <em>JIE</em> 的研究则证明严格的数据限制几乎把 AI 算法的跨境拉动乘数砍掉一半（从 13.2 降到 7.5）。这两篇顶刊直接为路线 B 提供了经验锚点。</p>
+  </div>
+  <div class="slide-foot">来源：Farboodi &amp; Veldkamp (2026 ReStud); Veldkamp &amp; Chung (2024 JEL); 李兆睿、许志伟 (2024); Demirer et al. (JPE); Sun &amp; Trefler (2026 JIE).</div>
+</article>
+<article class="slide-card" id="slide-ext-paradigm-growth-platform">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 19 页</span>
+      <span class="slide-kicker">04 · 同主题平行建模范式 · 增长谱系与微观合同</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-paradigm-growth-platform">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">范式三与范式四：产权研发增长与平台社会数据设计</h3>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>再看范式三和范式四。左边的非竞争产权与研发增长学派与 CCWZ 血缘相近，但两条防线很清楚：Jones–Tonetti 和 Cong 等 2022 年前作把单企业内部数据弹性严控在凹性区间内，而 Lee (2025) 则把跨境可达数据放进国家研发生产函数，既解释了长期增长又避开了单企业利润凸发散。右边是信息经济学与产业组织学派：Bergemann 与 Bonatti 2024 年发表于 <em>AER</em> 的机制设计研究，以及 Acemoglu 等和 Ichihashi 关于社会数据外部性与数据中介的经典论文，揭示了数据市场真正的微观摩擦在于合同设计、相关性泄露与平台议价，而不是简单的竞争性线性单价——这正是我们第五章路线 A 引入连续许可合同与安全投入的思想来源。</p>
+  </div>
+  <div class="slide-foot">来源：Jones &amp; Tonetti (2020 AER); Cong et al. (2021 MS, 2022 JEDC); Lee (2025); Bergemann &amp; Bonatti (2024 AER); Acemoglu et al. (2022); Ichihashi (2020/2021).</div>
+</article>
+<article class="slide-card" id="slide-ext-paradigm-governance">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 20 页</span>
+      <span class="slide-kicker">04 · 同主题平行建模范式 · 制度分类与因果识别</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-paradigm-governance">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">范式五：治理制度测度、信任红利与 GDPR 微观因果</h3>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>范式五把视角落到现实治理测度与 GDPR 微观因果评估。Ferracane 等人基于 143 个国家的 DTI 数据库发现，并非所有监管都会抑制贸易——条件型传输规则一旦与完善的国内数据保护法配套，信任红利会超过合规成本使净贸易效应转正；OECD 与 WTO 2025 年联合报告也量化出“开放加保障”比全面碎片化高出超过 6 个百分点的全球 GDP 差距。企业微观证据方面，Ito 和 Tomiura 给出日本企业跨境收集数据后 TFP 滞后提高 5%–6% 的双重稳健估计；Goldberg 等人和 Aridor 等人则提醒，评估隐私法必须区分“记录缺失”与“真实消费损失”以及剩余用户的预测质量提升。有了第三、四章的文献坐标，下面进入第五章，完整推导面向 CCWZ 的三条可落地扩展模型。</p>
+  </div>
+  <div class="slide-foot">来源：另见中文数字贸易经验线：周念利等 (2022，广延 −0.3061 / 集约 −0.0835)；刘斌、甄洋 (2022，研发网络 0.0191)；代丽华等 (2024，RTA 深度 0.0547)。</div>
+</article>
+</section><section class="chapter-block" id="sec-group-05">
+  <div class="sec-head-bar is-repair"><h2>05 · 面向 CCWZ 的三条扩展模型推导</h2><span class="sec-count">7 页</span></div>
+<article class="slide-card is-repair" id="slide-ext-sec-05">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-green">第 21 页</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-sec-05">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">05 · 面向 CCWZ 的三条扩展模型完整推导</h3>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>第五章进入完整的模型扩展推导。先用一张总架构图明确修复底座与三条扩展路线的接口关系，再按路线 A、路线 B、路线 C 逐一写清新增变量、约束条件、解析一阶条件与可检验实证预测。</p>
+  </div>
+  <div class="slide-foot">来源：云鹰读书会 · 05 面向 CCWZ 的三条扩展模型完整推导</div>
+</article>
+<article class="slide-card is-repair" id="slide-ext-routes-overview">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-green">第 22 页</span>
+      <span class="slide-kicker">05 · 三条扩展模型推导 · 模块化架构</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-routes-overview">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">修复底座与三条扩展路线架构总图</h3>
+  <div class="cue-row"><span class="cue-pill">配图：CCWZ 修复底座与路线 A/B/C 三条扩展模型架构总图</span></div>
+  <div class="takeaway-snippet"><strong>三条路线对应三类可识别问题：</strong>路线 A 回答“合规规则如何同时改变开通门槛、传输规模与信任风险”；路线 B 回答“质量与算力如何约束有效信息产出”；路线 C 回答“数据开放何时促成后发国长期能力追赶”。</div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>这张图清晰呈现了整体建模架构。左侧是第二章完成四项方程修复后的 CCWZ 良定基准；右侧分出三条相互正交的扩展路线。之所以坚持模块化、每次只接一条主线，是因为若把安全投入、算力互补和内生能力一次全塞进同一个模型，数据价格变动会沿五条通道同时传导，不仅数值难以标定，经验识别也无从下手。下面先推路线 A。</p>
+  </div>
+  <div class="slide-foot">来源：模块化扩展架构：A（制度与合同）、B（信息生产与算力）、C（研发与吸收能力）。</div>
+</article>
+<article class="slide-card is-repair" id="slide-ext-routeA-setup">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-green">第 23 页</span>
+      <span class="slide-kicker">05 · 三条扩展模型推导 · 路线 A（1/2）：制度拆分与目标化简</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-routeA-setup">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">路线 A（上）：连续出口许可 $x$、安全投入 $e$ 与劳动消元</h3>
+  <div class="eq-strip">
+    <div class="eq-item"><div class="eq-cap">出口许可比例 $x\in[0,1]$ 与加工技术（保留国内完整复用）</div><div class="eq-math">$$
+\varphi_H = B D^\gamma l_H^{1-\gamma}, \qquad \varphi_H^* = B(x D)^\gamma (l_H^*)^{1-\gamma}
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">连续安全投入 $e\ge 0$ 与风险衰减隐私损失（$b, s &gt; 0$）</div><div class="eq-math">$$
+\Pi\pi D^2\big(1 + b x^2 e^{-se}\big)
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">商品计价的条件配置问题（记 $k \equiv \Pi\pi/\lambda &gt; 0$）</div><div class="eq-math">$$
+\max_{D,x,e,l_H,l_H^*} V_H\varphi_H + V_F\varphi_H^* - w(l_H+l_H^*) - kD^2(1+bx^2e^{-se}) - \frac{h_e}{2}e^2 - F\mathbf{1}_{\{x&gt;0\}}
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">解出各目的地最优加工劳动（记可用原始数据 $Z_H=D,\ Z_F=xD$）</div><div class="eq-math">$$
+(1-\gamma)V_j B Z_j^\gamma l_j^{-\gamma} = w \implies l_j = \left[\frac{(1-\gamma)V_j B}{w}\right]^{\frac{1}{\gamma}} Z_j \equiv a_j Z_j
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">化简为三变量联合目标函数</div><div class="eq-math">$$
+G(D,x,e) = (v_H + v_F x)D - kD^2(1+bx^2 e^{-se}) - \frac{h_e}{2}e^2 - F\mathbf{1}_{\{x&gt;0\}}
+$$</div></div>
+  </div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>路线 A 直接回应现实监管制度。无论是中国 2024 年《促进和规范数据跨境流动规定》按数据类别和人数分层设门槛，还是美国 DOJ 数据安全计划按接收方和交易类别区分豁免与限制，或者 Ferracane 等人识别出的“条件型加保护法产生信任红利”，现实政策都会同时改变固定审核成本、允许出境比例与安全保护强度。因此我们把原模型的二元开关替换成三个连续与离散对象：出口许可比例 $x\in[0,1]$、安全技术投入 $e\ge 0$ 以及开通出口时才发生的固定合规成本 $F$。看右边推导：给定两地工作数据单位价值与工资，先对国内和出口加工劳动求一阶条件并消元，由于原始数据跨国非竞争复用，净加工收益直接线性相加为 $(v_H+v_F x)D$，整个问题优雅地化简为关于 $(D, x, e)$ 的目标函数 $G$。</p>
+  </div>
+  <div class="slide-foot">来源：对接中国网信办 (2024) 跨境新规、U.S. DOJ Data Security Program (2025) 与 Ferracane et al. (2026) 三类治理分类。</div>
+</article>
+<article class="slide-card is-repair" id="slide-ext-routeA-solution">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-green">第 24 页</span>
+      <span class="slide-kicker">05 · 三条扩展模型推导 · 路线 A（2/2）：闭式解与广延/集约边际</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-routeA-solution">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">路线 A（下）：Lambert $W$ 解析解、开通门槛与实证预测</h3>
+  <div class="eq-strip">
+    <div class="eq-item"><div class="eq-cap">1. 最优原始数据供数（$G_{DD}&lt;0$ 唯一）</div><div class="eq-math">$$
+D^{\text{opt}}(x,e) = \frac{v_H + v_F x}{2k(1 + b x^2 e^{-se})}
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">2. 最优出口许可比例（$x&gt;0$ 分支，$G_{xx}&lt;0$）</div><div class="eq-math">$$
+x^{\text{int}} = \frac{v_F e^{se}}{2kbD}, \qquad x^{\text{opt}} = \min\{1,\, x^{\text{int}}\}
+$$</div></div>
+    <div class="eq-item"><div class="eq-math">$$
+e^{\text{opt}} = \frac{1}{s}\,W\!\left(\frac{kbs^2 D^2 x^2}{h_e}\right)
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">开通门槛（广延边际）：将 $D^{\text{opt}}$ 代回 $G$，记不出口基线值 $G_0=\frac{v_H^2}{4k}$，仅当净增量超过固定成本时才开通跨境出口</div><div class="eq-math">$$
+\Delta \equiv \max_{0\le x\le 1,\,e\ge 0}\left[\frac{(v_H+v_F x)^2}{4k(1+bx^2 e^{-se})} - \frac{h_e}{2}e^2\right] - G_0 &gt; F
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">接回动态一般均衡：政府提供安全与合规基础设施并以总额税 $\mathcal{T}_t=\frac{h_e}{2}e_t^2+F\mathbf{1}_{\{x_t&gt;0\}}$ 融资，国内资源约束写为</div><div class="eq-math">$$
+Y_t = C_t + I_t + \frac{h_e}{2}e_t^2 + F\mathbf{1}_{\{x_t&gt;0\}}
+$$</div></div>
+  </div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>对化简后的目标函数 $G$ 逐项求导，我们得到简洁的条件闭式解。最优供数 $D^{\text{opt}}$ 和最优出口比例 $x^{\text{opt}}$ 均满足严格二阶凹性；特别看第三步安全投入的一阶条件，移项乘以 $s$ 后恰好化为 $(se)e^{se}=z$ 的标准形式，直接由 Lambert $W$ 函数给出唯一非负实解 $e^{\text{opt}}$。再看右侧的固定合规门槛：将 $D^{\text{opt}}$ 代回得到扣除固定成本前的净价值，只有当开通出口带来的净增量 $\Delta$ 超过固定合规成本 $F$ 时，经济体才会支付 $F$ 开通跨境数据出口。接入一般均衡时，将安全支出与固定合规支出作为政府总额税融资的真实资源占用计入资源约束。这套模型直接产生清晰的可检验预测：互认制度降 $F$ 拉动开通边际，降单位摩擦拉动使用边际，安全技术创新则能实现隐私风险下降与跨境数据扩张的双赢。</p>
+  </div>
+  <div class="slide-foot">来源：其中 $W(\cdot)$ 为 Lambert $W$ 函数主实分支（$W(z)e^{W(z)}=z$）；先以有界 $g(\Phi)$ 或 CRS 闭合企业端再嵌入全均衡。</div>
+</article>
+<article class="slide-card is-repair" id="slide-ext-routeB-derivation">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-green">第 25 页</span>
+      <span class="slide-kicker">05 · 三条扩展模型推导 · 路线 B：信息质量与算力互补</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-routeB-derivation">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">路线 B：质量折算、有界乘数与数据—算力对数互补</h3>
+  <div class="eq-strip">
+    <div class="eq-item"><div class="eq-cap">有效单位与 CES 复合：令 $z_F = \upsilon_F\varphi_F$（$\upsilon_F&gt;0$ 刻画语言适配、准确度与任务覆盖），有效单价 $\widetilde{p}_F = p_F/\upsilon_F$</div><div class="eq-math">$$
+q = \left[\chi p_H^{1-\omega} + (1-\chi)(p_F/\upsilon_F)^{1-\omega}\right]^{\frac{1}{1-\omega}}
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">物理流量相对需求与质量弹性</div><div class="eq-math">$$
+\frac{\varphi_F}{\varphi_H} = \frac{1-\chi}{\chi}\,\upsilon_F^{\omega-1}\left(\frac{p_F}{p_H}\right)^{-\omega}
+$$</div></div>
+    <div class="eq-item"><div class="eq-math">$$
+\frac{\partial\ln(\varphi_F/\varphi_H)}{\partial\ln\upsilon_F} = \omega - 1, \qquad \frac{\partial\ln(z_F/\varphi_H)}{\partial\ln\upsilon_F} = \omega &gt; 0
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">替换无限幂函数（算力服务 $\mathcal{M}_t\ge 0$，单价 $c_M&gt;0$）</div><div class="eq-math">$$
+T_t = A_t K_t^\alpha n_t^{1-\alpha}\exp\!\left[\zeta\frac{\Phi_t}{k_0+\Phi_t}\frac{\mathcal{M}_t}{m_0+\mathcal{M}_t}\right]
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">严格对数互补性与算力当期 FOC</div><div class="eq-math">$$
+\begin{aligned}
+\frac{\partial^2\ln T}{\partial\Phi\,\partial\mathcal{M}} &amp;= \frac{\zeta k_0 m_0}{(k_0+\Phi)^2(m_0+\mathcal{M})^2} &gt; 0, \\
+c_M &amp;= MC_t T_t\zeta\frac{\Phi_t}{k_0+\Phi_t}\frac{m_0}{(m_0+\mathcal{M}_t)^2}
+\end{aligned}
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">新数据投资 Euler 与资源约束（$Y=C+I+c_M\mathcal{M}$）</div><div class="eq-math">$$
+q_t = \mathbb{E}_t\!\left\{M_{t,t+1}\left[MC_{t+1}T_{t+1}\zeta\frac{k_0}{(k_0+\Phi_{t+1})^2}\frac{\mathcal{M}_{t+1}}{m_0+\mathcal{M}_{t+1}} + (1-\delta_\Phi)q_{t+1}\right]\right\}
+$$</div></div>
+  </div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>路线 B 从生产技术端切入，同时解决有限最优闭合与信息—算力互补两大问题。先看左侧：引入任务有效质量系数 $\upsilon_F$，把物理外国数据折算成有效信息单位 $z_F=\upsilon_F\varphi_F$。求导得到一个颇具启发性的测量结论：有效用量对质量弹性恒为 $\omega&gt;0$，但物理字节流对质量弹性是 $\omega-1$——只要两国数据偏互补（$\omega&lt;1$），高质量数据反而只需要更少的物理传输量就能完成更高有效产出。再看右侧：我们引入算力服务 $\mathcal{M}_t$，用双饱和分式指数乘数替换原幂函数 $\Phi^{\alpha\xi}$。由于两个分式都在 $[0,1)$ 内，生产率乘数严格受限于 $e^\zeta$，企业无限期折现利润自动存在有限上界，直接闭合了硬伤一；同时交叉偏导严格为正，确立了数据存量与算力的对数互补性。在动态方程里，数据边际产出随存量趋近无穷自然衰减，资源约束同步计入算力消耗 $c_M\mathcal{M}$。该模型明确预测：跨境数据降本的生产率红利随企业或国家的初始算力供给和任务匹配度显著递增。</p>
+  </div>
+  <div class="slide-foot">来源：融合 Farboodi–Veldkamp (2026 ReStud) 饱和思想、Demirer et al. (JPE) 算力互补（0.33–0.44）与 Sun–Trefler (2026 JIE) 证据。</div>
+</article>
+<article class="slide-card is-repair" id="slide-ext-routeC-setup">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-green">第 26 页</span>
+      <span class="slide-kicker">05 · 三条扩展模型推导 · 路线 C（1/2）：告别外生 $\xi$ 与最优训练</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-routeC-setup">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">路线 C（上）：内生吸收能力存量 $H_t$ 与研发训练投入 $R_t$</h3>
+  <div class="eq-strip">
+    <div class="eq-item"><div class="eq-cap">为何不直接写 $\xi_t$ 内生演化：$\partial\ln T/\partial\xi = \alpha\ln\Phi$ 随数据测量单位改变；规范做法是另设组织/算法吸收能力存量 $H_t&gt;0$ 并对 $(\Phi_t, H_t)$ 按固定基准 $(\Phi_0, H_0)$ 归一化</div><div class="eq-math">$$
+T_t = A_t K_t^\alpha n_t^{1-\alpha}\left(\frac{\Phi_t}{\Phi_0}\right)^{\alpha\xi}\left(\frac{H_t}{H_0}\right)^\nu,\qquad \nu &gt; 0
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">能力积累方程（$R_t\ge 0$ 为最终品计价的研发/训练投入）</div><div class="eq-math">$$
+H_{t+1} = (1-\delta_H)H_t + \zeta_H R_t^a \Phi_t^{1-a}, \qquad 0&lt;a&lt;1,\ \zeta_H&gt;0
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">企业值函数 $V_t(\Phi_t, H_t)$ 的 Bellman 问题</div><div class="eq-math">$$
+V_t(\Phi_t,H_t) = \max_{\varphi_t,R_t\ge 0}\Big\{\mathcal{R}_t(\Phi_t,H_t) - q_t\varphi_t - R_t + \mathbb{E}_t\big[M_{t,t+1}V_{t+1}(\Phi_{t+1},H_{t+1})\big]\Big\}
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">定义两个跨期影子价值（均以当期商品计价）</div><div class="eq-math">$$
+q_t = \mathbb{E}_t\big[M_{t,t+1}V_{\Phi,t+1}\big], \qquad v_t \equiv \mathbb{E}_t\big[M_{t,t+1}V_{H,t+1}\big]
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">对 $R_t$ 求导得最优训练投入（严格凹，$a-1&lt;0$）</div><div class="eq-math">$$
+-1 + v_t \zeta_H a R_t^{a-1}\Phi_t^{1-a} = 0 \implies R_t = (\zeta_H a v_t)^{\frac{1}{1-a}}\Phi_t
+$$</div></div>
+  </div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>路线 C 回应 CCWZ 结语留下的核心悬念：原模型把数据利用能力 $\xi$ 固定为外生参数，导致落后国只能享受一次性的静态福利增量，看不见长期能力能否追赶。注意建模上不能直接写一个“数据越多 $\xi$ 越大”的方程，因为 $\ln\Phi$ 依赖数据单位；规范的做法是引入独立的能力存量 $H_t$，代表企业的算法适配、人才与组织流程，由研发训练投入 $R_t$ 与现有数据存量 $\Phi_t$ 按 Cobb–Douglas 技术共同积累。数据在这里再次发挥跨用途非竞争性——既用于当期商品生产，又不耗损地支持下一期能力训练；而训练投入 $R_t$ 消耗真实最终品资源。在同时保证双状态联合凹性（或接入有界服务）的前提下，定义数据影子价值 $q_t$ 和能力影子价值 $v_t$，对 $R_t$ 求导立刻解出最优研发投入与现有数据存量成正比。</p>
+  </div>
+  <div class="slide-foot">来源：回应 CCWZ §5 结语留白；对接 Lee (2025)、王立勇等 (2026《经济研究》) 与 Hu et al. (2026 ROIE) 跨国知识扩散证据。</div>
+</article>
+<article class="slide-card is-repair" id="slide-ext-routeC-euler">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-green">第 27 页</span>
+      <span class="slide-kicker">05 · 三条扩展模型推导 · 路线 C（2/2）：学习溢价与能力追赶条件</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-routeC-euler">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">路线 C（下）：双 Euler 方程、稳态追赶比与识别策略</h3>
+  <div class="eq-strip">
+    <div class="eq-item"><div class="eq-math">$$
+v_t = \mathbb{E}_t\!\left\{M_{t,t+1}\left[\nu MC_{t+1}\frac{T_{t+1}}{H_{t+1}} + (1-\delta_H)v_{t+1}\right]\right\}
+$$</div></div>
+    <div class="eq-item"><div class="eq-math">$$
+\begin{aligned}
+q_t = \mathbb{E}_t\Big\{M_{t,t+1}\Big[&amp;\alpha\xi MC_{t+1}\frac{T_{t+1}}{\Phi_{t+1}} + (1-\delta_\Phi)q_{t+1} \\
+&amp;+ \underbrace{v_{t+1}\zeta_H(1-a)R_{t+1}^a\Phi_{t+1}^{-a}}_{\text{内生能力训练回报}}\Big]\Big\}
+\end{aligned}
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">3. 稳态追赶比（将 $R=(\zeta_H a v)^{1/(1-a)}\Phi$ 代入 $\delta_H H = \zeta_H R^a\Phi^{1-a}$）</div><div class="eq-math">$$
+\frac{H}{\Phi} = \frac{\zeta_H^{\frac{1}{1-a}}(a v)^{\frac{a}{1-a}}}{\delta_H}
+$$</div></div>
+  </div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>这一页完成路线 C 的核心推导。对值函数用包络定理分别求导并代回，得到对称的双 Euler 系统：第一条是能力存量自己的资产定价式；第二条是新的数据投资 Euler，相比 CCWZ 原式，中间多出一项由包络定理严格导出的“内生能力训练回报”——企业买数据不仅为了明天降生产成本，还为了帮助团队训练算法、积累后天能力。看右侧的稳态追赶比 $H/\Phi$：给定能力影子价值 $v$，同样规模的数据存量能沉淀出多少吸收能力，取决于本国的研发训练效率 $\zeta_H$ 与能力折旧率 $\delta_H$。这从理论上解释了为什么单纯放开数据流动不足以让落后国实现追赶，必须配套人才、研发与组织投资。同时在实证上，必须分别测量数据采购、研发人才投入和滞后生产率或跨国专利引文，才能把能力积累渠道与静态降本效应识别出来。</p>
+  </div>
+  <div class="slide-foot">来源：由包络定理严格导出数据学习回报项，并将能力水平稳态与长期平衡增长路径清晰区分。</div>
+</article>
+</section><section class="chapter-block" id="sec-group-06">
+  <div class="sec-head-bar"><h2>06 · 重算路线、选型指南与致谢</h2><span class="sec-count">2 页</span></div>
+<article class="slide-card" id="slide-ext-roadmap">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 28 页</span>
+      <span class="slide-kicker">06 · 总结、重算路线与选型</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-roadmap">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">从修复基准到扩展论文的实施路线与选型指南</h3>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>第六章把全篇收束为一张可执行的选型与实施路线图。如果你想以 CCWZ 为起点写一篇面向顶刊或学位论文的后续研究，表格给出了清晰的决策规则：做数据监管、互认协定与固定合规门槛，首选路线 A；做 AI、算力基础设施与数据质量，首选路线 B，且路线 B 的有界乘数一步解决有限最优闭合；具备企业研发支出、数字人才与跨国专利引文数据时，再推进路线 C。无论走哪一条，下方三阶段顺序不可颠倒：先闭合四项基础方程并验证利润非负，再重算开放基准与政策博弈，随后择一接入单主线扩展。</p>
+  </div>
+  <div class="slide-foot">来源：按“先闭合基准、再重算开放与政策、后单主线扩展”三阶段推进，确保模型内部一致与参数可识别。</div>
+</article>
+<article class="slide-card" id="slide-ext-closing">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 29 页</span>
+      <span class="slide-kicker">06 · 总结、重算路线与选型</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-closing">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">总结与致谢</h3>
+  <div class="takeaway-snippet"><strong>专题汇报完毕，感谢聆听！</strong><br>欢迎各位老师与同学交流指正</div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>用三句话收束今天的专题汇报：第一，CCWZ 留下的四项核心方程缺陷均有清晰、精确且可检验的数学修复方案；第二，纵观 2024 至 2026 年的国际与国内前沿，各学派已经发展出参数凹性、信息饱和、外部规模和自由进入四类成熟的闭合机制，但尚未有人回到 CCWZ 原两国动态存量骨架完成全套修复重算；第三，我们完整推导了安全许可、质量与算力互补以及内生能力积累三条扩展模型，每一条都有清晰的闭式条件与可识别实证锚点。后面三页附录备有范式对照全表、精确数值复核表与核心文献目录，欢迎各位老师和同学提问交流！</p>
+  </div>
+  <div class="slide-foot">来源：南开大学 · 云鹰读书会｜CCWZ 模型改错、扩展推导与前沿文献对比专题</div>
+</article>
+</section><section class="chapter-block" id="sec-group-A">
+  <div class="sec-head-bar"><h2>精选问答附录（A1–A3）</h2><span class="sec-count">3 页</span></div>
+<article class="slide-card is-appendix" id="slide-ext-a1-paradigm-table">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-muted">附录 · 第 30 页</span>
+      <span class="slide-kicker">APPENDIX A1 · CROSS-PARADIGM COMPARISON MATRIX</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-a1-paradigm-table">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">附录 A1 · 跨境数据流六类建模与实证范式横向对照全表</h3>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>附录 A1 将 CCWZ 原模型与五类平行建模范式浓缩在一张五维全表里，方便讨论时快速核对不同文献的数据进入方式、有限最优闭合机制、市场结构与核心量化数字。</p>
+  </div>
+  <div class="slide-foot">来源：汇总自 2020–2026 年期刊正式出版记录与工作论文原文核验。</div>
+</article>
+<article class="slide-card is-appendix" id="slide-ext-a2-check-summary">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-muted">附录 · 第 31 页</span>
+      <span class="slide-kicker">APPENDIX A2 · EXACT NUMERICAL &amp; ALGEBRAIC CHECKS</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-a2-check-summary">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">附录 A2 · 四项硬伤与修复方案的精确数值复核对照表</h3>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>附录 A2 汇总了所有关键复核数值。左表给出原模型在封闭及四档开放 $\xi$ 下的毛利、数据支出、净利润与停购现值；右表展示 CRS 生产函数在数据份额 10%、25% 和 40% 三档下的严格凹性指数与正净利润，以及嵌套 CES、禁流缩放因子 0.8409 和关税返还后世界账户恒等归零的校验结果。</p>
+  </div>
+  <div class="slide-foot">来源：按 CCWZ Table 1 校准参数精确计算；CRS 方案在 10%–40% 数据收入份额全区间保持严格凹性与正利润。</div>
+</article>
+<article class="slide-card is-appendix" id="slide-ext-a3-references">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-muted">附录 · 第 32 页</span>
+      <span class="slide-kicker">APPENDIX A3 · FRONTIER REFERENCES (2020–2026)</span>
+    </div>
+    <a class="slide-jump" href="extensions.html#/ext-a3-references">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">附录 A3 · 专题核心参考文献目录</h3>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>附录 A3 列出本专题引用的全部核心参考文献，覆盖 CCWZ 直接后续、中文顶刊最新成果与 2024 至 2026 年正式发表于 <em>ReStud</em>、<em>JPE</em>、<em>JIE</em>、<em>AER</em>、<em>ROIE</em> 与 <em>AEJ Policy</em> 的前沿论文。欢迎随时调阅讨论。</p>
+  </div>
+  <div class="slide-foot">来源：南开大学 · 云鹰读书会｜所有出版状态与 DOI 核验截至 2026 年 11 月</div>
+</article>
+</section>
+
+
+<section class="appendix-manual" id="extensions-reference">
+  <div class="section-banner banner-green">
+    <div class="banner-eyebrow">专题速查附录 · 扩展模型核心方程与范式闭合对照</div>
+    <h2>三条扩展模型推导总览与六类范式闭合机制速查</h2>
+    <p>汇总 CCWZ 修复底座上的三条模块化扩展路径（路线 A 安全许可、路线 B 质量与算力互补、路线 C 内生吸收能力）核心解析方程，以及 2020–2026 年六类数据贸易范式的有限最优闭合机制（底层修正方程全部通过 23/23 项符号与数值校验）。</p>
+  </div>
+
+  <div class="manual-block" id="ext-app-routes">
+    <h3>一、三条扩展模型核心解析方程速查</h3>
+    <div class="repair-grid">
+      <div class="repair-card nankai">
+        <div class="repair-tag">路线 A · 跨境安全许可与合规合同</div>
+        <h5>连续出口比例 $x$、安全投入 $e$ 与固定合规成本 $F$</h5>
+        <p>消去加工劳动后化简为三变量联合目标：</p>
+        <div class="eq-box-manual">
+          $$\begin{aligned}
+          G(D,x,e) &= (v_H+v_F x)D \\
+                   &\quad - kD^2(1+bx^2 e^{-se}) \\
+                   &\quad - \tfrac{h_e}{2}e^2 - F\mathbf{1}_{\{x&gt;0\}}
+          \end{aligned}$$
+        </div>
+        <p>条件最优供数与安全投入闭式解（$W$ 为 Lambert $W$ 主实分支）：</p>
+        <div class="eq-box-manual">
+          $$D^{\text{opt}} = \frac{v_H+v_F x}{2k(1+bx^2 e^{-se})}$$
+          $$e^{\text{opt}} = \frac{1}{s}\,W\!\left(\frac{kbs^2 D^2 x^2}{h_e}\right)$$
+        </div>
+        <p>仅当开通出口的净增量 $\Delta&gt;F$ 时才开通（广延边际）；资源约束扣除 $\frac{h_e}{2}e_t^2+F\mathbf{1}_{\{x_t&gt;0\}}$。</p>
+      </div>
+      <div class="repair-card green">
+        <div class="repair-tag">路线 B · 数据质量折算与算力对数互补</div>
+        <h5>有效单位 $z_F=\upsilon_F\varphi_F$ 与双饱和算力乘数</h5>
+        <p>物理流量质量弹性为 $\omega-1$（$\omega&lt;1$ 时提质减量增效）；以算力服务 $\mathcal{M}_t$ 替换无限幂函数：</p>
+        <div class="eq-box-manual">
+          $$T_t = A_t K_t^\alpha n_t^{1-\alpha}\exp\!\left[\zeta\frac{\Phi_t}{k_0+\Phi_t}\frac{\mathcal{M}_t}{m_0+\mathcal{M}_t}\right]$$
+          $$\frac{\partial^2\ln T}{\partial\Phi\,\partial\mathcal{M}} = \frac{\zeta k_0 m_0}{(k_0+\Phi)^2(m_0+\mathcal{M})^2} &gt; 0$$
+        </div>
+        <p>乘数恒处于 $[1, e^\zeta)$，天然闭合单企业有限最优；算力消耗 $c_M\mathcal{M}_t$ 计入总资源约束。</p>
+      </div>
+      <div class="repair-card blue">
+        <div class="repair-tag">路线 C · 研发训练与内生吸收能力积累</div>
+        <h5>能力状态 $H_t$、双 Euler 与稳态追赶比</h5>
+        <p>能力按 $H_{t+1}=(1-\delta_H)H_t+\zeta_H R_t^a\Phi_t^{1-a}$ 积累，最优训练投入与稳态追赶比满足：</p>
+        <div class="eq-box-manual">
+          $$\begin{aligned}
+          R_t &= (\zeta_H a v_t)^{\frac{1}{1-a}}\Phi_t, \\
+          \frac{H}{\Phi} &= \frac{\zeta_H^{\frac{1}{1-a}}(a v)^{\frac{a}{1-a}}}{\delta_H}.
+          \end{aligned}$$
+        </div>
+        <p>须配合 $(\alpha\xi+\nu)(e-1)&lt;1$ 或有界服务 $g(\Phi)$ 确保双状态联合凹性，资源约束为 $Y_t=C_t+I_t+R_t$。</p>
+      </div>
+      <div class="repair-card green">
+        <div class="repair-tag">修复底座 · CRS 与结构校验锚点</div>
+        <h5>规模报酬不变（$\rho=21$）与四项闭合基准</h5>
+        <p>在 CRS 技术下，经营毛利指数恒满足：</p>
+        <div class="eq-box-manual">
+          $$\begin{aligned}
+          Y_i &= A\Phi_i^{\alpha_D}k_i^{\alpha_K}n_i^{1-\alpha_D-\alpha_K}, \\
+          \theta_{\text{CRS}} &= \frac{\alpha_D(e-1)}{1+\alpha_D(e-1)} &lt; 1
+          \end{aligned}$$
+        </div>
+        <p>当 $\alpha_D=10\%, 25\%, 40\%$ 时，$\theta_{\text{CRS}}$ 分别为 0.667、0.833、0.889，稳态净利润占比为 7.50%、11.61%、15.72%。同步恢复 Galí–Monacelli 嵌套、补齐关税返还 $T_t, T_t^*$ 与贸易平衡 $B=0$ 后即可作为三条扩展的统一底座。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="manual-block" id="ext-app-paradigms">
+    <h3>二、六类跨境数据流建模范式的有限最优闭合对照</h3>
+    <div class="table-scroll">
+      <table class="acad-table">
+        <thead>
+          <tr>
+            <th>建模范式与代表文献</th>
+            <th>数据进入方式</th>
+            <th>有限最优闭合机制</th>
+            <th>核心政策与实证量级</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>CCWZ 原模型 (2023/2025)</strong></td>
+            <td>原始 $D\to$ 加工 $\varphi\to$ 企业存量 $\Phi^{\alpha\xi}$</td>
+            <td><span class="tag-pill red">未闭合</span> 封闭 $\theta=20/3$（净利 $-17.85\%$），开放 $\theta=4/3$（停购 $4.666$ 对 $1.007$）</td>
+            <td>双向数据流将可行贸易区间从 $[0.75, 1.22]$ 扩至 $[0.48, 1.61]$</td>
+          </tr>
+          <tr>
+            <td><strong>多行业量化（王永进等 2025；2026）</strong></td>
+            <td>行业外部数据规模 $(D_n^j)^{\psi_j}$；算力中间商</td>
+            <td>行业外部性（单企业视总规模外生），自动满足利润凹性</td>
+            <td>GDPR 降欧 $0.37\%$、全球 $0.17\%$、中 $0.01\%$；中国最优扶持 $+0.07\%$</td>
+          </tr>
+          <tr>
+            <td><strong>需求网络与选址（Dubus 2026；Kässi 2026）</strong></td>
+            <td>跨国用户数据网络；本地合规配额约束</td>
+            <td>自由进入零利润闭合品种数，或外生合规配额上界</td>
+            <td>CES 无需协调、VES 单边过度开放；下游数据中心开业 $+49\%$</td>
+          </tr>
+          <tr>
+            <td><strong>信息预测饱和（Farboodi–Veldkamp 2026 <em>ReStud</em>）</strong></td>
+            <td>交易生成含噪信号，Kalman 滤波更新精度存量</td>
+            <td>随机状态演化赋予预测误差正下界，边际信息回报天然饱和</td>
+            <td>2018 美国数据易货致 GDP 漏计上限约 $6\%$；解释加成背离约 $82\%$</td>
+          </tr>
+          <tr>
+            <td><strong>算力互补与研发增长（Demirer <em>JPE</em>；Sun–Trefler <em>JIE</em>；JT；Cong；Lee）</strong></td>
+            <td>CES 数据—算力互补；AI 算法互补；国家研发部门</td>
+            <td>参数凹性红线（JT $\eta&lt;1/\sigma$；Cong $\eta(\gamma-1)&lt;1$）或研发部门归口</td>
+            <td>欧云存储 $-25\%$–$26\%$、弹性 $0.33$–$0.44$；严限制降 AI 乘数 $13.2\to 7.5$</td>
+          </tr>
+          <tr>
+            <td><strong>平台合同与治理因果（Bergemann 2024 <em>AER</em>；Ferracane 2026；OECD–WTO 2025）</strong></td>
+            <td>平台精准定向广告；开放/条件/控制三类治理</td>
+            <td>有限信号与估值空间机制设计；异质企业全球贸易均衡</td>
+            <td>碎片化降全球 GDP $4.5\%$、DFFT 增 $1.77\%$；日企 TFP 滞后 $+5\%$–$6\%$</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+
+    <footer class="doc-footer">
+      <span>南开大学 · 云鹰读书会｜CCWZ 模型改错、扩展推导与前沿文献对比专题讲义</span>
+      <span>全部数据与公式均依据原论文方程独立推导并经符号与数值核验（23/23 项通过）</span>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

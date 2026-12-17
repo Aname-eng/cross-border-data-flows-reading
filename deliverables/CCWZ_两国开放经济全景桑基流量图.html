@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCWZ 两国开放经济全景桑基流量图 · PPT 教室大字演示版 (16:9)</title>
+<style>
+  :root {
+    --bg: #f3f5f9;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #dfe6f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 16px 18px 44px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
+    line-height: 1.55;
+    font-size: 14px;
+  }
+  .page-wrap { max-width: 1520px; margin: 0 auto; }
+
+  header.topbar {
+    background: #0f172a;
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 15px 22px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+  }
+  .topbar-title h1 { margin: 0 0 3px; font-size: 19px; font-weight: 700; }
+  .topbar-title p { margin: 0; font-size: 12.8px; color: #cbd5e1; }
+  .topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-export {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn-export.primary { background: #059669; border-color: #059669; }
+  .btn-export:hover { filter: brightness(1.12); }
+
+  .toolbar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 11px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+  }
+  .tool-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 18px;
+  }
+  .ctrl-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .ctrl-label { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-right: 2px; }
+  .seg-btn {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    border-radius: 7px;
+    padding: 5px 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .seg-btn:hover { background: #eef2f7; border-color: #94a3b8; }
+  .seg-btn.active { background: #0f172a; border-color: #0f172a; color: #ffffff; }
+  .seg-btn.active-blue { background: #1e3a8a; border-color: #1e3a8a; color: #ffffff; }
+  .seg-btn.active-green { background: #059669; border-color: #059669; color: #ffffff; }
+
+  .canvas-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+  }
+  .svg-scroll { width: 100%; overflow-x: auto; }
+  svg#sankeySvg {
+    width: 100%;
+    min-width: 1040px;
+    height: auto;
+    display: block;
+    user-select: none;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+  }
+  .ribbon-el { transition: opacity 0.2s ease; cursor: pointer; }
+  .node-el { transition: opacity 0.2s ease; cursor: pointer; }
+  .lbl-el { transition: opacity 0.2s ease; }
+  .halo-txt {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 6px;
+    stroke-linejoin: round;
+  }
+  .halo-txt-soft {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 4.5px;
+    stroke-linejoin: round;
+  }
+
+  .grid-two {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 14px;
+  }
+  @media (max-width: 1080px) { .grid-two { grid-template-columns: 1fr; } }
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 16px 20px;
+  }
+  .info-card h2 {
+    margin: 0 0 10px;
+    font-size: 15.5px;
+    color: #0f172a;
+    border-left: 3.5px solid #0f172a;
+    padding-left: 9px;
+  }
+  .check-list { margin: 0; padding-left: 18px; font-size: 13.2px; color: #334155; }
+  .check-list li { margin-bottom: 7px; }
+  .note-box {
+    margin-top: 10px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3.5px solid #d97706;
+    border-radius: 7px;
+    padding: 9px 12px;
+    font-size: 12.8px;
+    color: #78350f;
+  }
+  table.data-tbl { width: 100%; border-collapse: collapse; font-size: 12.6px; }
+  table.data-tbl th, table.data-tbl td { padding: 6px 8px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+  table.data-tbl th { background: #f8fafc; color: #334155; font-weight: 700; }
+  table.data-tbl td.num, table.data-tbl th.num { text-align: right; font-family: "Consolas", monospace; }
+  .math-it { font-family: "Times New Roman", "Cambria Math", Georgia, serif; font-style: italic; }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <header class="topbar">
+    <div class="topbar-title">
+      <h1>CCWZ 两国开放经济桑基流量图 · PPT 教室大字版 (16:9)</h1>
+      <p>全图大号字体（等效 PPT 12–16pt，适配 1–2 米投影观看）· 方程同屏内嵌于画布底栏 · 导出即单页完整幻灯片</p>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn-export primary" id="btnDownloadPng" type="button">导出当前 PPT 高清图 PNG (3200×1800)</button>
+      <button class="btn-export" id="btnDownloadSvg" type="button">下载矢量图 SVG（可进 PPT 转形状）</button>
+    </div>
+  </header>
+
+  <section class="toolbar">
+    <div class="tool-row">
+      <div class="ctrl-group" id="focusBtns">
+        <span class="ctrl-label">PPT 分步亮灯：</span>
+        <button class="seg-btn active" data-focus="all" type="button">全景总览</button>
+        <button class="seg-btn" data-focus="step1" type="button">步骤 1：本国闭环</button>
+        <button class="seg-btn" data-focus="step2" type="button">步骤 2：跨境工作数据</button>
+        <button class="seg-btn" data-focus="step3" type="button">步骤 3：跨境商品贸易</button>
+      </div>
+      <div class="ctrl-group">
+        <span class="ctrl-label">画布内容开关：</span>
+        <button class="seg-btn active-green" id="btnToggleEqBar" type="button">画布内嵌方程栏：开启</button>
+        <button class="seg-btn active-green" id="btnToggleBarrier" type="button">政策壁垒标：开启</button>
+        <button class="seg-btn" id="btnToggleVal" type="button">流带数值：关闭</button>
+      </div>
+    </div>
+    <div class="tool-row">
+      <div class="ctrl-group" id="scenarioBtns">
+        <span class="ctrl-label">原论文制度情景（Table 1 稳态解）：</span>
+        <button class="seg-btn active-blue" data-sc="sym_open" type="button">对称开放 (&xi;=1.0, &xi;*=1.0)</button>
+        <button class="seg-btn" data-sc="asym_open" type="button">数据鸿沟 (&xi;=0.5, &xi;*=1.0)</button>
+        <button class="seg-btn" data-sc="asym_F_imp" type="button">单向数据：仅外国进口</button>
+        <button class="seg-btn" data-sc="asym_goods" type="button">仅商品贸易（禁跨境数据）</button>
+      </div>
+      <div class="ctrl-group" id="scaleBtns">
+        <span class="ctrl-label">带宽比例：</span>
+        <button class="seg-btn active" data-scale="power" type="button">稳态真实对比</button>
+        <button class="seg-btn" data-scale="equal" type="button">均匀结构</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="canvas-card">
+    <div class="svg-scroll">
+      <svg id="sankeySvg" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+  </main>
+
+  <section class="grid-two">
+    <div class="info-card">
+      <h2>PPT 制作与汇报实操指南</h2>
+      <ul class="check-list">
+        <li><strong>直接出片铺满 16:9 页面</strong>：画布按标准 16:9（1600×900）排版，节点名称等效 PPT <strong>14–15pt</strong>、跨国流符号等效 <strong>15.5pt</strong>、底部同屏方程栏等效 <strong>12.5–13pt</strong>，一两米外观看清晰省力。</li>
+        <li><strong>用 PPT“平滑切换 (Morph)”模拟动态调参</strong>：依次导出“步骤 1 → 步骤 2 → 步骤 3 → 全景总览（对称开放）→ 数据鸿沟（&xi;=0.5, &xi;*=1.0）”共 4–5 张同位高清 PNG 插入连续页面，在 PowerPoint 菜单栏启用 <code>切换 → 平滑 / 淡出</code>，翻页时无需网页插件即可呈现“逐步亮灯 + 鸿沟下彩带粗细变化”的效果。</li>
+        <li><strong>进阶编辑</strong>：PowerPoint 2019 / 365 支持直接插入导出的 <code>.svg</code> 文件，右键选择“转换为形状”后可在 PPT 内任意微调字号与配色。</li>
+      </ul>
+      <div class="note-box">
+        <strong>手绘草图 1 处符号核对：</strong>按原论文 NBER WP 31416 §2.2 式 (9)–(11)（pp. 11–12）“下标表数据生成国、星号表在外国使用”规则，本国数据商出口至外国企业的工作数据为 <strong><span class="math-it">&phi;<sub>H,t</sub><sup>*</sup></span></strong>，外国出口至本国企业的为 <strong><span class="math-it">&phi;<sub>F,t</sub></span></strong>。
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2>当前情景双国稳态精确数值备查（Table 1 参数求解）</h2>
+      <div style="overflow-x:auto;">
+        <table class="data-tbl">
+          <thead>
+            <tr>
+              <th>流量类别</th>
+              <th>本国流量 (Home)</th>
+              <th class="num">本国值</th>
+              <th>外国流量 (Foreign)</th>
+              <th class="num">外国值</th>
+              <th>原论文出处</th>
+            </tr>
+          </thead>
+          <tbody id="ssTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+// =============================================================================
+// 1. 原论文 NBER WP 31416 (2025 修订版) Table 1 参数精确求解的 4 组稳态数据
+// =============================================================================
+const SCENARIOS = {
+  sym_open: {
+    xi_H: 1.0, xi_F: 1.0,
+    d: {
+      C: 2.797649, Cs: 2.797649, Ps: 1.0,
+      N: 0.508222, Ns: 0.508222, n: 0.431407, ns: 0.431407,
+      Y: 3.453581, Ys: 3.453581, T_H: 2.904104, T_F: 2.904104,
+      K: 26.237280, Ks: 26.237280, I: 0.655932, Is: 0.655932,
+      P_H: 1.189207, P_Hs: 1.189207, P_Fs: 1.189207, P_F: 1.189207,
+      Y_H: 1.452052, Y_Hs: 1.452052, Y_Fs: 1.452052, Y_F: 1.452052,
+      w: 4.269545, ws: 4.269545, r: 0.035101, rs: 0.035101,
+      D: 0.102351, Ds: 0.102351, PD: 3.204333, PDs: 3.204333,
+      lH: 0.038408, lHs: 0.038408, lFs: 0.038408, lF: 0.038408,
+      phiH: 0.062698, phiHs: 0.062698, phiFs: 0.062698, phiF: 0.062698,
+      phi_tot: 0.125396, phis_tot: 0.125396, Phi: 5.015846, Phis: 5.015846,
+      pH: 5.230879, pHs: 5.230879, pFs: 5.230879, pF: 5.230879
+    }
+  },
+  asym_open: {
+    xi_H: 0.5, xi_F: 1.0,
+    d: {
+      C: 2.511619, Cs: 2.511619, Ps: 1.0,
+      N: 0.452356, Ns: 0.589997, n: 0.354253, ns: 0.540825,
+      Y: 2.884749, Ys: 3.316227, T_H: 1.473924, T_F: 3.851495,
+      K: 14.925238, Ks: 32.184339, I: 0.373131, Is: 0.804608,
+      P_H: 1.332898, P_Hs: 1.332898, P_Fs: 1.099933, P_F: 1.099933,
+      Y_H: 0.685683, Y_Hs: 0.788242, Y_Fs: 2.059745, Y_F: 1.791750,
+      w: 2.957721, ws: 4.177705, r: 0.035101, rs: 0.035101,
+      D: 0.107235, Ds: 0.090229, PD: 2.705843, PDs: 2.276734,
+      lH: 0.018466, lHs: 0.079637, lFs: 0.039917, lF: 0.009256,
+      phiH: 0.044499, phiHs: 0.092411, phiFs: 0.060014, phiF: 0.028898,
+      phi_tot: 0.073062, phis_tot: 0.151730, Phi: 2.922495, Phis: 6.069185,
+      pH: 2.454712, pHs: 5.097735, pFs: 5.557409, pF: 2.676059
+    }
+  },
+  asym_F_imp: {
+    xi_H: 0.5, xi_F: 1.0,
+    d: {
+      C: 2.535389, Cs: 2.535389, Ps: 1.0,
+      N: 0.438515, Ns: 0.596818, n: 0.328223, ns: 0.552710,
+      Y: 2.873730, Ys: 3.385935, T_H: 1.301122, T_F: 4.118583,
+      K: 13.533614, Ks: 34.021826, I: 0.338340, Is: 0.850546,
+      P_H: 1.369136, P_Hs: 1.369136, P_Fs: 1.087328, P_F: 1.087328,
+      Y_H: 0.597328, Y_Hs: 0.703794, Y_Fs: 2.227796, Y_F: 1.890787,
+      w: 2.894643, ws: 4.321252, r: 0.035101, rs: 0.035101,
+      D: 0.111428, Ds: 0.121759, PD: 2.865137, PDs: 1.565386,
+      lH: 0.029221, lHs: 0.081071, lFs: 0.044108, lF: 0.0,
+      phiH: 0.057062, phiHs: 0.095046, phiFs: 0.073284, phiF: 0.0,
+      phi_tot: 0.057062, phis_tot: 0.168047, Phi: 2.282482, Phis: 6.721879,
+      pH: 2.964670, pHs: 4.938109, pFs: 5.201702, pF: 0.0
+    }
+  },
+  asym_goods: {
+    xi_H: 0.5, xi_F: 1.0,
+    d: {
+      C: 2.386178, Cs: 2.386178, Ps: 1.0,
+      N: 0.454075, Ns: 0.607961, n: 0.416954, ns: 0.516070,
+      Y: 2.784539, Ys: 3.106736, T_H: 1.620156, T_F: 3.398579,
+      K: 15.934427, Ks: 28.822313, I: 0.398361, Is: 0.720558,
+      P_H: 1.294585, P_Hs: 1.294585, P_Fs: 1.116304, P_F: 1.116304,
+      Y_H: 0.765774, Y_Hs: 0.854382, Y_Fs: 1.792224, Y_F: 1.606354,
+      w: 2.682858, ws: 3.920754, r: 0.035101, rs: 0.035101,
+      D: 0.093517, Ds: 0.177870, PD: 1.064942, PDs: 2.025524,
+      lH: 0.037121, lHs: 0.0, lFs: 0.091890, lF: 0.0,
+      phiH: 0.058919, phiHs: 0.0, phiFs: 0.127845, phiF: 0.0,
+      phi_tot: 0.058919, phis_tot: 0.127845, Phi: 2.356756, Phis: 5.113819,
+      pH: 3.380585, pHs: 0.0, pFs: 5.636162, pF: 0.0
+    }
+  }
+};
+
+let state = {
+  scenario: "sym_open",
+  focus: "all",       // 'all' | 'step1' | 'step2' | 'step3'
+  scaleMode: "power", // 'power' | 'equal'
+  showEqBar: true,    // 核心方程同屏大字展示在 16:9 画布底栏
+  showBarriers: true,
+  showValues: false
+};
+
+const THEME = {
+  nodeBase: "#334155",
+  nodeSoft: "#475569",
+  nodeData: "#0f766e",
+  nodeFirm: "#1e3a8a"
+};
+
+function fmt(x, digits = 2) {
+  if (x === undefined || x === null || isNaN(x)) return "—";
+  if (Math.abs(x) < 1e-9) return "0";
+  return Number(x).toFixed(digits);
+}
+
+function weightMap(val, mode) {
+  if (val <= 1e-9) return 0;
+  if (mode === "equal") return 1.0;
+  return Math.pow(val, 0.52);
+}
+
+function sankeyRibbonPath(x0, y0Top, y0Bot, x1, y1Top, y1Bot) {
+  const dx = x1 - x0;
+  const c0 = x0 + dx * 0.45;
+  const c1 = x1 - dx * 0.45;
+  return [
+    `M ${x0.toFixed(2)} ${y0Top.toFixed(2)}`,
+    `C ${c0.toFixed(2)} ${y0Top.toFixed(2)}, ${c1.toFixed(2)} ${y1Top.toFixed(2)}, ${x1.toFixed(2)} ${y1Top.toFixed(2)}`,
+    `L ${x1.toFixed(2)} ${y1Bot.toFixed(2)}`,
+    `C ${c1.toFixed(2)} ${y1Bot.toFixed(2)}, ${c0.toFixed(2)} ${y0Bot.toFixed(2)}, ${x0.toFixed(2)} ${y0Bot.toFixed(2)}`,
+    "Z"
+  ].join(" ");
+}
+
+function evalBezierMid(x0, y0Mid, x1, y1Mid, t) {
+  const dx = x1 - x0;
+  const p0x = x0, p0y = y0Mid;
+  const p1x = x0 + dx * 0.45, p1y = y0Mid;
+  const p2x = x1 - dx * 0.45, p2y = y1Mid;
+  const p3x = x1, p3y = y1Mid;
+  const u = 1 - t;
+  return {
+    x: u*u*u*p0x + 3*u*u*t*p1x + 3*u*t*t*p2x + t*t*t*p3x,
+    y: u*u*u*p0y + 3*u*u*t*p1y + 3*u*t*t*p2y + t*t*t*p3y
+  };
+}
+
+// 严格同心单轨回流圆弧（支持底部预留方程栏与全高两种对称坐标）
+function buildSingleReturnArc(isHome, Y_SUM, xSrc, ySrcTop, ySrcBot, yCorOut, yCorIn, xHhL, xHhR, yHhEdge) {
+  const wCor = yCorIn - yCorOut;
+  const finMid = 0.5 * (ySrcTop + ySrcBot);
+  const yJoinIn = finMid - 0.5 * wCor;
+  const yJoinOut = finMid + 0.5 * wCor;
+  const xJoin = xSrc + 28;
+  const R_in = 0.5 * (yJoinIn - yCorIn);
+  const R_out = 0.5 * (yJoinOut - yCorOut);
+
+  const yStop = yHhEdge - 16;
+  const rL_in = yStop - yCorIn;
+  const rL_out = yStop - yCorOut;
+  const hhMid = 0.5 * (xHhL + xHhR);
+  const xTrackOut = hhMid - 0.5 * wCor;
+  const xTrackIn = hhMid + 0.5 * wCor;
+  const xCenterL = xTrackIn + rL_in;
+
+  const ym = y => isHome ? y : (Y_SUM - y);
+  const swCCW = isHome ? 0 : 1;
+  const swCW  = isHome ? 1 : 0;
+
+  return [
+    `M ${xSrc.toFixed(2)} ${ym(ySrcTop).toFixed(2)}`,
+    `C ${(xSrc + 13).toFixed(2)} ${ym(ySrcTop).toFixed(2)}, ${(xJoin - 11).toFixed(2)} ${ym(yJoinIn).toFixed(2)}, ${xJoin.toFixed(2)} ${ym(yJoinIn).toFixed(2)}`,
+    `A ${R_in.toFixed(2)} ${R_in.toFixed(2)} 0 0 ${swCCW} ${xJoin.toFixed(2)} ${ym(yCorIn).toFixed(2)}`,
+    `L ${xCenterL.toFixed(2)} ${ym(yCorIn).toFixed(2)}`,
+    `A ${rL_in.toFixed(2)} ${rL_in.toFixed(2)} 0 0 ${swCCW} ${xTrackIn.toFixed(2)} ${ym(yStop).toFixed(2)}`,
+    `C ${xTrackIn.toFixed(2)} ${ym(yStop + 8).toFixed(2)}, ${xHhR.toFixed(2)} ${ym(yHhEdge - 6).toFixed(2)}, ${xHhR.toFixed(2)} ${ym(yHhEdge).toFixed(2)}`,
+    `L ${xHhL.toFixed(2)} ${ym(yHhEdge).toFixed(2)}`,
+    `C ${xHhL.toFixed(2)} ${ym(yHhEdge - 6).toFixed(2)}, ${xTrackOut.toFixed(2)} ${ym(yStop + 8).toFixed(2)}, ${xTrackOut.toFixed(2)} ${ym(yStop).toFixed(2)}`,
+    `A ${rL_out.toFixed(2)} ${rL_out.toFixed(2)} 0 0 ${swCW} ${xCenterL.toFixed(2)} ${ym(yCorOut).toFixed(2)}`,
+    `L ${xJoin.toFixed(2)} ${ym(yCorOut).toFixed(2)}`,
+    `A ${R_out.toFixed(2)} ${R_out.toFixed(2)} 0 0 ${swCW} ${xJoin.toFixed(2)} ${ym(yJoinOut).toFixed(2)}`,
+    `C ${(xJoin - 11).toFixed(2)} ${ym(yJoinOut).toFixed(2)}, ${(xSrc + 13).toFixed(2)} ${ym(ySrcBot).toFixed(2)}, ${xSrc.toFixed(2)} ${ym(ySrcBot).toFixed(2)}`,
+    "Z"
+  ].join(" ");
+}
+
+function selfBondLoopPath(xLeft, yMid) {
+  const yTO = yMid - 24, yTI = yMid - 14, yBI = yMid + 14, yBO = yMid + 24;
+  return [
+    `M ${xLeft.toFixed(1)} ${yTO.toFixed(1)}`,
+    `C ${(xLeft - 52).toFixed(1)} ${(yTO - 12).toFixed(1)}, ${(xLeft - 52).toFixed(1)} ${(yBO + 12).toFixed(1)}, ${xLeft.toFixed(1)} ${yBO.toFixed(1)}`,
+    `L ${xLeft.toFixed(1)} ${yBI.toFixed(1)}`,
+    `C ${(xLeft - 36).toFixed(1)} ${(yBI + 7).toFixed(1)}, ${(xLeft - 36).toFixed(1)} ${(yTI - 7).toFixed(1)}, ${xLeft.toFixed(1)} ${yTI.toFixed(1)}`,
+    "Z"
+  ].join(" ");
+}
+
+// 大字号数学上下标渲染器（主字母 22–26px，角标 15–16px，末段累计 dy 恒为 +4.5px）
+function renderSym(sym, subSize = 15.5) {
+  const dySub = 4.5, dySup = -6.5, dySupSub = 11.0, dxSupSub = -6.5;
+  const map = {
+    "K_t": `K<tspan dy="${dySub}" font-size="${subSize}" font-style="normal">t</tspan>`,
+    "K*_t": `K<tspan dy="${dySup}" font-size="${subSize}" font-style="normal">*</tspan><tspan dx="${dxSupSub}" dy="${dySupSub}" font-size="${subSize}" font-style="normal">t</tspan>`,
+    "N_t": `N<tspan dy="${dySub}" font-size="${subSize}" font-style="normal">t</tspan>`,
+    "N*_t": `N<tspan dy="${dySup}" font-size="${subSize}" font-style="normal">*</tspan><tspan dx="${dxSupSub}" dy="${dySupSub}" font-size="${subSize}" font-style="normal">t</tspan>`,
+    "n_t": `n<tspan dy="${dySub}" font-size="${subSize}" font-style="normal">t</tspan>`,
+    "n*_t": `n<tspan dy="${dySup}" font-size="${subSize}" font-style="normal">*</tspan><tspan dx="${dxSupSub}" dy="${dySupSub}" font-size="${subSize}" font-style="normal">t</tspan>`,
+    "l_H_pair": `l<tspan dy="${dySub}" font-size="${subSize}" font-style="normal">H,t</tspan><tspan dy="-${dySub}" font-style="normal">, </tspan>l<tspan dy="${dySup}" font-size="${subSize}" font-style="normal">*</tspan><tspan dx="${dxSupSub}" dy="${dySupSub}" font-size="${subSize}" font-style="normal">H,t</tspan>`,
+    "l_H_only": `l<tspan dy="${dySub}" font-size="${subSize}" font-style="normal">H,t</tspan>`,
+    "l_F_pair": `l<tspan dy="${dySup}" font-size="${subSize}" font-style="normal">*</tspan><tspan dx="${dxSupSub}" dy="${dySupSub}" font-size="${subSize}" font-style="normal">F,t</tspan><tspan dy="-${dySub}" font-style="normal">, </tspan>l<tspan dy="${dySub}" font-size="${subSize}" font-style="normal">F,t</tspan>`,
+    "l_F_only": `l<tspan dy="${dySup}" font-size="${subSize}" font-style="normal">*</tspan><tspan dx="${dxSupSub}" dy="${dySupSub}" font-size="${subSize}" font-style="normal">F,t</tspan>`,
+    "D_t": `D<tspan dy="${dySub}" font-size="${subSize}" font-style="normal">t</tspan>`,
+    "D*_t": `D<tspan dy="${dySup}" font-size="${subSize}" font-style="normal">*</tspan><tspan dx="${dxSupSub}" dy="${dySupSub}" font-size="${subSize}" font-style="normal">t</tspan>`,
+    "φ_{H,t}": `&phi;<tspan dy="${dySub}" font-size="${subSize}" font-style="normal">H,t</tspan>`,
+    "φ*_{H,t}": `&phi;<tspan dy="${dySup}" font-size="${subSize}" font-style="normal">*</tspan><tspan dx="${dxSupSub}" dy="${dySupSub}" font-size="${subSize}" font-style="normal">H,t</tspan>`,
+    "φ_{F,t}": `&phi;<tspan dy="${dySub}" font-size="${subSize}" font-style="normal">F,t</tspan>`,
+    "φ*_{F,t}": `&phi;<tspan dy="${dySup}" font-size="${subSize}" font-style="normal">*</tspan><tspan dx="${dxSupSub}" dy="${dySupSub}" font-size="${subSize}" font-style="normal">F,t</tspan>`,
+    "φ_t": `&phi;<tspan dy="${dySub}" font-size="${subSize}" font-style="normal">t</tspan>`,
+    "φ*_t": `&phi;<tspan dy="${dySup}" font-size="${subSize}" font-style="normal">*</tspan><tspan dx="${dxSupSub}" dy="${dySupSub}" font-size="${subSize}" font-style="normal">t</tspan>`,
+    "Φ_t": `&Phi;<tspan dy="${dySub}" font-size="${subSize}" font-style="normal">i,t</tspan>`,
+    "Φ*_t": `&Phi;<tspan dy="${dySup}" font-size="${subSize}" font-style="normal">*</tspan><tspan dx="${dxSupSub}" dy="${dySupSub}" font-size="${subSize}" font-style="normal">i,t</tspan>`,
+    "Y_{H,i,t}": `Y<tspan dy="${dySub}" font-size="${subSize}" font-style="normal">H,i,t</tspan>`,
+    "Y*_{H,i,t}": `Y<tspan dy="${dySup}" font-size="${subSize}" font-style="normal">*</tspan><tspan dx="${dxSupSub}" dy="${dySupSub}" font-size="${subSize}" font-style="normal">H,i,t</tspan>`,
+    "Y_{F,i,t}": `Y<tspan dy="${dySub}" font-size="${subSize}" font-style="normal">F,i,t</tspan>`,
+    "Y*_{F,i,t}": `Y<tspan dy="${dySup}" font-size="${subSize}" font-style="normal">*</tspan><tspan dx="${dxSupSub}" dy="${dySupSub}" font-size="${subSize}" font-style="normal">F,i,t</tspan>`,
+    "Y_{i,t}": `Y<tspan dy="${dySub}" font-size="${subSize}" font-style="normal">i,t</tspan>`,
+    "Y*_{i,t}": `Y<tspan dy="${dySup}" font-size="${subSize}" font-style="normal">*</tspan><tspan dx="${dxSupSub}" dy="${dySupSub}" font-size="${subSize}" font-style="normal">i,t</tspan>`,
+    "Y_t": `Y<tspan dy="${dySub}" font-size="${subSize}" font-style="normal">t</tspan>`,
+    "Y*_t": `Y<tspan dy="${dySup}" font-size="${subSize}" font-style="normal">*</tspan><tspan dx="${dxSupSub}" dy="${dySupSub}" font-size="${subSize}" font-style="normal">t</tspan>`,
+    "CI_H": `C<tspan dy="${dySub}" font-size="${subSize}" font-style="normal">t</tspan><tspan dy="-${dySub}" font-style="normal"> , </tspan>I<tspan dy="${dySub}" font-size="${subSize}" font-style="normal">t</tspan>`,
+    "CI_F": `C<tspan dy="${dySup}" font-size="${subSize}" font-style="normal">*</tspan><tspan dx="${dxSupSub}" dy="${dySupSub}" font-size="${subSize}" font-style="normal">t</tspan><tspan dy="-${dySub}" font-style="normal"> , </tspan>I<tspan dy="${dySup}" font-size="${subSize}" font-style="normal">*</tspan><tspan dx="${dxSupSub}" dy="${dySupSub}" font-size="${subSize}" font-style="normal">t</tspan>`
+  };
+  return map[sym] || sym;
+}
+
+const mspan = (sym, tail = "", subSize = 15.5) =>
+  `<tspan font-family="Times New Roman, Georgia, serif" font-style="italic">${renderSym(sym, subSize)}</tspan>${tail ? `<tspan dy="-4.5">${tail}</tspan>` : ""}`;
+
+// =============================================================================
+// 2. 构建并渲染 16:9 PPT 教室大字版 SVG (1600 x 900)
+// =============================================================================
+function renderDiagram() {
+  const svg = document.getElementById("sankeySvg");
+  const sc = SCENARIOS[state.scenario];
+  const d = sc.d;
+
+  // 若开启画布内置方程栏，主图占 y in [8, 820] (中轴 Y_MID = 414, Y_SUM = 828)，底部 [826, 892] 为大字方程栏；
+  // 若关闭方程栏，主图铺满全高 y in [10, 890] (中轴 Y_MID = 450, Y_SUM = 900)
+  const hasEq = state.showEqBar;
+  const Y_SUM = hasEq ? 828 : 900;
+  const Y_MID = Y_SUM * 0.5;
+  const yScale = hasEq ? 0.915 : 1.0;
+
+  const COL = {
+    x1: 158, w1: 22,  // 家庭
+    x2: 392, w2: 20,  // 三大要素
+    x3: 642, w3: 20,  // 数据商
+    x4: 912, w4: 24,  // 中间品企业
+    x5: 1184, w5: 20, // 批发商
+    x6: 1396, w6: 22  // 整合商
+  };
+
+  const vH = {
+    K: d.r * d.K, n: d.w * d.n, lTot: d.w * (d.lH + d.lHs), D: d.PD * d.D,
+    phiDom: d.pH * d.phiH, phiExp: d.pHs * d.phiHs, phiImp: d.pF * d.phiF,
+    YDom: d.P_H * d.Y_H, YExp: d.P_Hs * d.Y_Hs, YImp: d.P_F * d.Y_F
+  };
+  const vF = {
+    K: d.rs * d.Ks, n: d.ws * d.ns, lTot: d.ws * (d.lFs + d.lF), D: d.PDs * d.Ds,
+    phiDom: d.pFs * d.phiFs, phiExp: d.pF * d.phiF, phiImp: d.pHs * d.phiHs,
+    YDom: d.P_Fs * d.Y_Fs, YExp: d.P_F * d.Y_F, YImp: d.P_Hs * d.Y_Hs
+  };
+
+  const m = state.scaleMode;
+  const rawObj = v => { const o = {}; for (const k of Object.keys(v)) o[k] = weightMap(v[k], m); return o; };
+  const rH = rawObj(vH), rF = rawObj(vF);
+
+  const maxFac = Math.max(rH.K + rH.n + rH.lTot + rH.D, rF.K + rF.n + rF.lTot + rF.D, 0.1);
+  const maxFirm = Math.max(rH.K + rH.n + rH.phiDom + rF.phiExp, rF.K + rF.n + rF.phiDom + rH.phiExp, 0.1);
+  const maxWhl = Math.max(rH.YDom + rF.YExp, rF.YDom + rH.YExp, 0.1);
+  const scaleK = Math.min(116 / maxFac, 120 / maxFirm, 108 / maxWhl) * yScale;
+
+  const scaleObj = r => {
+    const o = {};
+    for (const k of Object.keys(r)) o[k] = r[k] > 0 ? Math.max(r[k] * scaleK, 9.5) : 0;
+    return o;
+  };
+  const hH = scaleObj(rH), hF = scaleObj(rF);
+
+  function layoutHalf(h, otherCrossData, otherCrossGoods) {
+    const yCorOut = 20, yCorIn = 40; // 顶部极简回流带，留足下方空间给大号字！
+
+    const yK0 = Math.round(92 * yScale);
+    const yK1 = yK0 + h.K;
+
+    const hN = h.n + h.lTot;
+    const yN0 = yK1 + Math.round(46 * yScale); // 给“劳动 N_t” 23px 大字留足上下呼吸
+    const yN1 = yN0 + hN;
+    const sl_n = [yN0, yN0 + h.n];
+    const sl_l = [sl_n[1], yN1];
+
+    const yFirm0 = Math.round(114 * yScale);
+    const hFirm = h.K + h.n + h.phiDom + otherCrossData;
+    const yFirm1 = yFirm0 + hFirm;
+    const fIn_K = [yFirm0, yFirm0 + h.K];
+    const fIn_n = [fIn_K[1], fIn_K[1] + h.n];
+    const fIn_phiDom = [fIn_n[1], fIn_n[1] + h.phiDom];
+    const fIn_phiImp = [fIn_phiDom[1], yFirm1];
+
+    const totYOut = h.YDom + h.YExp;
+    const fOutDomH = hFirm * (h.YDom / totYOut);
+    const fOut_YDom = [yFirm0, yFirm0 + fOutDomH];
+    const fOut_YExp = [yFirm0 + fOutDomH, yFirm1];
+
+    const nBotAtCol3 = 0.5 * (sl_n[1] + fIn_n[1]);
+    const hBrk = h.lTot + h.D;
+    const yBrk0 = Math.max(Math.round(284 * yScale), nBotAtCol3 + Math.round(52 * yScale));
+    const yBrk1 = yBrk0 + hBrk;
+    const bIn_l = [yBrk0, yBrk0 + h.lTot];
+    const bIn_D = [bIn_l[1], yBrk1];
+
+    const totPhiOut = h.phiDom + h.phiExp;
+    const bOutDomH = totPhiOut > 0 ? hBrk * (h.phiDom / totPhiOut) : hBrk;
+    const bOut_phiDom = [yBrk0, yBrk0 + bOutDomH];
+    const bOut_phiExp = [yBrk0 + bOutDomH, yBrk1];
+
+    const yD0 = Math.max(yN1 + Math.round(34 * yScale), yBrk1 - h.D + 2);
+    const yD1 = yD0 + h.D;
+
+    const hHH = h.K + hN + h.D;
+    const yHH0 = Math.max(Math.round(114 * yScale), 0.5 * (yK0 + yD1) - 0.5 * hHH);
+    const yHH1 = yHH0 + hHH;
+    const hhOut_K = [yHH0, yHH0 + h.K];
+    const hhOut_N = [hhOut_K[1], hhOut_K[1] + hN];
+    const hhOut_D = [hhOut_N[1], yHH1];
+
+    const hWhl = h.YDom + otherCrossGoods;
+    const yWhl0 = Math.max(Math.round(122 * yScale), 0.5 * (yFirm0 + yFirm1) - 0.5 * hWhl - 4);
+    const yWhl1 = yWhl0 + hWhl;
+    const wIn_YDom = [yWhl0, yWhl0 + h.YDom];
+    const wIn_YImp = [wIn_YDom[1], yWhl1];
+
+    return {
+      cor: [yCorOut, yCorIn],
+      K: [yK0, yK1], N: [yN0, yN1], D: [yD0, yD1],
+      sl_n, sl_l,
+      HH: [yHH0, yHH1], hhOut_K, hhOut_N, hhOut_D,
+      Brk: [yBrk0, yBrk1], bIn_l, bIn_D, bOut_phiDom, bOut_phiExp,
+      Firm: [yFirm0, yFirm1], fIn_K, fIn_n, fIn_phiDom, fIn_phiImp, fOut_YDom, fOut_YExp,
+      Whl: [yWhl0, yWhl1], wIn_YDom, wIn_YImp,
+      Fin: [yWhl0, yWhl1]
+    };
+  }
+
+  const LH = layoutHalf(hH, hF.phiExp, hF.YExp);
+  const LF_raw = layoutHalf(hF, hH.phiExp, hH.YExp);
+  const flip = ([a, b]) => [Y_SUM - b, Y_SUM - a];
+  const LF = {
+    cor: flip(LF_raw.cor),
+    K: flip(LF_raw.K), N: flip(LF_raw.N), D: flip(LF_raw.D),
+    sl_n: flip(LF_raw.sl_n), sl_l: flip(LF_raw.sl_l),
+    HH: flip(LF_raw.HH), hhOut_K: flip(LF_raw.hhOut_K), hhOut_N: flip(LF_raw.hhOut_N), hhOut_D: flip(LF_raw.hhOut_D),
+    Brk: flip(LF_raw.Brk), bIn_l: flip(LF_raw.bIn_l), bIn_D: flip(LF_raw.bIn_D),
+    bOut_phiDom: flip(LF_raw.bOut_phiDom), bOut_phiExp: flip(LF_raw.bOut_phiExp),
+    Firm: flip(LF_raw.Firm), fIn_K: flip(LF_raw.fIn_K), fIn_n: flip(LF_raw.fIn_n),
+    fIn_phiDom: flip(LF_raw.fIn_phiDom), fIn_phiImp: flip(LF_raw.fIn_phiImp),
+    fOut_YDom: flip(LF_raw.fOut_YDom), fOut_YExp: flip(LF_raw.fOut_YExp),
+    Whl: flip(LF_raw.Whl), wIn_YDom: flip(LF_raw.wIn_YDom), wIn_YImp: flip(LF_raw.wIn_YImp),
+    Fin: flip(LF_raw.Fin), raw: LF_raw
+  };
+
+  // ===========================================================================
+  // 3. 全部流带清单
+  // ===========================================================================
+  const flows = [];
+  const addFlow = cfg => { if (cfg.active !== false) flows.push(cfg); };
+
+  // 本国
+  addFlow({ id: "H_HH_K", grad: "g_dom", op: 0.56, x0: COL.x1 + COL.w1, y0: LH.hhOut_K, x1: COL.x2, y1: LH.K, sym: null, val: d.K, steps: ["step1"] });
+  addFlow({ id: "H_HH_N", grad: "g_dom", op: 0.56, x0: COL.x1 + COL.w1, y0: LH.hhOut_N, x1: COL.x2, y1: LH.N, sym: null, val: d.N, steps: ["step1", "step2"] });
+  addFlow({ id: "H_HH_D", grad: "g_data_raw", op: 0.62, x0: COL.x1 + COL.w1, y0: LH.hhOut_D, x1: COL.x2, y1: LH.D, sym: null, val: d.D, steps: ["step1", "step2"] });
+
+  addFlow({ id: "H_K_Firm", grad: "g_dom", op: 0.56, x0: COL.x2 + COL.w2, y0: LH.K, x1: COL.x4, y1: LH.fIn_K, sym: "K_t", val: d.K, labelT: 0.44, steps: ["step1"] });
+  addFlow({ id: "H_n_Firm", grad: "g_dom", op: 0.56, x0: COL.x2 + COL.w2, y0: LH.sl_n, x1: COL.x4, y1: LH.fIn_n, sym: "n_t", val: d.n, labelT: 0.44, steps: ["step1"] });
+  addFlow({ id: "H_l_Brk", grad: "g_dom_to_data", op: 0.62, x0: COL.x2 + COL.w2, y0: LH.sl_l, x1: COL.x3, y1: LH.bIn_l, sym: d.lHs > 1e-9 ? "l_H_pair" : "l_H_only", val: d.lH + d.lHs, labelT: 0.48, steps: ["step1", "step2"] });
+  addFlow({ id: "H_D_Brk", grad: "g_data_raw", op: 0.64, x0: COL.x2 + COL.w2, y0: LH.D, x1: COL.x3, y1: LH.bIn_D, sym: "D_t", val: d.D, labelT: 0.48, steps: ["step1", "step2"] });
+
+  addFlow({ id: "H_phiDom_Firm", grad: "g_data_dom", op: 0.68, x0: COL.x3 + COL.w3, y0: LH.bOut_phiDom, x1: COL.x4, y1: LH.fIn_phiDom, sym: "φ_{H,t}", val: d.phiH, labelT: 0.46, steps: ["step1", "step2"] });
+  addFlow({ id: "CROSS_phi_HF", grad: "g_data_cross", op: 0.88, active: d.phiHs > 1e-9, x0: COL.x3 + COL.w3, y0: LH.bOut_phiExp, x1: COL.x4, y1: LF.fIn_phiImp, sym: "φ*_{H,t}", val: d.phiHs, labelT: 0.27, isCross: true, crossType: "data", steps: ["step2"] });
+
+  addFlow({ id: "H_YDom_Whl", grad: "g_dom_goods", op: 0.60, x0: COL.x4 + COL.w4, y0: LH.fOut_YDom, x1: COL.x5, y1: LH.wIn_YDom, sym: "Y_{H,i,t}", val: d.Y_H, labelT: 0.48, steps: ["step1", "step3"] });
+  addFlow({ id: "CROSS_Y_HF", grad: "g_goods_cross", op: 0.86, x0: COL.x4 + COL.w4, y0: LH.fOut_YExp, x1: COL.x5, y1: LF.wIn_YImp, sym: "Y*_{H,i,t}", val: d.Y_Hs, labelT: 0.27, isCross: true, crossType: "goods", steps: ["step3"] });
+
+  addFlow({ id: "H_Whl_Fin", grad: "g_dom_goods", op: 0.56, x0: COL.x5 + COL.w5, y0: LH.Whl, x1: COL.x6, y1: LH.Fin, sym: "Y_{i,t}", val: d.Y, labelT: 0.50, steps: ["step1", "step3"] });
+
+  // 外国
+  addFlow({ id: "F_HH_K", grad: "g_dom", op: 0.56, x0: COL.x1 + COL.w1, y0: LF.hhOut_K, x1: COL.x2, y1: LF.K, sym: null, val: d.Ks, steps: [] });
+  addFlow({ id: "F_HH_N", grad: "g_dom", op: 0.56, x0: COL.x1 + COL.w1, y0: LF.hhOut_N, x1: COL.x2, y1: LF.N, sym: null, val: d.Ns, steps: ["step2"] });
+  addFlow({ id: "F_HH_D", grad: "g_data_raw", op: 0.62, x0: COL.x1 + COL.w1, y0: LF.hhOut_D, x1: COL.x2, y1: LF.D, sym: null, val: d.Ds, steps: ["step2"] });
+
+  addFlow({ id: "F_K_Firm", grad: "g_dom", op: 0.56, x0: COL.x2 + COL.w2, y0: LF.K, x1: COL.x4, y1: LF.fIn_K, sym: "K*_t", val: d.Ks, labelT: 0.44, steps: [] });
+  addFlow({ id: "F_n_Firm", grad: "g_dom", op: 0.56, x0: COL.x2 + COL.w2, y0: LF.sl_n, x1: COL.x4, y1: LF.fIn_n, sym: "n*_t", val: d.ns, labelT: 0.44, steps: [] });
+  addFlow({ id: "F_l_Brk", grad: "g_dom_to_data", op: 0.62, x0: COL.x2 + COL.w2, y0: LF.sl_l, x1: COL.x3, y1: LF.bIn_l, sym: d.lF > 1e-9 ? "l_F_pair" : "l_F_only", val: d.lFs + d.lF, labelT: 0.48, steps: ["step2"] });
+  addFlow({ id: "F_D_Brk", grad: "g_data_raw", op: 0.64, x0: COL.x2 + COL.w2, y0: LF.D, x1: COL.x3, y1: LF.bIn_D, sym: "D*_t", val: d.Ds, labelT: 0.48, steps: ["step2"] });
+
+  addFlow({ id: "F_phiDom_Firm", grad: "g_data_dom", op: 0.68, x0: COL.x3 + COL.w3, y0: LF.bOut_phiDom, x1: COL.x4, y1: LF.fIn_phiDom, sym: "φ*_{F,t}", val: d.phiFs, labelT: 0.46, steps: ["step2"] });
+  addFlow({ id: "CROSS_phi_FH", grad: "g_data_cross_up", op: 0.88, active: d.phiF > 1e-9, x0: COL.x3 + COL.w3, y0: LF.bOut_phiExp, x1: COL.x4, y1: LH.fIn_phiImp, sym: "φ_{F,t}", val: d.phiF, labelT: 0.27, isCross: true, crossType: "data", steps: ["step2"] });
+
+  addFlow({ id: "F_YDom_Whl", grad: "g_dom_goods", op: 0.60, x0: COL.x4 + COL.w4, y0: LF.fOut_YDom, x1: COL.x5, y1: LF.wIn_YDom, sym: "Y*_{F,i,t}", val: d.Y_Fs, labelT: 0.48, steps: ["step3"] });
+  addFlow({ id: "CROSS_Y_FH", grad: "g_goods_cross_up", op: 0.86, x0: COL.x4 + COL.w4, y0: LF.fOut_YExp, x1: COL.x5, y1: LH.wIn_YImp, sym: "Y_{F,i,t}", val: d.Y_F, labelT: 0.27, isCross: true, crossType: "goods", steps: ["step3"] });
+
+  addFlow({ id: "F_Whl_Fin", grad: "g_dom_goods", op: 0.56, x0: COL.x5 + COL.w5, y0: LF.Whl, x1: COL.x6, y1: LF.Fin, sym: "Y*_{i,t}", val: d.Ys, labelT: 0.50, steps: ["step3"] });
+
+  // 顶底极简回流丝带
+  const returnFlows = [
+    {
+      id: "H_RET",
+      dPath: buildSingleReturnArc(true, Y_SUM, COL.x6 + COL.w6, LH.Fin[0], LH.Fin[1], LH.cor[0], LH.cor[1], COL.x1, COL.x1 + COL.w1, LH.HH[0]),
+      labelX: 800, labelY: 0.5 * (LH.cor[0] + LH.cor[1]), sym: "CI_H", valStr: `${fmt(d.C)}+${fmt(d.I)}`,
+      steps: ["step1", "step3"]
+    },
+    {
+      id: "F_RET",
+      dPath: buildSingleReturnArc(false, Y_SUM, COL.x6 + COL.w6, LF.raw.Fin[0], LF.raw.Fin[1], LF.raw.cor[0], LF.raw.cor[1], COL.x1, COL.x1 + COL.w1, LF.raw.HH[0]),
+      labelX: 800, labelY: 0.5 * (LF.cor[0] + LF.cor[1]), sym: "CI_F", valStr: `${fmt(d.Cs)}+${fmt(d.Is)}`,
+      steps: ["step3"]
+    }
+  ];
+
+  // 16 个超大号字主体节点（22–24px，PPT 实测 13.5–14.5pt！）
+  const nodes = [
+    { id: "N_H_HH", x: COL.x1, w: COL.w1, y: LH.HH, color: THEME.nodeBase, steps: ["step1", "step2", "step3"], nameSvg: "本国家庭", subSvg: null, labelPos: "bottom-left" },
+    { id: "N_H_K", x: COL.x2, w: COL.w2, y: LH.K, color: THEME.nodeSoft, steps: ["step1"], nameSvg: `资本 ${mspan("K_t")}`, subSvg: null, labelPos: "top" },
+    { id: "N_H_N", x: COL.x2, w: COL.w2, y: LH.N, color: THEME.nodeSoft, steps: ["step1", "step2"], nameSvg: `劳动 ${mspan("N_t")}`, subSvg: null, labelPos: "top" },
+    { id: "N_H_D", x: COL.x2, w: COL.w2, y: LH.D, color: THEME.nodeData, steps: ["step1", "step2"], nameSvg: `原始数据 ${mspan("D_t")}`, subSvg: null, labelPos: "bottom" },
+    { id: "N_H_Brk", x: COL.x3, w: COL.w3, y: LH.Brk, color: THEME.nodeData, steps: ["step1", "step2"], nameSvg: "数据商", subSvg: null, labelPos: "bottom" },
+    { id: "N_H_Firm", x: COL.x4, w: COL.w4, y: LH.Firm, color: THEME.nodeFirm, steps: ["step1", "step2", "step3"], nameSvg: "中间品企业", subSvg: `${mspan("φ_t", " → ", 13)}${mspan("Φ_t", "", 13)}`, labelPos: "top" },
+    { id: "N_H_Whl", x: COL.x5, w: COL.w5, y: LH.Whl, color: THEME.nodeBase, steps: ["step1", "step3"], nameSvg: "批发商", subSvg: null, labelPos: "top" },
+    { id: "N_H_Fin", x: COL.x6, w: COL.w6, y: LH.Fin, color: THEME.nodeBase, steps: ["step1", "step3"], nameSvg: `整合商 ${mspan("Y_t")}`, subSvg: null, labelPos: "bottom" },
+
+    { id: "N_F_HH", x: COL.x1, w: COL.w1, y: LF.HH, color: THEME.nodeBase, steps: ["step2", "step3"], nameSvg: "外国家庭", subSvg: null, labelPos: "top-left" },
+    { id: "N_F_K", x: COL.x2, w: COL.w2, y: LF.K, color: THEME.nodeSoft, steps: [], nameSvg: `资本 ${mspan("K*_t")}`, subSvg: null, labelPos: "bottom" },
+    { id: "N_F_N", x: COL.x2, w: COL.w2, y: LF.N, color: THEME.nodeSoft, steps: ["step2"], nameSvg: `劳动 ${mspan("N*_t")}`, subSvg: null, labelPos: "bottom" },
+    { id: "N_F_D", x: COL.x2, w: COL.w2, y: LF.D, color: THEME.nodeData, steps: ["step2"], nameSvg: `原始数据 ${mspan("D*_t")}`, subSvg: null, labelPos: "top" },
+    { id: "N_F_Brk", x: COL.x3, w: COL.w3, y: LF.Brk, color: THEME.nodeData, steps: ["step2"], nameSvg: "数据商*", subSvg: null, labelPos: "top" },
+    { id: "N_F_Firm", x: COL.x4, w: COL.w4, y: LF.Firm, color: THEME.nodeFirm, steps: ["step2", "step3"], nameSvg: "中间品企业*", subSvg: `${mspan("φ*_t", " → ", 13)}${mspan("Φ*_t", "", 13)}`, labelPos: "bottom" },
+    { id: "N_F_Whl", x: COL.x5, w: COL.w5, y: LF.Whl, color: THEME.nodeBase, steps: ["step3"], nameSvg: "批发商*", subSvg: null, labelPos: "bottom" },
+    { id: "N_F_Fin", x: COL.x6, w: COL.w6, y: LF.Fin, color: THEME.nodeBase, steps: ["step3"], nameSvg: `整合商 ${mspan("Y*_t")}`, subSvg: null, labelPos: "top" }
+  ];
+
+  const focusAlpha = stepsList => (state.focus === "all" || (stepsList && stepsList.includes(state.focus))) ? 1.0 : 0.11;
+
+  // ===========================================================================
+  // 4. 组装 16:9 教室大字版 SVG（含同屏底栏核心方程）
+  // ===========================================================================
+  let html = `
+  <defs>
+    <linearGradient id="g_dom" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="g_dom_goods" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="g_dom_to_data" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <linearGradient id="g_data_raw" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5eead4"/><stop offset="100%" stop-color="#14b8a6"/>
+    </linearGradient>
+    <linearGradient id="g_data_dom" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14b8a6"/><stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="g_data_cross" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d9488"/><stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="g_data_cross_up" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="g_goods_cross" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ea580c"/><stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <linearGradient id="g_goods_cross_up" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#dc2626"/><stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="g_bond_cross" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#818cf8"/><stop offset="50%" stop-color="#6366f1"/><stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- 16:9 纯白底板 -->
+  <rect x="0" y="0" width="1600" height="900" fill="#ffffff"/>
+
+  <!-- 上下双国极轻底板 -->
+  <rect x="14" y="10" width="1572" height="${(Y_MID - 18).toFixed(1)}" rx="14" fill="#f8fafc" fill-opacity="0.65"/>
+  <rect x="14" y="${(Y_MID + 8).toFixed(1)}" width="1572" height="${(Y_MID - 18).toFixed(1)}" rx="14" fill="#f8fafc" fill-opacity="0.65"/>
+
+  <!-- 中央国界细虚线 -->
+  <line x1="22" y1="${Y_MID}" x2="1578" y2="${Y_MID}" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="9 6"/>
+
+  <!-- 国家分区大字角标（x = 22..130，物理隔离） -->
+  <g transform="translate(22, 22)">
+    <rect x="0" y="0" width="108" height="62" rx="10" fill="#0f172a"/>
+    <text x="54" y="29" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="700">本国 H</text>
+    <text x="54" y="51" text-anchor="middle" fill="#cbd5e1" font-size="17" font-weight="600">&xi; = ${sc.xi_H.toFixed(1)}</text>
+  </g>
+  <g transform="translate(22, ${(Y_SUM - 22 - 62).toFixed(1)})" opacity="${state.focus === 'step1' ? 0.14 : 1}">
+    <rect x="0" y="0" width="108" height="62" rx="10" fill="#334155"/>
+    <text x="54" y="29" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="700">外国 F</text>
+    <text x="54" y="51" text-anchor="middle" fill="#cbd5e1" font-size="17" font-weight="600">&xi;* = ${sc.xi_F.toFixed(1)}</text>
+  </g>
+
+  <!-- 右侧中线精简大字图例（19px ≈ PPT 11.5pt，3 个短词零拥挤） -->
+  <g transform="translate(1206, ${(Y_MID - 21).toFixed(1)})" font-size="18.5" font-weight="700" opacity="${state.focus === 'all' ? 1 : 0.35}">
+    <rect x="0" y="0" width="370" height="42" rx="21" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="18" y="13" width="20" height="15" rx="3" fill="#cbd5e1"/>
+    <text x="45" y="27" fill="#475569">国内</text>
+    <rect x="108" y="13" width="20" height="15" rx="3" fill="#059669"/>
+    <text x="135" y="27" fill="#065f46">数据流</text>
+    <rect x="218" y="13" width="20" height="15" rx="3" fill="#ea580c"/>
+    <text x="245" y="27" fill="#9a3412">商品贸易</text>
+  </g>
+  `;
+
+  // ---- 债券自回路与跨国资产通道 ----
+  const hhHMid = 0.5 * (LH.HH[0] + LH.HH[1]);
+  const hhFMid = 0.5 * (LF.HH[0] + LF.HH[1]);
+  const opBondH = focusAlpha(["step1"]);
+  const opBondF = focusAlpha([]);
+  const opBondCross = focusAlpha(["step3"]);
+
+  html += `
+  <path class="ribbon-el" data-flow="BOND_DOM_H" d="${selfBondLoopPath(COL.x1, hhHMid)}" fill="#cbd5e1" fill-opacity="0.65" opacity="${opBondH}"/>
+  <text class="lbl-el halo-txt-soft" x="62" y="${(hhHMid + 7).toFixed(1)}" fill="#475569" font-family="Times New Roman, Georgia, serif" font-style="italic" font-size="21" font-weight="700" opacity="${opBondH}">B<tspan dy="4.5" font-size="14.5" font-style="normal">H,t</tspan></text>
+
+  <path class="ribbon-el" data-flow="BOND_DOM_F" d="${selfBondLoopPath(COL.x1, hhFMid)}" fill="#cbd5e1" fill-opacity="0.65" opacity="${opBondF}"/>
+  <text class="lbl-el halo-txt-soft" x="60" y="${(hhFMid + 7).toFixed(1)}" fill="#475569" font-family="Times New Roman, Georgia, serif" font-style="italic" font-size="21" font-weight="700" opacity="${opBondF}">B<tspan dy="-6.5" font-size="14.5" font-style="normal">*</tspan><tspan dx="-6.5" dy="11" font-size="14.5" font-style="normal">F,t</tspan></text>
+
+  <rect class="ribbon-el" data-flow="BOND_CROSS" x="${COL.x1 + 5}" y="${LH.HH[1]}" width="12" height="${LF.HH[0] - LH.HH[1]}" fill="url(#g_bond_cross)" fill-opacity="0.54" opacity="${opBondCross}"/>
+  `;
+
+  // ---- 顶底回流带 ----
+  for (const rf of returnFlows) {
+    const a = focusAlpha(rf.steps);
+    html += `<path class="ribbon-el" data-flow="${rf.id}" d="${rf.dPath}" fill="#cbd5e1" fill-opacity="0.52" opacity="${a}"/>`;
+    for (const cx of [470, 1135]) {
+      html += `<polygon points="${cx-8},${rf.labelY.toFixed(1)} ${cx+5},${(rf.labelY-5.2).toFixed(1)} ${cx+2},${rf.labelY.toFixed(1)} ${cx+5},${(rf.labelY+5.2).toFixed(1)}" fill="#64748b" fill-opacity="0.72" opacity="${a}" pointer-events="none"/>`;
+    }
+  }
+
+  // ---- 桑基流带分层绘制 ----
+  const layerOrder = f => f.isCross ? 3 : (f.grad.includes("data") ? 2 : 1);
+  const sortedFlows = [...flows].sort((a, b) => layerOrder(a) - layerOrder(b));
+  for (const f of sortedFlows) {
+    const a = focusAlpha(f.steps);
+    const pathD = sankeyRibbonPath(f.x0, f.y0[0], f.y0[1], f.x1, f.y1[0], f.y1[1]);
+    html += `<path class="ribbon-el" data-flow="${f.id}" d="${pathD}" fill="url(#${f.grad})" fill-opacity="${f.op}" opacity="${a}"/>`;
+  }
+
+  // ---- 16 根节点柱 ----
+  for (const nd of nodes) {
+    const a = focusAlpha(nd.steps);
+    html += `<rect class="node-el" data-node="${nd.id}" x="${nd.x}" y="${nd.y[0].toFixed(2)}" width="${nd.w}" height="${(nd.y[1] - nd.y[0]).toFixed(2)}" rx="2.5" fill="${nd.color}" opacity="${a}"/>`;
+  }
+
+  // ---- 前景大字标签层 ----
+  // 1) 国内流带：23px 大号无框白光晕斜体符号
+  for (const f of flows) {
+    if (!f.sym || f.isCross) continue;
+    const a = focusAlpha(f.steps);
+    const y0m = 0.5 * (f.y0[0] + f.y0[1]);
+    const y1m = 0.5 * (f.y1[0] + f.y1[1]);
+    const pt = evalBezierMid(f.x0, y0m, f.x1, y1m, f.labelT);
+    const txtColor = f.grad.includes("data") ? "#065f46" : "#1e293b";
+    const valPart = state.showValues ? `<tspan dy="-4.5" font-family="Consolas, monospace" font-size="16" font-style="normal" font-weight="700" fill="#475569">=${fmt(f.val,2)}</tspan>` : "";
+    html += `
+    <text class="lbl-el halo-txt" data-flow="${f.id}" x="${pt.x.toFixed(1)}" y="${(pt.y + 6.5).toFixed(1)}" text-anchor="middle" fill="${txtColor}" font-size="23" font-weight="700" opacity="${a}">
+      <tspan font-family="Times New Roman, Georgia, serif" font-style="italic">${renderSym(f.sym, 15.5)}</tspan>${valPart}
+    </text>`;
+  }
+
+  // 2) 顶底回流走廊大字标签（21px）
+  for (const rf of returnFlows) {
+    const a = focusAlpha(rf.steps);
+    const valTail = state.showValues ? ` (${rf.valStr})` : "";
+    html += `
+    <text class="lbl-el halo-txt" data-flow="${rf.id}" x="${rf.labelX}" y="${(rf.labelY + 6).toFixed(1)}" text-anchor="middle" fill="#1e293b" font-size="21" font-weight="700" opacity="${a}">
+      <tspan font-size="19" fill="#334155">消费与投资回流：</tspan><tspan font-family="Times New Roman, Georgia, serif" font-style="italic">${renderSym(rf.sym, 14.5)}</tspan>${valTail ? `<tspan dy="-4.5" font-family="Consolas, monospace" font-size="16" fill="#475569">${valTail}</tspan>` : ""}
+    </text>`;
+  }
+
+  // 3) 4 条跨国主角大号胶囊（25px ≈ PPT 15pt！）
+  for (const f of flows) {
+    if (!f.isCross) continue;
+    const a = focusAlpha(f.steps);
+    const y0m = 0.5 * (f.y0[0] + f.y0[1]);
+    const y1m = 0.5 * (f.y1[0] + f.y1[1]);
+    const pt = evalBezierMid(f.x0, y0m, f.x1, y1m, f.labelT);
+    const isData = f.crossType === "data";
+    const borderCol = isData ? "#059669" : "#ea580c";
+    const textCol = isData ? "#064e3b" : "#9a3412";
+    const pillW = state.showValues ? (isData ? 132 : 146) : (isData ? 74 : 88);
+    const pillH = 34;
+    const valPart = state.showValues ? `<tspan dy="-4.5" font-family="Consolas, monospace" font-size="16.5" font-style="normal" font-weight="700" fill="#334155">=${fmt(f.val,2)}</tspan>` : "";
+    html += `
+    <g class="lbl-el" data-flow="${f.id}" transform="translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})" opacity="${a}">
+      <rect x="${(-pillW/2).toFixed(1)}" y="${(-pillH/2).toFixed(1)}" width="${pillW}" height="${pillH}" rx="17" fill="#ffffff" stroke="${borderCol}" stroke-width="2" filter="url(#cardShadow)"/>
+      <text x="0" y="7" text-anchor="middle" fill="${textCol}" font-size="25" font-weight="700">
+        <tspan font-family="Times New Roman, Georgia, serif" font-style="italic">${renderSym(f.sym, 16.5)}</tspan>${valPart}
+      </text>
+    </g>`;
+  }
+
+  // 4) 中央国界大字路牌（风险分担 + 精简壁垒标）
+  html += `
+  <g class="lbl-el" data-flow="BOND_CROSS" transform="translate(${COL.x1 + 11}, ${Y_MID})" opacity="${opBondCross}">
+    <rect x="-78" y="-27" width="156" height="54" rx="11" fill="#ffffff" stroke="#818cf8" stroke-width="1.6" filter="url(#cardShadow)"/>
+    <text x="0" y="-3" text-anchor="middle" fill="#312e81" font-family="Times New Roman, Georgia, serif" font-style="italic" font-size="20.5" font-weight="700">B<tspan dy="4" font-size="14" font-style="normal">F,t</tspan><tspan dy="-4" font-style="normal"> &harr; </tspan>B<tspan dy="-6" font-size="14" font-style="normal">*</tspan><tspan dx="-6" dy="10" font-size="14" font-style="normal">H,t</tspan></text>
+    <text x="0" y="19" text-anchor="middle" fill="#4338ca" font-size="16.5" font-weight="700">跨国风险分担</text>
+  </g>
+  <rect x="338" y="${(Y_MID - 15).toFixed(1)}" width="128" height="30" rx="15" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="402" y="${(Y_MID + 6).toFixed(1)}" text-anchor="middle" fill="#64748b" font-size="17.5" font-weight="700">国界分界线</text>
+  `;
+
+  if (state.showBarriers) {
+    const opBData = focusAlpha(["step2"]);
+    const opBGoods = focusAlpha(["step3"]);
+    html += `
+    <g class="lbl-el" transform="translate(787, ${Y_MID})" opacity="${d.phiHs > 0 || d.phiF > 0 ? opBData : 0.45}">
+      <rect x="-86" y="-17.5" width="172" height="35" rx="17.5" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+      <text x="0" y="6.5" text-anchor="middle" fill="#065f46" font-size="19.5" font-weight="700">壁垒 <tspan font-family="Times New Roman, Georgia, serif" font-style="italic">d<tspan dy="4" font-size="14" font-style="normal">D</tspan><tspan dy="-4" font-style="normal">, </tspan>d<tspan dy="-6" font-size="14" font-style="normal">*</tspan><tspan dx="-6" dy="10" font-size="14" font-style="normal">D</tspan></tspan></text>
+    </g>
+    <g class="lbl-el" transform="translate(1058, ${Y_MID})" opacity="${opBGoods}">
+      <rect x="-86" y="-17.5" width="172" height="35" rx="17.5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+      <text x="0" y="6.5" text-anchor="middle" fill="#9a3412" font-size="19.5" font-weight="700">壁垒 <tspan font-family="Times New Roman, Georgia, serif" font-style="italic">d<tspan dy="4" font-size="14" font-style="normal">P</tspan><tspan dy="-4" font-style="normal">, </tspan>d<tspan dy="-6" font-size="14" font-style="normal">*</tspan><tspan dx="-6" dy="10" font-size="14" font-style="normal">P</tspan></tspan></text>
+    </g>`;
+  }
+
+  // 5) 节点柱超大号主体名称（22.5px ≈ PPT 13.5–14.5pt，一两米外清晰锐利）
+  for (const nd of nodes) {
+    const a = focusAlpha(nd.steps);
+    const cx = nd.x + nd.w * 0.5;
+    const colMain = nd.color === THEME.nodeData ? "#065f46" : "#0f172a";
+    if (nd.labelPos === "top") {
+      const yMain = nd.subSvg ? nd.y[0] - 32 : nd.y[0] - 11;
+      html += `
+      <g class="lbl-el" opacity="${a}" pointer-events="none">
+        <text class="halo-txt" x="${cx}" y="${yMain.toFixed(1)}" text-anchor="middle" fill="${colMain}" font-size="22.5" font-weight="700">${nd.nameSvg}</text>
+        ${nd.subSvg ? `<text class="halo-txt-soft" x="${cx}" y="${(nd.y[0] - 9).toFixed(1)}" text-anchor="middle" fill="#334155" font-size="18.5" font-weight="700">${nd.subSvg}</text>` : ""}
+      </g>`;
+    } else if (nd.labelPos === "bottom") {
+      html += `
+      <g class="lbl-el" opacity="${a}" pointer-events="none">
+        <text class="halo-txt" x="${cx}" y="${(nd.y[1] + 27).toFixed(1)}" text-anchor="middle" fill="${colMain}" font-size="22.5" font-weight="700">${nd.nameSvg}</text>
+        ${nd.subSvg ? `<text class="halo-txt-soft" x="${cx}" y="${(nd.y[1] + 51).toFixed(1)}" text-anchor="middle" fill="#334155" font-size="18.5" font-weight="700">${nd.subSvg}</text>` : ""}
+      </g>`;
+    } else if (nd.labelPos === "bottom-left") {
+      html += `<text class="lbl-el halo-txt" x="${nd.x - 10}" y="${(nd.y[1] + 2).toFixed(1)}" text-anchor="end" fill="${colMain}" font-size="23" font-weight="700" opacity="${a}">${nd.nameSvg}</text>`;
+    } else if (nd.labelPos === "top-left") {
+      html += `<text class="lbl-el halo-txt" x="${nd.x - 10}" y="${(nd.y[0] + 19).toFixed(1)}" text-anchor="end" fill="${colMain}" font-size="23" font-weight="700" opacity="${a}">${nd.nameSvg}</text>`;
+    }
+  }
+
+  // 6) 画布底栏同屏核心方程条（全采用先下标后上标零负 dx 排版，100% 杜绝任何公式字符重叠）
+  if (hasEq) {
+    const sub = s => `<tspan dy="4.5" font-size="14.5" font-style="normal">${s}</tspan><tspan dy="-4.5"> </tspan>`;
+    const sup = s => `<tspan dy="-6.5" font-size="14.5" font-style="normal">${s}</tspan><tspan dy="6.5"> </tspan>`;
+    const subSup = (a, b) => `<tspan dy="4.5" font-size="14.5" font-style="normal">${a}</tspan><tspan dy="-11" font-size="14.5" font-style="normal">${b}</tspan><tspan dy="6.5"> </tspan>`;
+    const it = s => `<tspan font-family="Times New Roman, Georgia, serif" font-style="italic">${s}</tspan>`;
+    const sep = `<tspan fill="#94a3b8">  |  </tspan>`;
+
+    const eqMap = {
+      all: {
+        tag: "核心方程",
+        tagBg: "#0f172a",
+        eqSvg: `生产：${it(`Y${sub("H,i,t")}+ Y${subSup("H,i,t","*")}= A${sub("t")}(&Phi;${subSup("i,t","&xi;")}k${sub("i,t")})${sup("&alpha;")}n${subSup("i,t","1&minus;&alpha;")}`)}${sep}数据积累：${it(`&Phi;${sub("i,t+1")}= (1&minus;&delta;${sub("&Phi;")})&Phi;${sub("i,t")}+ &phi;${sub("t")}`)}${sep}出清：${it(`Y${sub("t")}= C${sub("t")}+ I${sub("t")}`)}`
+      },
+      step1: {
+        tag: "本国闭环",
+        tagBg: "#1e3a8a",
+        eqSvg: `劳动出清：${it(`N${sub("t")}= n${sub("t")}+ l${sub("H,t")}+ l${subSup("H,t","*")}`)}${sep}资本积累：${it(`K${sub("t+1")}= (1&minus;&delta;${sub("K")})K${sub("t")}+ I${sub("t")}`)}${sep}最终品：${it(`Y${sub("t")}= C${sub("t")}+ I${sub("t")}`)}`
+      },
+      step2: {
+        tag: "跨境数据",
+        tagBg: "#059669",
+        eqSvg: `非竞争加工：${it(`&phi;${sub("H,t")}= B D${subSup("t","&gamma;")}l${subSup("H,t","1&minus;&gamma;")},  &phi;${subSup("H,t","*")}= B D${subSup("t","&gamma;")}(l${subSup("H,t","*")})${sup("1&minus;&gamma;")}`)}${sep}进口有效价：${it(`d${subSup("D","*")}f${sub("t")}P${sub("&phi;,F,t")}`)}`
+      },
+      step3: {
+        tag: "商品与资产",
+        tagBg: "#ea580c",
+        eqSvg: `批发组装：${it(`Y${sub("i,t")}= [ Y${subSup("H,i,t","(m&minus;1)/m")}+ Y${subSup("F,i,t","(m&minus;1)/m")}]${sup("m/(m&minus;1)")}`)}${sep}跨国风险分担：${it(`(C${subSup("t","*")}/ C${sub("t")})${sup("&minus;&sigma;")}= P${subSup("t","*")}`)}`
+      }
+    };
+    const curEq = eqMap[state.focus];
+    html += `
+    <g transform="translate(14, 834)">
+      <rect x="0" y="0" width="1572" height="58" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.3"/>
+      <rect x="10" y="10" width="124" height="38" rx="8" fill="${curEq.tagBg}"/>
+      <text x="72" y="35.5" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="700">${curEq.tag}</text>
+      <text x="152" y="36.5" fill="#0f172a" font-size="21" font-weight="600">${curEq.eqSvg}</text>
+    </g>`;
+  }
+
+  svg.innerHTML = html;
+  renderTable(d);
+}
+
+function renderTable(d) {
+  const rows = [
+    ["总劳动 / 生产劳动", "N<sub>t</sub> / n<sub>t</sub>", `${fmt(d.N,3)} / ${fmt(d.n,3)}`, "N<sub>t</sub><sup>*</sup> / n<sub>t</sub><sup>*</sup>", `${fmt(d.Ns,3)} / ${fmt(d.ns,3)}`, "WP p. 13"],
+    ["清洗劳动 (内销 / 出口)", "l<sub>H,t</sub> / l<sub>H,t</sub><sup>*</sup>", `${fmt(d.lH,3)} / ${fmt(d.lHs,3)}`, "l<sub>F,t</sub><sup>*</sup> / l<sub>F,t</sub>", `${fmt(d.lFs,3)} / ${fmt(d.lF,3)}`, "WP 式 (10)–(11)"],
+    ["原始数据供给", "D<sub>t</sub>", fmt(d.D, 4), "D<sub>t</sub><sup>*</sup>", fmt(d.Ds, 4), "WP 式 (1)"],
+    ["境内工作数据流", "&phi;<sub>H,t</sub>", fmt(d.phiH, 4), "&phi;<sub>F,t</sub><sup>*</sup>", fmt(d.phiFs, 4), "WP 式 (10)"],
+    ["跨境出口工作数据", "&phi;<sub>H,t</sub><sup>*</sup> (H&rarr;F)", fmt(d.phiHs, 4), "&phi;<sub>F,t</sub> (F&rarr;H)", fmt(d.phiF, 4), "WP 式 (9), (11)"],
+    ["复合数据 / 数据存量", "&phi;<sub>t</sub> / &Phi;<sub>t</sub>", `${fmt(d.phi_tot,3)} / ${fmt(d.Phi,2)}`, "&phi;<sub>t</sub><sup>*</sup> / &Phi;<sub>t</sub><sup>*</sup>", `${fmt(d.phis_tot,3)} / ${fmt(d.Phis,2)}`, "WP 式 (8)–(9)"],
+    ["境内中间品流", "Y<sub>H,i,t</sub>", fmt(d.Y_H, 3), "Y<sub>F,i,t</sub><sup>*</sup>", fmt(d.Y_Fs, 3), "WP 式 (A.3)"],
+    ["跨境中间品贸易", "Y<sub>H,i,t</sub><sup>*</sup> (H&rarr;F)", fmt(d.Y_Hs, 3), "Y<sub>F,i,t</sub> (F&rarr;H)", fmt(d.Y_F, 3), "WP p. A-3"],
+    ["最终品 (消费 + 投资)", "Y<sub>t</sub> (C<sub>t</sub>+I<sub>t</sub>)", `${fmt(d.Y,2)} (${fmt(d.C,2)}+${fmt(d.I,2)})`, "Y<sub>t</sub><sup>*</sup> (C<sub>t</sub><sup>*</sup>+I<sub>t</sub><sup>*</sup>)", `${fmt(d.Ys,2)} (${fmt(d.Cs,2)}+${fmt(d.Is,2)})`, "WP p. 13"]
+  ];
+  document.getElementById("ssTableBody").innerHTML = rows.map(r => `
+    <tr>
+      <td><strong>${r[0]}</strong></td>
+      <td class="math-it">${r[1]}</td>
+      <td class="num">${r[2]}</td>
+      <td class="math-it">${r[3]}</td>
+      <td class="num">${r[4]}</td>
+      <td style="color:#64748b;font-size:11.8px;">${r[5]}</td>
+    </tr>`).join("");
+}
+
+// =============================================================================
+// 5. 交互绑定与导出
+// =============================================================================
+const params = new URLSearchParams(window.location.search);
+if (params.get("sc") && SCENARIOS[params.get("sc")]) {
+  state.scenario = params.get("sc");
+  document.querySelectorAll("#scenarioBtns .seg-btn").forEach(b => b.classList.toggle("active-blue", b.getAttribute("data-sc") === state.scenario));
+}
+if (params.get("focus") && ["all", "step1", "step2", "step3"].includes(params.get("focus"))) {
+  state.focus = params.get("focus");
+  document.querySelectorAll("#focusBtns .seg-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-focus") === state.focus));
+}
+
+document.querySelectorAll("#focusBtns .seg-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#focusBtns .seg-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.focus = btn.getAttribute("data-focus");
+    renderDiagram();
+  });
+});
+document.querySelectorAll("#scenarioBtns .seg-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#scenarioBtns .seg-btn").forEach(b => b.classList.remove("active-blue"));
+    btn.classList.add("active-blue");
+    state.scenario = btn.getAttribute("data-sc");
+    renderDiagram();
+  });
+});
+document.querySelectorAll("#scaleBtns .seg-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#scaleBtns .seg-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.scaleMode = btn.getAttribute("data-scale");
+    renderDiagram();
+  });
+});
+document.getElementById("btnToggleEqBar").addEventListener("click", function() {
+  state.showEqBar = !state.showEqBar;
+  this.classList.toggle("active-green", state.showEqBar);
+  this.textContent = `画布内嵌方程栏：${state.showEqBar ? "开启" : "隐藏"}`;
+  renderDiagram();
+});
+document.getElementById("btnToggleBarrier").addEventListener("click", function() {
+  state.showBarriers = !state.showBarriers;
+  this.classList.toggle("active-green", state.showBarriers);
+  this.textContent = `政策壁垒标：${state.showBarriers ? "开启" : "隐藏"}`;
+  renderDiagram();
+});
+document.getElementById("btnToggleVal").addEventListener("click", function() {
+  state.showValues = !state.showValues;
+  this.classList.toggle("active-green", state.showValues);
+  this.textContent = `流带数值：${state.showValues ? "开启" : "关闭"}`;
+  renderDiagram();
+});
+
+document.getElementById("btnDownloadSvg").addEventListener("click", () => {
+  const svgEl = document.getElementById("sankeySvg");
+  const src = '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(svgEl);
+  const blob = new Blob([src], { type: "image/svg+xml;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `CCWZ_PPT大字版_${state.scenario}_${state.focus}.svg`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+document.getElementById("btnDownloadPng").addEventListener("click", () => {
+  const svgEl = document.getElementById("sankeySvg");
+  const src = new XMLSerializer().serializeToString(svgEl);
+  const img = new Image();
+  const blob = new Blob([src], { type: "image/svg+xml;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  img.onload = () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 3200;
+    canvas.height = 1800;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    URL.revokeObjectURL(url);
+    const a = document.createElement("a");
+    a.download = `CCWZ_PPT大字版_${state.scenario}_${state.focus}_16x9.png`;
+    a.href = canvas.toDataURL("image/png");
+    a.click();
+  };
+  img.src = url;
+});
+
+renderDiagram();
+</script>
+</body>
+</html>
