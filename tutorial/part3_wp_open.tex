@@ -1,0 +1,807 @@
+% ==============================================================================
+% 下篇模块二：NBER WP 31416（2025 年 3 月修订版）开放经济、严格嵌套 CES 与五种制度切换
+% 文件：tutorial/part3_wp_open.tex
+% ==============================================================================
+
+\section{两国开放经济：四方向符号、跨国风险分担与数据合成极限}\label{sec:wp-open}
+
+将封闭基准拓展到包含本国（$H$）与外国（$F$）的两国开放经济，是 NBER WP 31416 第 2.2 节与附录 A.2 的核心。相比封闭经济，开放模型新增三个机制：（1）新增\textbf{批发商（wholesale producers）}，把本国与外国生产的同品种中间品合成为国内消费的品种复合品；（2）中间品企业通过 CES 技术合成\textbf{本国与外国两个来源的工作数据}；（3）各国数据商利用\textbf{同一批本国原始数据}，投入两份不同的清洗劳动，分别加工供国内使用与出口外国的工作数据。
+
+本章先确立清晰无歧义的四方向符号矩阵，再逐行推导开放家庭的跨国风险分担条件，继而完成跨国工作数据 CES 的成本最小化、三大极限与禁流归一化差异证明。两层商品 CES 加成对比以及开放企业、跨国数据商与外国对称方程组将在第~\ref{sec:open-nested-ces}~章紧接展开。
+
+\subsection{四方向下标与星号约定}
+
+原论文采用一套高度紧凑的二维标记法，初学者若不先画成矩阵，容易混淆“谁生产”与“谁使用”：
+\begin{itemize}
+  \item \textbf{下标 $H$ 与 $F$}：标明商品或工作数据的\textbf{生成地（来源国）}；
+  \item \textbf{有无上标星号 $*$ }：标明该商品或工作数据的\textbf{使用地（目的地）}——无星号表示在本国（$H$）使用，带星号表示在外国（$F$）使用。
+\end{itemize}
+例如，$\varphi_{H,t}^*$ 含义为“本国数据商加工生成、但出口到外国供外国企业使用的工作数据”，对应的清洗劳动记作 $l_{H,t}^*$，雇佣者仍是本国数据商、工资仍由本国劳动市场决定；反之，$\varphi_{F,t}$ 含义为“外国数据商加工生成、进口到本国供本国企业使用的工作数据”，对应的清洗劳动记作 $l_{F,t}$，雇佣者是外国数据商。表~\ref{tab:open-four-flows} 与图~\ref{fig:open-four-flows} 将商品四流与工作数据四流完整并列呈现。
+
+\begin{table}[H]
+\centering
+\caption{两国开放经济四方向流动矩阵（生成地 $H/F$ × 使用地无 $*$/带 $*$）}
+\label{tab:open-four-flows}
+\begin{tabularx}{\textwidth}{P{2.4cm} P{3.3cm} P{3.3cm} L}
+\toprule
+\theadrow \textbf{流动方向} & \textbf{中间品商品流与价格} & \textbf{工作数据流与价格} & \textbf{跨境壁垒与支付口径说明} \\
+\midrule
+$H \to H$（本国自用） & $Y_{H,i,t}$，单价 $P_{H,i,t}$ & $\varphi_{H,t}$，单价 $P_{\varphi,H,t}$ & 境内交易，无跨境壁垒；由本国清洗劳动 $l_{H,t}$ 加工。 \\
+$F \to H$（本国进口） & $Y_{F,i,t}$，卖价 $P_{F,i,t}$ & $\varphi_{F,t}$，卖价 $P_{\varphi,F,t}$ & 本国买方实际支付商品价 $d_P P_{F,i,t}$、数据价 $d_D^* f_t P_{\varphi,F,t}$；数据由外国劳动 $l_{F,t}$ 加工。 \\
+$H \to F$（外国进口） & $Y_{H,i,t}^*$，卖价 $P_{H,i,t}^*$ & $\varphi_{H,t}^*$，卖价 $P_{\varphi,H,t}^*$ & 外国买方实际支付商品价 $d_P^* P_{H,i,t}^*$、数据价 $d_D f_t^* P_{\varphi,H,t}^*$；数据由本国劳动 $l_{H,t}^*$ 加工。 \\
+$F \to F$（外国自用） & $Y_{F,i,t}^*$，单价 $P_{F,i,t}^*$ & $\varphi_{F,t}^*$，单价 $P_{\varphi,F,t}^*$ & 外国境内交易，无跨境壁垒；由外国清洗劳动 $l_{F,t}^*$ 加工。 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={
+    rectangle, rounded corners=3pt, draw=nkpurple, fill=nkpurpleBg,
+    line width=0.7pt, text width=4.6cm, align=left, inner sep=7pt, font=\footnotesize
+  },
+  flowg/.style={-{Stealth[length=5.5pt]}, thick, color=acadblue},
+  flowd/.style={-{Stealth[length=5.5pt]}, thick, dashed, color=deepgreen}
+]
+\node[box] (H) {
+  \textbf{\color{nkpurple}本国（Home，无 $*$）}\\[3pt]
+  $\bullet$ 原始数据：$D_t$（非竞争复用）\\
+  $\bullet$ 数据商：$l_{H,t}\!\to\!\varphi_{H,t}$；$l_{H,t}^*\!\to\!\varphi_{H,t}^*$\\
+  $\bullet$ 企业合成：$\varphi_t = \mathcal{C}(\varphi_{H,t}, \varphi_{F,t})$\\
+  $\bullet$ 企业产出：$T_{H,i,t} = Y_{H,i,t} + Y_{H,i,t}^*$\\
+  $\bullet$ 批发合成：$Y_{i,t} = \mathcal{W}(Y_{H,i,t}, Y_{F,i,t})$
+};
+\node[box, right=4.4cm of H] (F) {
+  \textbf{\color{nkpurple}外国（Foreign，带 $*$）}\\[3pt]
+  $\bullet$ 原始数据：$D_t^*$（非竞争复用）\\
+  $\bullet$ 数据商：$l_{F,t}^*\!\to\!\varphi_{F,t}^*$；$l_{F,t}\!\to\!\varphi_{F,t}$\\
+  $\bullet$ 企业合成：$\varphi_t^* = \mathcal{C}^*(\varphi_{F,t}^*, \varphi_{H,t}^*)$\\
+  $\bullet$ 企业产出：$T_{F,i,t} = Y_{F,i,t}^* + Y_{F,i,t}$\\
+  $\bullet$ 批发合成：$Y_{i,t}^* = \mathcal{W}(Y_{F,i,t}^*, Y_{H,i,t}^*)$
+};
+\draw[flowg] ([yshift=1.15cm]H.east) -- node[above, font=\scriptsize, color=acadblue] {出口商品 $Y_{H,i,t}^*$（壁垒 $d_P^*$）} ([yshift=1.15cm]F.west);
+\draw[flowg] ([yshift=0.35cm]F.west) -- node[above, font=\scriptsize, color=acadblue] {进口商品 $Y_{F,i,t}$（壁垒 $d_P$）} ([yshift=0.35cm]H.east);
+\draw[flowd] ([yshift=-0.45cm]H.east) -- node[above, font=\scriptsize, color=deepgreen] {出口工作数据 $\varphi_{H,t}^*$（壁垒 $d_D f_t^*$）} ([yshift=-0.45cm]F.west);
+\draw[flowd] ([yshift=-1.25cm]F.west) -- node[above, font=\scriptsize, color=deepgreen] {进口工作数据 $\varphi_{F,t}$（壁垒 $d_D^* f_t$）} ([yshift=-1.25cm]H.east);
+\end{tikzpicture}
+\caption{两国开放经济中的商品四流（实线）与工作数据四流（虚线）}
+\label{fig:open-four-flows}
+\end{figure}
+
+\begin{pitfallbox}{壁垒星号的归属逻辑：商品进口壁垒 vs 数据出口壁垒}
+原文对两类跨境壁垒的星号规定遵循“谁制定政策、星号归谁”，阅读时须留意区分：
+\begin{itemize}
+  \item \textbf{商品进口壁垒（$d_P, d_P^*$）}：由进口国征收，故本国进口外国商品时面对的乘数是无星号的 $d_P$（本国制定），外国进口本国商品时面对的是带星号的 $d_P^*$（外国制定）。
+  \item \textbf{数据出口壁垒（$d_D, d_D^*$）}：由数据来源国（出口国）管控，故本国进口外国工作数据时面对的乘数是带星号的 $d_D^*$（外国决定允许多少数据出境，见原文 p.11 脚注 11），而外国进口本国工作数据时面对的是无星号的 $d_D$（本国设定）。
+\end{itemize}
+\end{pitfallbox}
+
+\subsection{开放家庭问题与完备市场风险分担条件}
+
+在完全开放经济中，两国均允许数据跨境出口，隐私指示变量 $\Ind_H = \Ind_F = 1$。本国最终品价格仍归一化为 $P_t = 1$，外国最终品价格以同一共同计价物计价，记作 $P_t^*$（即两国间的实际汇率：由于采用共同计价物、名义汇率为 $1$，$P_t^*$ 上升代表外国商品相对变贵、本国发生实际贬值）。本国代表性家庭的效用函数与式~\eqref{eq:wp-closed-hh-obj} 同形，仅将 $\Ind$ 置为 $1$：
+\begin{equation}
+  \max \quad U_0 = \E_0 \sum_{t=0}^{\infty} \beta^t \left(
+    \frac{C_t^{1-\sigma}}{1-\sigma}
+    - \Omega \frac{N_t^{1+\eta}}{1+\eta}
+    - \Pi (1 + b)\pi_t D_t^2
+  \right).
+  \label{eq:wp-open-hh-obj}
+\end{equation}
+家庭同时持有本国债券 $B_{H,t}$ 与外国债券 $B_{F,t}$，预算约束（原文 p.10）为：
+\begin{equation}
+  C_t + I_t + B_{H,t} + B_{F,t}
+  = w_t N_t + r_t K_t + R_{t-1} B_{H,t-1} + R_{t-1}^* B_{F,t-1} + P_{D,t} D_t + F_t,
+  \label{eq:wp-open-hh-bc}
+\end{equation}
+实物资本仍按 $K_{t+1} = (1-\delta_K)K_t + I_t$ 积累。
+\sourceref{NBER WP 31416，§2.2，p.10、p.13；附录 A.2，p.A-2。}
+
+\begin{stepbox}{步骤 1：开放家庭一阶条件与完备市场风险分担的严格推导}
+\textbf{第一步：本国开放家庭五条一阶条件。}
+完全仿照第~\ref{sec:wp-closed}~章步骤 1，把 $I_t = K_{t+1} - (1-\delta_K)K_t$ 代入预算~\eqref{eq:wp-open-hh-bc} 后求偏导（此时 $\lambda_t = C_t^{-\sigma}$）：
+\begin{align}
+  w_t &= \Omega C_t^\sigma N_t^\eta, \label{eq:wp-open-hh-w} \\
+  P_{D,t} &= 2\Pi(1+b)\pi_t D_t C_t^\sigma, \label{eq:wp-open-hh-pd} \\
+  1 &= R_t\,\E_t[M_{t,t+1}] = R_t^*\,\E_t[M_{t,t+1}], \label{eq:wp-open-hh-bonds} \\
+  1 &= \E_t\bigl[M_{t,t+1}(r_{t+1} + 1 - \delta_K)\bigr]. \label{eq:wp-open-hh-cap}
+\end{align}
+\stepnote{相比封闭经济，仅有两处变化：（1）式~\eqref{eq:wp-open-hh-pd} 中隐私边际成本因数据出口放大 $(1+b)$ 倍；（2）本国与外国无风险债券的组合选择导出无套利条件 $R_t = R_t^*$（二者均以共同计价物计价）。}
+
+\textbf{第二步：由完备状态证券市场导出跨国风险分担条件。}
+设两国在共同计价物下可交易覆盖全部未来自然状态 $s_{t+1}$ 的完整阿罗–德布鲁状态证券，价格为 $Q_t(s_{t+1})$。
+\begin{itemize}
+  \item \textbf{本国家庭}在 $t$ 期用 $Q_t(s_{t+1})$ 单位共同计价物购买 $1$ 单位状态证券，在状态 $s_{t+1}$ 发生时获得 $1$ 单位共同计价物（即 $1$ 单位本国消费品），其逐状态 Euler 方程为：
+  \[
+    Q_t(s_{t+1})\, C_t^{-\sigma}
+    = \beta\, \mathrm{Pr}(s_{t+1}\mid s^t)\, C_{t+1}(s_{t+1})^{-\sigma}.
+  \]
+  \item \textbf{外国家庭}的消费品单价为 $P_t^*$（共同计价物口径），故其预算约束中消费支出为 $P_t^* C_t^*$，消费一阶条件给出共同计价物的边际效用 $\lambda_t^* = (C_t^*)^{-\sigma}/P_t^*$。购买同一份状态证券的逐状态 Euler 方程为：
+  \[
+    Q_t(s_{t+1})\, \frac{(C_t^*)^{-\sigma}}{P_t^*}
+    = \beta\, \mathrm{Pr}(s_{t+1}\mid s^t)\, \frac{C_{t+1}^*(s_{t+1})^{-\sigma}}{P_{t+1}^*(s_{t+1})}.
+  \]
+\end{itemize}
+将两式相除，逐状态价格 $Q_t(s_{t+1})$ 与转移概率 $\beta\,\mathrm{Pr}(s_{t+1}\mid s^t)$ 全部消去：
+\[
+  \frac{(C_{t+1}^*)^{-\sigma} / P_{t+1}^*}{C_{t+1}^{-\sigma}}
+  = \frac{(C_t^*)^{-\sigma} / P_t^*}{C_t^{-\sigma}}
+  \qquad \forall t,\; \forall s_{t+1}.
+\]
+由此可见，两国共同计价物边际效用之比在所有时期与所有状态下保持为时间不变常数 $\vartheta \equiv \frac{\theta_H}{\theta_F} > 0$（等价于带固定 Pareto 权重 $\theta_H, \theta_F$ 的社会计划者风险分担条件 $\theta_H C_t^{-\sigma} = \theta_F (C_t^*)^{-\sigma}/P_t^*$）。整理即得一般形式的\textbf{跨国风险分担方程}：
+\begin{equation}
+  P_t^* = \frac{\theta_F}{\theta_H} \left(\frac{C_t^*}{C_t}\right)^{-\sigma}.
+  \label{eq:wp-open-risksharing-gen}
+\end{equation}
+当初始财富与权重对称归一化为 $\theta_F / \theta_H = 1$ 时，式~\eqref{eq:wp-open-risksharing-gen} 化为原论文 p.13 采用的形式：
+\begin{equation}
+  \frac{(C_t^*)^{-\sigma}}{C_t^{-\sigma}} = P_t^*.
+  \label{eq:wp-open-risksharing}
+\end{equation}
+\end{stepbox}
+
+\begin{pitfallbox}{仅写无风险债券能否推出逐状态风险分担式~\eqref{eq:wp-open-risksharing}？}
+从上述推导可以清楚看到：\textbf{仅凭预算约束~\eqref{eq:wp-open-hh-bc} 中写出的两种无风险债券 $B_{H,t}, B_{F,t}$，只能推出期望意义下的贴现因子相等} $\E_t[M_{t,t+1}] = \E_t[M_{t,t+1}^* P_t^*/P_{t+1}^*]$，而不能推出逐状态成立的式~\eqref{eq:wp-open-risksharing}。要使式~\eqref{eq:wp-open-risksharing} 严格成立，必须补充“存在完备跨国状态证券市场”的金融假设，且在两国初始不对称（如 $\xi \ne \xi^*$）的稳态比较中，权重比 $\theta_F/\theta_H$ 应当由跨期国际收支平衡内生确定，而不宜机械固定为 $1$。这一归一化对不对称稳态消费转移的影响，将在第~\ref{sec:audit-four}~章做定量检验。
+\end{pitfallbox}
+
+\subsection{跨国工作数据 CES 成本最小化与相对需求}
+
+在开放经济中，本国中间品生产商不再直接使用单一来源的工作数据，而是把本国工作数据 $\varphi_{H,t}$ 与进口外国工作数据 $\varphi_{F,t}$ 依 CES 技术合成当期数据投资流量 $\varphi_t$（原文式 (9)）：
+\begin{equation}
+  \varphi_t = \left[
+    \chi^{\frac{1}{\omega}}\, \varphi_{H,t}^{\frac{\omega-1}{\omega}}
+    + (1-\chi)^{\frac{1}{\omega}}\, \varphi_{F,t}^{\frac{\omega-1}{\omega}}
+  \right]^{\frac{\omega}{\omega-1}},
+  \qquad \chi\in(0,1),\quad \omega > 0,\quad \omega \ne 1.
+  \label{eq:wp-open-data-ces}
+\end{equation}
+本国企业购买国内工作数据的单价为 $p_{H,t} \equiv P_{\varphi,H,t}$，购买外国工作数据的含壁垒有效单价为 $p_{F,t} \equiv d_D^* f_t P_{\varphi,F,t}$，其中 $d_D^* \ge 1$ 为外国设定的数据出口壁垒乘数，$f_t$ 为遵循 AR(1) 过程的跨境数据成本冲击。
+\sourceref{NBER WP 31416，§2.2，p.11，式 (9)；附录 A.2，p.A-3，式 (A.4)。}
+
+\begin{stepbox}{步骤 2：推导数据来源条件需求、价格指数 $P_{\varphi,t}$ 与相对需求比}
+\textbf{第一步：构造静态成本最小化问题（原文式 (A.4)）。}
+给定目标合成数据流量 $\bar\varphi_t > 0$，企业选择 $(\varphi_{H,t}, \varphi_{F,t})$ 最小化采购总支出：
+\[
+  \min_{\varphi_{H,t}, \varphi_{F,t} \ge 0}\;
+  p_{H,t}\varphi_{H,t} + p_{F,t}\varphi_{F,t}
+  \qquad\text{s.t.}\qquad
+  \left[
+    \chi^{\frac{1}{\omega}}\, \varphi_{H,t}^{\frac{\omega-1}{\omega}}
+    + (1-\chi)^{\frac{1}{\omega}}\, \varphi_{F,t}^{\frac{\omega-1}{\omega}}
+  \right]^{\frac{\omega}{\omega-1}} \ge \bar\varphi_t.
+\]
+记 $s \equiv \frac{\omega-1}{\omega}$，$S_D \equiv \chi^{\frac{1}{\omega}}\varphi_{H,t}^{s} + (1-\chi)^{\frac{1}{\omega}}\varphi_{F,t}^{s}$，于是 $\varphi_t = S_D^{1/s}$ 且 $S_D^{\frac{1}{s}-1} = \varphi_t^{\frac{1}{\omega}}$。设约束乘子为 $P_{\varphi,t}$（即每单位合成工作数据的最小单位成本），构造拉格朗日函数：
+\[
+  \mathcal{L}_D = p_{H,t}\varphi_{H,t} + p_{F,t}\varphi_{F,t}
+  + P_{\varphi,t}\bigl(\bar\varphi_t - S_D^{1/s}\bigr).
+\]
+
+\textbf{第二步：分别对 $\varphi_{H,t}$ 与 $\varphi_{F,t}$ 求偏导。}
+利用 $\frac{1}{s}\cdot s = 1$ 与 $s-1 = -\frac{1}{\omega}$：
+\begin{align*}
+  \pdv{\mathcal{L}_D}{\varphi_{H,t}} = 0
+  &\;\Longrightarrow\;
+  p_{H,t} = P_{\varphi,t}\,\chi^{\frac{1}{\omega}} \varphi_t^{\frac{1}{\omega}} \varphi_{H,t}^{-\frac{1}{\omega}}, \\
+  \pdv{\mathcal{L}_D}{\varphi_{F,t}} = 0
+  &\;\Longrightarrow\;
+  p_{F,t} = P_{\varphi,t}\,(1-\chi)^{\frac{1}{\omega}} \varphi_t^{\frac{1}{\omega}} \varphi_{F,t}^{-\frac{1}{\omega}}.
+\end{align*}
+将两式先除以 $P_{\varphi,t}$，再两边同时取 $-\omega$ 次幂，即得本国企业对两国工作数据的条件需求函数：
+\begin{equation}
+  \varphi_{H,t} = \chi \left(\frac{P_{\varphi,H,t}}{P_{\varphi,t}}\right)^{-\omega} \varphi_t,
+  \qquad
+  \varphi_{F,t} = (1-\chi)\left(\frac{d_D^* f_t P_{\varphi,F,t}}{P_{\varphi,t}}\right)^{-\omega} \varphi_t.
+  \label{eq:wp-open-data-dem}
+\end{equation}
+
+\textbf{第三步：代回 CES 合成函数反解数据价格指数 $P_{\varphi,t}$。}
+将式~\eqref{eq:wp-open-data-dem} 代入 $\varphi_t^{s} = \chi^{\frac{1}{\omega}}\varphi_{H,t}^{s} + (1-\chi)^{\frac{1}{\omega}}\varphi_{F,t}^{s}$。注意权重总指数 $\frac{1}{\omega} + s = \frac{1}{\omega} + \frac{\omega-1}{\omega} = 1$，价格总指数 $-\omega\cdot s = 1-\omega$：
+\begin{align*}
+  \varphi_t^{s}
+  &= \chi^{\frac{1}{\omega}}\!\left[\chi\left(\frac{p_{H,t}}{P_{\varphi,t}}\right)^{-\omega}\varphi_t\right]^{s}
+     + (1-\chi)^{\frac{1}{\omega}}\!\left[(1-\chi)\left(\frac{p_{F,t}}{P_{\varphi,t}}\right)^{-\omega}\varphi_t\right]^{s} \\
+  &= \varphi_t^{s}\, P_{\varphi,t}^{\omega-1} \Bigl[\chi p_{H,t}^{1-\omega} + (1-\chi) p_{F,t}^{1-\omega}\Bigr].
+\end{align*}
+约去 $\varphi_t^{s} > 0$，解出 $P_{\varphi,t}$：
+\begin{equation}
+  P_{\varphi,t} = \left[
+    \chi P_{\varphi,H,t}^{1-\omega}
+    + (1-\chi)\bigl(d_D^* f_t P_{\varphi,F,t}\bigr)^{1-\omega}
+  \right]^{\frac{1}{1-\omega}}.
+  \label{eq:wp-open-data-pidx}
+\end{equation}
+\stepnote{成本核对：$p_{H,t}\varphi_{H,t} + p_{F,t}\varphi_{F,t} = P_{\varphi,t}^\omega \varphi_t[\chi p_{H,t}^{1-\omega}+(1-\chi)p_{F,t}^{1-\omega}] = P_{\varphi,t}^\omega \varphi_t P_{\varphi,t}^{1-\omega} = P_{\varphi,t}\varphi_t$，证实乘子 $P_{\varphi,t}$ 确为单位合成成本。}
+
+\textbf{第四步：两条件需求相除，消去 $P_{\varphi,t}$ 与 $\varphi_t$ 得相对需求比。}
+\begin{equation}
+  \frac{\varphi_{F,t}}{\varphi_{H,t}}
+  = \frac{1-\chi}{\chi}\left(\frac{p_{F,t}}{p_{H,t}}\right)^{-\omega}
+  = \frac{1-\chi}{\chi}\left(\frac{d_D^* f_t P_{\varphi,F,t}}{P_{\varphi,H,t}}\right)^{-\omega}.
+  \label{eq:wp-open-data-rel}
+\end{equation}
+\end{stepbox}
+
+\subsection{工作数据 CES 的三个严格极限与禁流归一化差异}
+
+原论文第 4 节在数值模拟中横跨 $\omega \in \{0.01, 0.5, 2, 5, 10\}$ 检验数据替代弹性对动态响应的影响。理解 $\omega$ 变化如何牵动数据配置，需要严格推导出 $\omega \to 1$、$\omega \to 0^+$、$\omega \to \infty$ 三个数学极限，并厘清“在 CES 中令进口为零”与“制度切换为禁流”之间的归一化差异。
+
+\begin{stepbox}{步骤 3：用洛必达法则与夹逼不等式推导数据 CES 的三大极限}
+为化简记号，令归一化投入 $u \equiv \frac{\varphi_H}{\chi} > 0$、$v \equiv \frac{\varphi_F}{1-\chi} > 0$，以及变换参数 $r \equiv \frac{\omega-1}{\omega} = 1 - \frac{1}{\omega}$。直接检查原式~\eqref{eq:wp-open-data-ces} 的内项：
+\[
+  \chi^{\frac{1}{\omega}} \varphi_H^{r}
+  = \chi^{1-r}\, (\chi u)^{r}
+  = \chi\, u^{r},
+  \qquad
+  (1-\chi)^{\frac{1}{\omega}} \varphi_F^{r}
+  = (1-\chi)\, v^{r}.
+\]
+因此原式~\eqref{eq:wp-open-data-ces} 可恒等改写为简洁的幂平均形式：
+\begin{equation}
+  \varphi = \bigl[\chi u^{r} + (1-\chi) v^{r}\bigr]^{\frac{1}{r}},
+  \qquad
+  \ln\varphi = \frac{\ln\bigl[\chi e^{r\ln u} + (1-\chi)e^{r\ln v}\bigr]}{r}.
+  \label{eq:wp-open-ces-powermean}
+\end{equation}
+
+\textbf{极限一：$\omega \to 1$（等价于 $r \to 0$）——带归一化常数的 Cobb–Douglas。}
+当 $r \to 0$ 时，式~\eqref{eq:wp-open-ces-powermean} 右端分子 $\ln[\chi\cdot 1 + (1-\chi)\cdot 1] = \ln 1 = 0$，分母 $r \to 0$，呈 $\frac{0}{0}$ 不定式。对分子、分母分别就 $r$ 求导并应用洛必达法则：
+\begin{align*}
+  \lim_{\omega\to 1}\ln\varphi
+  &= \lim_{r\to 0} \frac{\dv{}{r}\ln\bigl[\chi e^{r\ln u} + (1-\chi)e^{r\ln v}\bigr]}{\dv{r}{r}} \\
+  &= \lim_{r\to 0} \frac{\chi e^{r\ln u}\ln u + (1-\chi)e^{r\ln v}\ln v}{\chi e^{r\ln u} + (1-\chi)e^{r\ln v}} \\
+  &= \frac{\chi\ln u + (1-\chi)\ln v}{\chi + (1-\chi)}
+   = \chi\ln\!\left(\frac{\varphi_H}{\chi}\right) + (1-\chi)\ln\!\left(\frac{\varphi_F}{1-\chi}\right).
+\end{align*}
+两边取指数，得带归一化常数的 Cobb–Douglas 极限；同理对 $\ln P_\varphi = \frac{\ln[\chi p_H^{1-\omega}+(1-\chi)p_F^{1-\omega}]}{1-\omega}$ 令 $1-\omega \to 0$ 用洛必达法则求得对应价格指数：
+\begin{equation}
+  \lim_{\omega\to 1}\varphi
+  = \left(\frac{\varphi_H}{\chi}\right)^{\chi}
+    \left(\frac{\varphi_F}{1-\chi}\right)^{1-\chi},
+  \qquad
+  \lim_{\omega\to 1} P_\varphi = p_H^{\chi}\, p_F^{1-\chi}.
+  \label{eq:wp-open-ces-cd}
+\end{equation}
+\stepnote{注意常数因子 $\chi^{-\chi}(1-\chi)^{-(1-\chi)}$ 不可遗漏（当 $\chi=0.5$ 时该常数等于 $2$）：正是这一常数保证了当 $\varphi_H/\chi = \varphi_F/(1-\chi)$ 时，单价 $p_H=p_F=p$ 下的单位成本 $P_\varphi = p$ 保持连续。}
+
+\textbf{极限二：$\omega \to 0^+$（等价于 $r \to -\infty$）——完全互补 Leontief。}
+令 $m_0 \equiv \min\{u, v\} > 0$，记取得最小值的那一项的权重为 $a_0 \in \{\chi, 1-\chi\}$（故 $a_0 \in (0,1)$）。当 $r < 0$ 时，函数 $x \mapsto x^{r}$ 严格递减，故 $u^{r} \le m_0^{r}$ 且 $v^{r} \le m_0^{r}$，从而有双边不等式：
+\[
+  a_0\, m_0^{r} \;\le\; \chi u^{r} + (1-\chi)v^{r} \;\le\; \bigl[\chi + (1-\chi)\bigr] m_0^{r} = m_0^{r}.
+\]
+对三端同时取负幂次 $\frac{1}{r} < 0$（注意负幂次翻转不等号方向）：
+\[
+  m_0 \;\le\; \bigl[\chi u^{r} + (1-\chi)v^{r}\bigr]^{\frac{1}{r}} \;\le\; m_0\, a_0^{\frac{1}{r}}.
+\]
+当 $r \to -\infty$ 时，$\frac{1}{r} \to 0$，故 $a_0^{1/r} \to 1$。由夹逼定理立刻得 Leontief 极限与对应价格指数：
+\begin{equation}
+  \lim_{\omega\to 0^+}\varphi = \min\!\left\{\frac{\varphi_H}{\chi},\; \frac{\varphi_F}{1-\chi}\right\},
+  \qquad
+  \lim_{\omega\to 0^+} P_\varphi = \chi p_H + (1-\chi)p_F.
+  \label{eq:wp-open-ces-leontief}
+\end{equation}
+
+\textbf{极限三：$\omega \to \infty$（等价于 $r \to 1$）——线性完全替代。}
+$r \to 1$ 时式~\eqref{eq:wp-open-ces-powermean} 不存在任何不定式，直接代入 $r = 1$：
+\begin{equation}
+  \lim_{\omega\to\infty}\varphi = \chi u + (1-\chi)v = \varphi_H + \varphi_F,
+  \qquad
+  \lim_{\omega\to\infty} P_\varphi = \min\{p_H,\; p_F\}.
+  \label{eq:wp-open-ces-linear}
+\end{equation}
+\end{stepbox}
+
+\begin{pitfallbox}{禁流制度的归一化跳变：令 $\varphi_F = 0$ 为何不等于 $\varphi = \varphi_H$？}
+在原论文第 2.3 节“仅商品贸易”与“单向不允许本国进口数据”制度中，作者直接将合成方程~\eqref{eq:wp-open-data-ces} 改写为 $\varphi_t = \varphi_{H,t}$。然而，如果保留原 CES 函数~\eqref{eq:wp-open-data-ces} 仅令进口量 $\varphi_{F,t} \to 0^+$，结果与 $\varphi_t = \varphi_{H,t}$ 存在显著差异：
+\begin{itemize}
+  \item \textbf{当 $\omega > 1$（替代弹性较大，如基准 $\omega=5, \chi=0.5$）}：直接把 $\varphi_F = 0$ 代入式~\eqref{eq:wp-open-data-ces}：
+  \[
+    \varphi\big|_{\varphi_F=0}
+    = \left(\chi^{\frac{1}{\omega}}\varphi_H^{\frac{\omega-1}{\omega}}\right)^{\frac{\omega}{\omega-1}}
+    = \chi^{\frac{1}{\omega-1}}\,\varphi_H.
+  \]
+  代入基准 $\chi = 0.5, \omega = 5$，得系数 $0.5^{\frac{1}{4}} \approx 0.840896$，即 $\varphi|_{\varphi_F=0} \approx 0.841\,\varphi_H < \varphi_H$。换言之，按原 CES 仅停用外国数据会损失约 $15.9\%$ 的合成效率；而原论文在仅商品贸易基准中改为 $\varphi = \varphi_H$，等价于把本地权重 $\chi$ 瞬间从 $0.5$ 上调至 $1$。
+  \item \textbf{当 $0 < \omega \le 1$（互补或 Cobb–Douglas）}：$\varphi_F \to 0^+$ 时 $\varphi \to 0$，缺少外国数据会导致合成工作数据完全归零，经济无法在原 CES 函数下停用外国数据。
+\end{itemize}
+因此，从“仅商品贸易”切换到“双向数据开放”所产生的福利差，混合了\textbf{聚合技术归一化的离散切换}与\textbf{新增外国数据供给的真实收益}两股力量。
+\end{pitfallbox}
+
+% ==============================================================================
+\section{两层商品 CES 嵌套加成对比与开放企业/数据商系统}\label{sec:open-nested-ces}
+
+在开放经济中，每一种中间品既在本国制造、也在外国制造，再进入批发商和最终品两层 CES 聚合。原论文附录 A.2 写出的开放经济垄断竞争加成是固定常数 $\frac{m}{m-1}$，与封闭经济的 $\frac{\rho}{\rho-1}$ 明显不同。本章先逐行复原附录 A.2 的固定 $m$ 加成推导，紧接着在不做近似的前提下，手把手推出\textbf{严格嵌套 CES（Atkeson–Burstein）可变弹性与加成}，精确量化两者在基准校准下的落差；随后依托完备的商品需求与数据价格指数，完成开放中间品企业、跨国数据商与外国对称系统的全部推导。
+
+\subsection{两层商品 CES：原文附录 A.2 的固定 $m$ 加成推导}
+
+本国最终品生产商继续以式~\eqref{eq:wp-closed-final-ces} 将各品种批发品 $Y_{i,t}$ 合成为最终品 $Y_t$（品种间替代弹性为 $\rho$），故最终品侧的条件需求与价格指数仍为式~\eqref{eq:wp-closed-final-a1a2}：
+\begin{equation}
+  Y_{i,t} = P_{i,t}^{-\rho} Y_t,
+  \qquad
+  P_t = \left(\int_0^1 P_{i,t}^{1-\rho}\dd i\right)^{\frac{1}{1-\rho}} = 1.
+  \label{eq:wp-open-final-a1a2}
+\end{equation}
+在此之下，第 $i$ 品种的完全竞争\textbf{批发商（wholesale producer）}将本国生产的 $Y_{H,i,t}$ 与自外国进口的 $Y_{F,i,t}$ 依 CES 技术合成为品种批发品 $Y_{i,t}$（原文式 (6)）：
+\begin{equation}
+  Y_{i,t} = \left(
+    Y_{H,i,t}^{\frac{m-1}{m}} + Y_{F,i,t}^{\frac{m-1}{m}}
+  \right)^{\frac{m}{m-1}},
+  \qquad m > 1,
+  \label{eq:wp-open-ws-ces}
+\end{equation}
+其中 $m$ 为国内与进口中间品之间的替代弹性。本国批发商支付的国内价格为 $P_{H,i,t}$，支付的含壁垒进口价格为 $d_P P_{F,i,t}$。
+\sourceref{NBER WP 31416，§2.2，p.10，式 (6)；附录 A.2，p.A-2–p.A-3，式 (A.3)。}
+
+\begin{stepbox}{步骤 1：批发商条件需求、价格指数与附录固定 $m$ 加成推导}
+\textbf{第一步：求解批发商利润最大化（先保留品种价格 $P_{i,t}$）。}
+第 $i$ 品种批发商的利润函数为：
+\[
+  \max_{Y_{H,i,t}, Y_{F,i,t} \ge 0}\;
+  P_{i,t}\left(Y_{H,i,t}^{\frac{m-1}{m}} + Y_{F,i,t}^{\frac{m-1}{m}}\right)^{\frac{m}{m-1}}
+  - P_{H,i,t} Y_{H,i,t} - d_P P_{F,i,t} Y_{F,i,t}.
+\]
+沿用前章 CES 求导技巧（令 $S_{W,i} \equiv Y_{H,i,t}^{\frac{m-1}{m}} + Y_{F,i,t}^{\frac{m-1}{m}}$，故 $S_{W,i}^{\frac{1}{m-1}} = Y_{i,t}^{\frac{1}{m}}$），分别对 $Y_{H,i,t}$ 与 $Y_{F,i,t}$ 求偏导：
+\[
+  P_{i,t} Y_{i,t}^{\frac{1}{m}} Y_{H,i,t}^{-\frac{1}{m}} = P_{H,i,t},
+  \qquad
+  P_{i,t} Y_{i,t}^{\frac{1}{m}} Y_{F,i,t}^{-\frac{1}{m}} = d_P P_{F,i,t}.
+\]
+两边取 $-m$ 次幂，得到保留 $P_{i,t}$ 的批发条件需求：
+\begin{equation}
+  Y_{H,i,t} = \left(\frac{P_{H,i,t}}{P_{i,t}}\right)^{-m} Y_{i,t},
+  \qquad
+  Y_{F,i,t} = \left(\frac{d_P P_{F,i,t}}{P_{i,t}}\right)^{-m} Y_{i,t}.
+  \label{eq:wp-open-ws-dem-gen}
+\end{equation}
+代回式~\eqref{eq:wp-open-ws-ces} 反解品种批发价格指数 $P_{i,t}$：
+\begin{equation}
+  P_{i,t} = \Bigl[P_{H,i,t}^{1-m} + (d_P P_{F,i,t})^{1-m}\Bigr]^{\frac{1}{1-m}}.
+  \label{eq:wp-open-ws-pidx-gen}
+\end{equation}
+
+\textbf{第二步：代入对称均衡 $P_{i,t} = 1$ 还原原文附录式 (A.3)。}
+原论文附录 A.2（p.A-2）直接在批发商问题中利用对称归一化将 $P_{i,t}$ 置为 $1$，从而写出式 (A.3) 与批发价格指数：
+\begin{equation}
+  Y_{H,i,t} = P_{H,i,t}^{-m} Y_{i,t},
+  \qquad
+  Y_{F,i,t} = (d_P P_{F,i,t})^{-m} Y_{i,t},
+  \qquad
+  \Bigl[P_{H,i,t}^{1-m} + (d_P P_{F,i,t})^{1-m}\Bigr]^{\frac{1}{1-m}} = 1.
+  \label{eq:wp-open-ws-a3}
+\end{equation}
+相应地，外国批发商对本国出口中间品的需求为 $Y_{H,i,t}^* = \left(\frac{d_P^* P_{H,i,t}^*}{P_{i,t}^*}\right)^{-m} Y_{i,t}^*$（原文附录 p.A-3 将 $d_P^*$ 隐含并入到岸口径写作 $(P_{H,i,t}^*/P_{i,t}^*)^{-m}Y_{i,t}^*$）。
+
+\textbf{第三步：按原文附录固定 $Y_{i,t}$ 与 $P_{i,t}$ 求导，导出固定 $m$ 加成。}
+如果中间品企业 $i$ 在选择国内售价 $P_{H,i,t}$ 与出口售价 $P_{H,i,t}^*$ 时，把两国的品种需求量 $(Y_{i,t}, Y_{i,t}^*)$ 和品种价格指数 $(P_{i,t}, P_{i,t}^*)$ 视作不受自身定价影响的给定外生量，则两市场需求均可写作固定弹性幂函数 $y_d = Z_d\, p_d^{-m}$（$d\in\{H, F\}$，$Z_d$ 视为常数）。当期经营毛利对售价 $p_d$ 求导：
+\[
+  \dv{\bigl[(p_d - \MC_t)\, Z_d p_d^{-m}\bigr]}{p_d}
+  = Z_d p_d^{-m-1}\bigl[(1 - m)p_d + m \MC_t\bigr] = 0.
+\]
+解得原文附录 A.2（p.A-3）给出的开放经济固定 $m$ 加成公式：
+\begin{equation}
+  P_{H,i,t} = P_{H,i,t}^* = \frac{m}{m - 1}\,\MC_t.
+  \label{eq:wp-open-markup-m}
+\end{equation}
+\end{stepbox}
+
+\subsection{严格嵌套 CES（Atkeson–Burstein）可变弹性完整手推}
+
+仔细审视步骤 1 的第三步，会发现一个关键缝隙：第 $i$ 品种批发商的合成函数~\eqref{eq:wp-open-ws-ces} 中\textbf{总共只有两家生产商}——本国的第 $i$ 家企业与外国的第 $i$ 家企业。当本国第 $i$ 家企业单方面提高自己的售价 $P_{H,i,t}$ 时，虽然它对全国总价格指数 $P_t = 1$ 和总产量 $Y_t$ 的影响为零（因其测度为零），但它对\textbf{第 $i$ 品种自身的批发价格指数 $P_{i,t}$} 却有不可忽略的有限影响，进而通过 $Y_{i,t} = P_{i,t}^{-\rho} Y_t$ 压低整个第 $i$ 品种的批发总需求。
+
+换言之，原论文的两层嵌套顺序（外层连续体品种弹性 $\rho$，内层两国双寡头批发弹性 $m$）在微观结构上恰好属于经典的 \textbf{Atkeson–Burstein 嵌套垄断竞争}框架。下面不作任何忽略，一步步手推严格嵌套需求弹性与可变加成。
+
+\begin{stepbox}{步骤 2：合并两层需求，手推严格嵌套弹性 $\varepsilon_H = m(1-s_H) + \rho s_H$}
+\textbf{第一步：将最终品需求代入批发条件需求，消去内生量 $Y_{i,t}$。}
+把 $Y_{i,t} = P_{i,t}^{-\rho} Y_t$（式~\eqref{eq:wp-open-final-a1a2}）代入保留 $P_{i,t}$ 的批发需求~\eqref{eq:wp-open-ws-dem-gen}：
+\begin{equation}
+  Y_{H,i,t}
+  = \left(\frac{P_{H,i,t}}{P_{i,t}}\right)^{-m} P_{i,t}^{-\rho} Y_t
+  = P_{H,i,t}^{-m}\, P_{i,t}^{m - \rho}\, Y_t.
+  \label{eq:wp-open-ab-dem}
+\end{equation}
+此处 $Y_t$ 对零测度品种 $i$ 而言确为外生给定，但 $P_{i,t} = \bigl[P_{H,i,t}^{1-m} + (d_P P_{F,i,t})^{1-m}\bigr]^{\frac{1}{1-m}}$ 显式依赖于本企业定价 $P_{H,i,t}$。
+
+\textbf{第二步：计算品种价格指数对本国单价的弹性 $\elas{P_{i,t}}{P_{H,i,t}}$。}
+记 $S_P \equiv P_{H,i,t}^{1-m} + (d_P P_{F,i,t})^{1-m}$，则 $P_{i,t} = S_P^{\frac{1}{1-m}}$，等价地 $S_P = P_{i,t}^{1-m}$。固定竞争对手价格 $P_{F,i,t}$，对 $P_{H,i,t}$ 直接求偏导：
+\begin{align*}
+  \pdv{P_{i,t}}{P_{H,i,t}}
+  &= \frac{1}{1-m}\, S_P^{\frac{1}{1-m}-1}\cdot (1-m) P_{H,i,t}^{-m} \\
+  &= S_P^{\frac{m}{1-m}}\, P_{H,i,t}^{-m}
+   = \bigl(P_{i,t}^{1-m}\bigr)^{\frac{m}{1-m}}\, P_{H,i,t}^{-m}
+   = P_{i,t}^{m}\, P_{H,i,t}^{-m}.
+\end{align*}
+将其转为对数弹性（两边同乘 $P_{H,i,t}/P_{i,t}$）：
+\begin{equation}
+  \elas{P_{i,t}}{P_{H,i,t}}
+  = \frac{P_{H,i,t}}{P_{i,t}}\,\pdv{P_{i,t}}{P_{H,i,t}}
+  = P_{H,i,t}^{1-m}\, P_{i,t}^{m-1}
+  = \frac{P_{H,i,t}^{1-m}}{P_{H,i,t}^{1-m} + (d_P P_{F,i,t})^{1-m}}
+  \equiv s_{H,i,t}.
+  \label{eq:wp-open-ab-sh}
+\end{equation}
+校验 $s_{H,i,t}$ 的经济含义：利用式~\eqref{eq:wp-open-ws-dem-gen} 计算本国产品在第 $i$ 品种批发总支出中所占份额：
+\[
+  \frac{P_{H,i,t} Y_{H,i,t}}{P_{i,t} Y_{i,t}}
+  = \frac{P_{H,i,t}}{P_{i,t}} \left(\frac{P_{H,i,t}}{P_{i,t}}\right)^{-m}
+  = \left(\frac{P_{H,i,t}}{P_{i,t}}\right)^{1-m}
+  = s_{H,i,t}.
+\]
+因此，品种价格指数对本企业定价的弹性精确等于\textbf{本企业在该品种内的支出份额 $s_{H,i,t} \in (0,1)$}。
+
+\textbf{第三步：对合并需求~\eqref{eq:wp-open-ab-dem} 取对数求导，得到严格需求价格弹性 $\varepsilon_{H,i,t}$。}
+对式~\eqref{eq:wp-open-ab-dem} 两边取自然对数：
+\[
+  \ln Y_{H,i,t} = -m \ln P_{H,i,t} + (m - \rho)\ln P_{i,t} + \ln Y_t.
+\]
+固定 $Y_t$ 与 $P_{F,i,t}$，对 $\ln P_{H,i,t}$ 求偏导并代入式~\eqref{eq:wp-open-ab-sh}：
+\[
+  \elas{Y_{H,i,t}}{P_{H,i,t}}
+  = -m + (m - \rho)\,\elas{P_{i,t}}{P_{H,i,t}}
+  = -m + (m - \rho) s_{H,i,t}.
+\]
+取相反数并合并同类项，即得严格嵌套（Atkeson–Burstein）需求价格弹性：
+\begin{equation}
+  \varepsilon_{H,i,t}
+  \equiv -\elas{Y_{H,i,t}}{P_{H,i,t}}
+  = m(1 - s_{H,i,t}) + \rho\, s_{H,i,t}.
+  \label{eq:wp-open-ab-elas}
+\end{equation}
+
+\textbf{第四步：由勒纳法则导出隐式可变加成。}
+对任意一般需求函数 $Y_H(P_H)$，经营毛利 $(P_H - \MC_t) Y_H(P_H)$ 的一阶条件为 $Y_H + (P_H - \MC_t)Y_H'(P_H) = 0$。两边除以 $Y_H > 0$ 并利用 $\varepsilon_H = -P_H Y_H'/Y_H$：
+\begin{equation}
+  1 - \varepsilon_{H,i,t}\,\frac{P_{H,i,t} - \MC_t}{P_{H,i,t}} = 0
+  \;\Longrightarrow\;
+  P_{H,i,t} = \frac{\varepsilon_{H,i,t}}{\varepsilon_{H,i,t} - 1}\,\MC_t.
+  \label{eq:wp-open-ab-markup}
+\end{equation}
+\end{stepbox}
+
+\begin{intuitionbox}{极限检验与 Table 1 基准参数下的定量落差}
+观察式~\eqref{eq:wp-open-ab-elas} 的加权平均结构 $\varepsilon_H = m(1-s_H) + \rho s_H$：
+\begin{itemize}
+  \item \textbf{当 $s_H \to 0$（本企业在品种内微不足道）}：$\varepsilon_H \to m$，加成为 $\frac{m}{m-1}$，退回原文附录式~\eqref{eq:wp-open-markup-m}；
+  \item \textbf{当 $s_H \to 1$（无外国竞争，退回封闭经济）}：$\varepsilon_H \to \rho$，加成为 $\frac{\rho}{\rho-1}$，自然平滑收敛回封闭加成式~\eqref{eq:wp-closed-markup}；
+  \item \textbf{当 $m = \rho$}：两层弹性重合，$\varepsilon_H \equiv \rho = m$，与市场份额无关。
+\end{itemize}
+但在 Table 1 基准校准中，作者取 $\rho = 21$、$m = 5$，且两国对称开放无贸易壁垒（$d_P = 1, P_H = P_F$）时，每个品种中两国产品各占一半支出份额，$s_H = \frac{1}{2}$。代入两套公式做直观对比（表~\ref{tab:markup-compare}）：
+\[
+  \varepsilon_H^{\text{严格嵌套}} = 5\times\frac{1}{2} + 21\times\frac{1}{2} = 13,
+  \qquad
+  \mu^{\text{严格嵌套}} = \frac{13}{12} \approx 1.0833,
+\]
+而原文附录固定 $m$ 公式直接给出 $\mu^{\text{附录}} = \frac{5}{4} = 1.2500$（净加成率高达 $25\%$），相比封闭经济的 $\frac{21}{20} = 1.0500$（净加成率 $5\%$）发生五倍跳变，且原参数 $\rho = 21$ 在开放经济整个方程组中完全消失。这一加成跳变的结构成因与修复方案，将在第~\ref{sec:audit-four}~章与第~\ref{sec:fixes-four}~章继续展开。
+\end{intuitionbox}
+
+\begin{table}[H]
+\centering
+\caption{Table 1 基准参数（$\rho=21, m=5$）下三种口径的均衡弹性与加成对比}
+\label{tab:markup-compare}
+\begin{tabularx}{\textwidth}{P{4.2cm} P{3.4cm} P{2.4cm} P{2.4cm} L}
+\toprule
+\theadrow \textbf{口径} & \textbf{需求弹性表达式} & \textbf{对称均衡弹性} & \textbf{总加成率 $\mu$} & \textbf{净加成率 $\mu-1$} \\
+\midrule
+封闭基准（式~\eqref{eq:wp-closed-markup}） & $\rho$ & $21$ & $21/20 = 1.0500$ & $5.00\%$ \\
+严格嵌套（Atkeson–Burstein，$s_H=1/2$） & $m(1-s_H)+\rho s_H$ & $13$ & $13/12 \approx 1.0833$ & $8.33\%$ \\
+原文附录 A.2 固定 $m$ 口径 & $m$（忽略 $\pdv{P_{i,t}}{P_{H,i,t}}$） & $5$ & $5/4 = 1.2500$ & $25.00\%$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{开放经济中间品生产商：总产量分配与开放数据 Euler}
+
+本国第 $i$ 家中间品生产商同时向国内市场供应 $Y_{H,i,t}$ 并向外国出口 $Y_{H,i,t}^*$。记该企业当期总产量为
+\begin{equation}
+  T_{H,i,t} \equiv Y_{H,i,t} + Y_{H,i,t}^*.
+  \label{eq:wp-open-th-def}
+\end{equation}
+生产函数与数据积累方程（原文式 (7)–(8)）为：
+\begin{equation}
+  T_{H,i,t} = Y_{H,i,t} + Y_{H,i,t}^* = A_t \bigl(\Phi_{i,t}^{\xi} k_{i,t}\bigr)^{\alpha} n_{i,t}^{1-\alpha},
+  \qquad
+  \Phi_{i,t+1} = (1-\delta_\Phi)\Phi_{i,t} + \varphi_t,
+  \label{eq:wp-open-firm-tech}
+\end{equation}
+其中当期数据投资流量 $\varphi_t$ 已由第~\ref{sec:wp-open}~章的静态成本最小化打包为单一合成品，单位价格为数据价格指数 $P_{\varphi,t}$（式~\eqref{eq:wp-open-data-pidx}）。
+\sourceref{NBER WP 31416，§2.2，p.11，式 (7)–(8)；附录 A.2，p.A-3。}
+
+\begin{stepbox}{步骤 3：开放中间品企业的成本最小化与跨期数据 Euler 推导}
+\textbf{第一步：两步分离——先定最小数据采购成本，再解跨期动态优化。}
+由于当期合成成本 $P_{\varphi,H,t}\varphi_{H,t} + d_D^* f_t P_{\varphi,F,t}\varphi_{F,t} = P_{\varphi,t}\varphi_t$ 只依赖于总采购量 $\varphi_t$ 与价格指数 $P_{\varphi,t}$，本国中间品企业的动态目标函数与封闭经济完全同构，仅将收入项替换为内销与出口两项之和：
+\[
+  \max \;\E_t \sum_{k=0}^{\infty} M_{t,t+k}\Bigl(
+    P_{H,i,t+k} Y_{H,i,t+k} + P_{H,i,t+k}^* Y_{H,i,t+k}^*
+    - P_{\varphi,t+k}\varphi_{t+k}
+    - r_{t+k} k_{i,t+k} - w_{t+k} n_{i,t+k}
+  \Bigr),
+\]
+其中 $M_{t,t+k} = \beta^k (C_{t+k}/C_t)^{-\sigma}$ 为家庭多期随机贴现因子。
+
+\textbf{第二步：当期静态成本最小化。}
+给定总产量 $T_{H,i,t} = Y_{H,i,t} + Y_{H,i,t}^*$ 与期初数据存量 $\Phi_{i,t}$，最小化 $r_t k_{i,t} + w_t n_{i,t}$ 的拉格朗日推导与第~\ref{sec:wp-closed}~章步骤 3 完全一致，只需把 $Y_{i,t}$ 替换为总产量 $T_{H,i,t}$：
+\begin{align}
+  r_t k_{i,t} &= \alpha\,\MC_t\bigl(Y_{H,i,t} + Y_{H,i,t}^*\bigr), \label{eq:wp-open-firm-rk} \\
+  w_t n_{i,t} &= (1-\alpha)\,\MC_t\bigl(Y_{H,i,t} + Y_{H,i,t}^*\bigr), \label{eq:wp-open-firm-wn} \\
+  \MC_t &= \frac{1}{A_t \Phi_{i,t}^{\alpha\xi}}
+           \left(\frac{r_t}{\alpha}\right)^{\alpha}
+           \left(\frac{w_t}{1-\alpha}\right)^{1-\alpha}. \label{eq:wp-open-firm-mc}
+\end{align}
+
+\textbf{第三步：Bellman 方程与包络定理导出开放数据 Euler 方程。}
+记当期最优经营毛利为 $\mathcal{R}_t^{\text{open}}(\Phi_{i,t}) = \max\{P_{H,i,t}Y_{H,i,t} + P_{H,i,t}^* Y_{H,i,t}^* - \MC_t(Y_{H,i,t}+Y_{H,i,t}^*)\}$。由静态包络定理，数据存量增加一单位带来的边际成本节约为
+\[
+  \pdv{\mathcal{R}_t^{\text{open}}}{\Phi_{i,t}}
+  = \MC_t\,\pdv{T_{H,i,t}}{\Phi_{i,t}}
+  = \alpha\xi\,\MC_t \frac{Y_{H,i,t} + Y_{H,i,t}^*}{\Phi_{i,t}}.
+\]
+将其代入 Bellman 一阶条件 $P_{\varphi,t} = \E_t[M_{t,t+1} V_{\Phi,t+1}]$ 与包络条件 $V_{\Phi,t} = \pdv{\mathcal{R}_t^{\text{open}}}{\Phi_{i,t}} + (1-\delta_\Phi)P_{\varphi,t}$，立得开放经济严格的\textbf{数据投资 Euler 方程}：
+\begin{equation}
+  P_{\varphi,t}
+  = \E_t\!\left[
+      M_{t,t+1}\left(
+        \alpha\xi\,\MC_{t+1}\frac{Y_{H,i,t+1} + Y_{H,i,t+1}^*}{\Phi_{i,t+1}}
+        + (1-\delta_\Phi)P_{\varphi,t+1}
+      \right)
+    \right].
+  \label{eq:wp-open-data-euler}
+\end{equation}
+\stepnote{经济含义：数据存量服务于企业的全部生产活动，无论产品销往国内还是出口海外都共享同一数据存量 $\Phi_{i,t}$ 的增产效应，因此分子为总产量 $T_{H,i,t+1} = Y_{H,i,t+1} + Y_{H,i,t+1}^*$, 而非单纯的内销量 $Y_{H,i,t+1}$。在确定性稳态下，同样有 $u_\Phi P_\varphi \Phi = \alpha\xi\,\MC\cdot T_H$ 与 $P_\varphi \varphi = s_\varphi\,\MC\cdot T_H$。}
+\end{stepbox}
+
+\begin{pitfallbox}{出口价格口径核对：离岸价（FOB）与到岸价（CIF）不可混用}
+观察原文正文 p.10 脚注 10 与附录 A.2 p.A-3 的两处写法：
+\begin{itemize}
+  \item 正文脚注 10 明确约定：外国企业购买本国出口商品时需在卖方售价 $P_{H,i,t}^*$ 之上额外承担进口壁垒乘数 $d_P^*$，故到岸支付价为 $d_P^* P_{H,i,t}^*$，对应外国批发需求应为 $Y_{H,i,t}^* = \left(\frac{d_P^* P_{H,i,t}^*}{P_{i,t}^*}\right)^{-m} Y_{i,t}^*$；此时企业收到的每单位出口收入是离岸价 $P_{H,i,t}^*$，对 $P_{H,i,t}^*$ 求导时常数乘子 $(d_P^*)^{-m}$ 整体约去，仍得 $P_{H,i,t}^* = \frac{m}{m-1}\MC_t$。
+  \item 附录 p.A-3 书写外国批发需求时将 $d_P^*$ 省去，简写为 $Y_{H,i,t}^* = (P_{H,i,t}^*/P_{i,t}^*)^{-m} Y_{i,t}^*$。在复现数值模型时必须统一口径：若 $P_{H,i,t}^*$ 为离岸价，则外国需求中必须保留 $d_P^*$；若把 $P_{H,i,t}^*$ 定义为含壁垒的到岸价，则本国卖方每单位实收货款为 $P_{H,i,t}^*/d_P^*$，不能让贸易壁垒既不出现在需求也不出现在收入中。
+\end{itemize}
+\end{pitfallbox}
+
+\subsection{跨国数据商的两目的地加工与外国对称方程组}
+
+开放经济中，非竞争性在国家层面通过双线加工机制清晰体现：本国数据商向本国家庭购入一次原始数据 $D_t$ 后，将\textbf{同一份完整的 $D_t$} 同时输入两条独立的数据清洗产线，分别雇佣国内加工劳动 $l_{H,t}$ 与出口加工劳动 $l_{H,t}^*$，生成供本国企业使用的工作数据 $\varphi_{H,t}$ 与供外国企业使用的工作数据 $\varphi_{H,t}^*$（原文式 (10)–(11)）：
+\begin{equation}
+  \varphi_{H,t} = B D_t^{\gamma}\, l_{H,t}^{1-\gamma},
+  \qquad
+  \varphi_{H,t}^* = B D_t^{\gamma}\, \bigl(l_{H,t}^*\bigr)^{1-\gamma}.
+  \label{eq:wp-open-broker-tech}
+\end{equation}
+注意两式中原始数据均为 $D_t$ 本身，不存在 $D_H + D_H^* = D$ 的瓜分约束；而劳动是竞争性要素，受本国总劳动出清 $N_t = n_t + l_{H,t} + l_{H,t}^*$ 约束。
+\sourceref{NBER WP 31416，§2.2，p.12，式 (10)–(11)；附录 A.2，p.A-3–p.A-4，式 (A.5)。}
+
+\begin{stepbox}{步骤 4：跨国数据商的边际条件、两地劳动比与联合 CRS 零利润验证}
+\textbf{第一步：建立跨国数据商利润函数（原文式 (A.5)）。}
+按企业对称价格 $P_{i,\varphi,H,t} \equiv P_{\varphi,H,t}$、$P_{i,\varphi,H,t}^* \equiv P_{\varphi,H,t}^*$ 对单位测度积分后，本国数据商最大化：
+\begin{align*}
+  \max_{D_t, l_{H,t}, l_{H,t}^* \ge 0}\; \pi_{B,H,t}
+  &= P_{\varphi,H,t}\, B D_t^{\gamma} l_{H,t}^{1-\gamma}
+     + P_{\varphi,H,t}^*\, B D_t^{\gamma} (l_{H,t}^*)^{1-\gamma} \\
+  &\quad - P_{D,t} D_t - w_t\bigl(l_{H,t} + l_{H,t}^*\bigr).
+\end{align*}
+
+\textbf{第二步：对 $D_t, l_{H,t}, l_{H,t}^*$ 分别求一阶条件。}
+\begin{enumerate}
+  \item 对共享的原始数据 $D_t$ 求偏导（两条产线的边际收益相加，体现林达尔式非竞争性汇总）：
+  \begin{equation}
+    B\gamma D_t^{\gamma-1}\Bigl[
+      P_{\varphi,H,t} l_{H,t}^{1-\gamma}
+      + P_{\varphi,H,t}^* (l_{H,t}^*)^{1-\gamma}
+    \Bigr] = P_{D,t}.
+    \label{eq:wp-open-broker-foc-d}
+  \end{equation}
+  两边同乘 $D_t$，代入式~\eqref{eq:wp-open-broker-tech} 得原始数据总价值份额：
+  \begin{equation}
+    P_{D,t} D_t = \gamma\Bigl(P_{\varphi,H,t}\varphi_{H,t} + P_{\varphi,H,t}^*\varphi_{H,t}^*\Bigr).
+    \label{eq:wp-open-broker-share-d}
+  \end{equation}
+  \item 对国内加工劳动 $l_{H,t}$ 求偏导：
+  \begin{equation}
+    B(1-\gamma) P_{\varphi,H,t} D_t^{\gamma} l_{H,t}^{-\gamma} = w_t
+    \;\Longleftrightarrow\;
+    w_t l_{H,t} = (1-\gamma) P_{\varphi,H,t}\varphi_{H,t}.
+    \label{eq:wp-open-broker-foc-lh}
+  \end{equation}
+  \item 对出口加工劳动 $l_{H,t}^*$ 求偏导：
+  \begin{equation}
+    B(1-\gamma) P_{\varphi,H,t}^* D_t^{\gamma} (l_{H,t}^*)^{-\gamma} = w_t
+    \;\Longleftrightarrow\;
+    w_t l_{H,t}^* = (1-\gamma) P_{\varphi,H,t}^*\varphi_{H,t}^*.
+    \label{eq:wp-open-broker-foc-lhs}
+  \end{equation}
+\end{enumerate}
+
+\textbf{第三步：导出两目的地加工劳动配置比。}
+将式~\eqref{eq:wp-open-broker-foc-lhs} 与式~\eqref{eq:wp-open-broker-foc-lh} 两端相除，公共因子 $B(1-\gamma)D_t^\gamma$ 与 $w_t$ 全部约去：
+\[
+  \frac{P_{\varphi,H,t}^*}{P_{\varphi,H,t}}\left(\frac{l_{H,t}^*}{l_{H,t}}\right)^{-\gamma} = 1
+  \;\Longrightarrow\;
+  \left(\frac{l_{H,t}^*}{l_{H,t}}\right)^{\gamma} = \frac{P_{\varphi,H,t}^*}{P_{\varphi,H,t}}.
+\]
+两边取 $1/\gamma$ 次幂：
+\begin{equation}
+  \frac{l_{H,t}^*}{l_{H,t}} = \left(\frac{P_{\varphi,H,t}^*}{P_{\varphi,H,t}}\right)^{\frac{1}{\gamma}}.
+  \label{eq:wp-open-broker-lratio}
+\end{equation}
+由此亦得两目的地工作数据产出比 $\frac{\varphi_{H,t}^*}{\varphi_{H,t}} = \left(\frac{l_{H,t}^*}{l_{H,t}}\right)^{1-\gamma} = \left(\frac{P_{\varphi,H,t}^*}{P_{\varphi,H,t}}\right)^{\frac{1-\gamma}{\gamma}}$。
+
+\textbf{第四步：验证联合规模报酬不变下的零利润。}
+记本国数据商总销售收入为 $\mathcal{V}_{H,t} \equiv P_{\varphi,H,t}\varphi_{H,t} + P_{\varphi,H,t}^*\varphi_{H,t}^*$。注意到将三项投入 $(D_t, l_{H,t}, l_{H,t}^*)$ 同时缩放 $\lambda > 0$ 倍时，$\varphi_{H,t}$ 与 $\varphi_{H,t}^*$ 均精确缩放 $\lambda$ 倍，即联合加工技术呈规模报酬不变。将式~\eqref{eq:wp-open-broker-share-d}、\eqref{eq:wp-open-broker-foc-lh}、\eqref{eq:wp-open-broker-foc-lhs} 三项成本直接相加：
+\[
+  P_{D,t} D_t + w_t\bigl(l_{H,t} + l_{H,t}^*\bigr)
+  = \gamma \mathcal{V}_{H,t} + (1-\gamma) P_{\varphi,H,t}\varphi_{H,t}
+    + (1-\gamma) P_{\varphi,H,t}^*\varphi_{H,t}^*
+  = \mathcal{V}_{H,t}.
+\]
+因此跨国数据商总利润 $\pi_{B,H,t} \equiv 0$ 严格成立。进一步把家庭供数式~\eqref{eq:wp-open-hh-pd} 与式~\eqref{eq:wp-open-broker-share-d} 联立，得开放原始数据供需平衡关系：
+\[
+  2\Pi(1+b)\pi_t C_t^\sigma D_t^2 = \gamma \mathcal{V}_{H,t}
+  \;\Longrightarrow\;
+  D_t^2 = \frac{\gamma\bigl(P_{\varphi,H,t}\varphi_{H,t} + P_{\varphi,H,t}^*\varphi_{H,t}^*\bigr)}{2\Pi(1+b)\pi_t C_t^\sigma}.
+\]
+\end{stepbox}
+
+原论文附录 A.2 仅写出本国方程而将外国部分一句带过。在手算与编写求解程序时，外国的计价物价格 $P_t^*$、数据合成权重以及跨国壁垒必须准确对齐。下面完整列出外国对称方程组（全部价格统一以本国最终品为共同计价物计价）。
+
+\begin{eqcard}{外国（Foreign）完整对称方程组（共同计价物口径，最终品单价 $P_t^*$）}
+\textbf{一、外国家庭（注意消费、投资支出乘以 $P_t^*$，故 $\lambda_t^* = (C_t^*)^{-\sigma}/P_t^*$）}：
+\begin{align*}
+  P_t^*(C_t^* + I_t^*) + B_{F,t}^* + B_{H,t}^*
+  &= w_t^* N_t^* + r_t^* K_t^* + R_{t-1}^* B_{F,t-1}^* + R_{t-1} B_{H,t-1}^* \\
+  &\quad + P_{D,t}^* D_t^* + F_t^*, \\
+  K_{t+1}^* &= (1-\delta_K^*)K_t^* + I_t^*, \\
+  w_t^* &= \Omega^* P_t^* (C_t^*)^\sigma (N_t^*)^{\eta^*}, \qquad
+  P_{D,t}^* = 2\Pi^*(1+b^*\Ind_F)\pi_t^* P_t^* D_t^* (C_t^*)^\sigma, \\
+  1 &= R_t^*\,\E_t\!\left[M_{t,t+1}^*\right] = R_t\,\E_t\!\left[M_{t,t+1}^*\right], \\
+  P_t^* &= \E_t\!\left[M_{t,t+1}^*\bigl(r_{t+1}^* + (1-\delta_K^*)P_{t+1}^*\bigr)\right],
+\end{align*}
+其中外国共同计价物随机贴现因子为 $M_{t,t+1}^* \equiv \beta \frac{\lambda_{t+1}^*}{\lambda_t^*} = \beta\left(\frac{C_{t+1}^*}{C_t^*}\right)^{-\sigma}\frac{P_t^*}{P_{t+1}^*}$。
+
+\textbf{二、外国最终品与批发商}：
+\begin{align*}
+  Y_t^* &= \left(\int_0^1 (Y_{i,t}^*)^{\frac{\rho-1}{\rho}}\dd i\right)^{\frac{\rho}{\rho-1}}, \qquad
+  Y_{i,t}^* = \left(\frac{P_{i,t}^*}{P_t^*}\right)^{-\rho} Y_t^*, \qquad
+  P_t^* = \left(\int_0^1 (P_{i,t}^*)^{1-\rho}\dd i\right)^{\frac{1}{1-\rho}}, \\
+  Y_{i,t}^* &= \left[(Y_{F,i,t}^*)^{\frac{m-1}{m}} + (Y_{H,i,t}^*)^{\frac{m-1}{m}}\right]^{\frac{m}{m-1}}, \qquad
+  P_{i,t}^* = \Bigl[(P_{F,i,t}^*)^{1-m} + (d_P^* P_{H,i,t}^*)^{1-m}\Bigr]^{\frac{1}{1-m}}, \\
+  Y_{F,i,t}^* &= \left(\frac{P_{F,i,t}^*}{P_{i,t}^*}\right)^{-m} Y_{i,t}^*, \qquad
+  Y_{H,i,t}^* = \left(\frac{d_P^* P_{H,i,t}^*}{P_{i,t}^*}\right)^{-m} Y_{i,t}^*.
+\end{align*}
+
+\textbf{三、外国中间品企业与工作数据合成 $\mathcal{C}^*$（$\chi$ 归属外国本地来源 $\varphi_{F,t}^*$）}：
+\begin{align*}
+  T_{F,i,t} &\equiv Y_{F,i,t}^* + Y_{F,i,t} = A_t^*\bigl((\Phi_{i,t}^*)^{\xi^*} k_{i,t}^*\bigr)^{\alpha} (n_{i,t}^*)^{1-\alpha}, \qquad
+  \Phi_{i,t+1}^* = (1-\delta_\Phi)\Phi_{i,t}^* + \varphi_t^*, \\
+  \varphi_t^* &= \mathcal{C}^*(\varphi_{F,t}^*, \varphi_{H,t}^*)
+               = \left[\chi^{\frac{1}{\omega}}(\varphi_{F,t}^*)^{\frac{\omega-1}{\omega}}
+                       + (1-\chi)^{\frac{1}{\omega}}(\varphi_{H,t}^*)^{\frac{\omega-1}{\omega}}\right]^{\frac{\omega}{\omega-1}}, \\
+  P_{\varphi,t}^* &= \left[\chi (P_{\varphi,F,t}^*)^{1-\omega}
+                           + (1-\chi)\bigl(d_D f_t^* P_{\varphi,H,t}^*\bigr)^{1-\omega}\right]^{\frac{1}{1-\omega}}, \\
+  \varphi_{F,t}^* &= \chi\left(\frac{P_{\varphi,F,t}^*}{P_{\varphi,t}^*}\right)^{-\omega}\varphi_t^*, \qquad
+  \varphi_{H,t}^* = (1-\chi)\left(\frac{d_D f_t^* P_{\varphi,H,t}^*}{P_{\varphi,t}^*}\right)^{-\omega}\varphi_t^*, \\
+  P_{F,i,t}^* &= P_{F,i,t} = \frac{m}{m-1}\MC_t^* \quad\text{（附录固定 $m$ 口径）}, \\
+  r_t^* k_{i,t}^* &= \alpha\MC_t^* T_{F,i,t}, \qquad
+  w_t^* n_{i,t}^* = (1-\alpha)\MC_t^* T_{F,i,t}, \\
+  P_{\varphi,t}^* &= \E_t\!\left[M_{t,t+1}^*\left(\alpha\xi^*\MC_{t+1}^*\frac{T_{F,i,t+1}}{\Phi_{i,t+1}^*} + (1-\delta_\Phi)P_{\varphi,t+1}^*\right)\right].
+\end{align*}
+
+\textbf{四、外国数据商加工与市场出清}：
+\begin{align*}
+  \varphi_{F,t}^* &= B^*(D_t^*)^\gamma (l_{F,t}^*)^{1-\gamma}, \qquad
+  \varphi_{F,t} = B^*(D_t^*)^\gamma (l_{F,t})^{1-\gamma}, \\
+  P_{D,t}^* D_t^* &= \gamma\bigl(P_{\varphi,F,t}^*\varphi_{F,t}^* + P_{\varphi,F,t}\varphi_{F,t}\bigr), \quad
+  w_t^* l_{F,t}^* = (1-\gamma)P_{\varphi,F,t}^*\varphi_{F,t}^*, \quad
+  w_t^* l_{F,t} = (1-\gamma)P_{\varphi,F,t}\varphi_{F,t}, \\
+  Y_t^* &= C_t^* + I_t^*, \qquad
+  N_t^* = n_t^* + l_{F,t}^* + l_{F,t}.
+\end{align*}
+\end{eqcard}
+
+\begin{pitfallbox}{外国数据合成 $\mathcal{C}^*$ 的权重语义：本地偏向而非字母绑定}
+写出 $\mathcal{C}^*(\varphi_{F,t}^*, \varphi_{H,t}^*)$ 时务必牢记：参数 $\chi$ 代表的是\textbf{企业使用本国（本地）工作数据的权重}，而 $1-\chi$ 代表进口外国工作数据的权重。因此在本国方程中 $\chi$ 乘在 $\varphi_{H,t}$ 上，而在外国方程中 $\chi$ 必须乘在外国本地数据 $\varphi_{F,t}^*$ 上、$1-\chi$ 乘在进口自本国的数据 $\varphi_{H,t}^*$ 上。若机械照抄下标把 $\chi$ 绑定给字母 $H$，那么当 $\chi \ne 0.5$ 时就会错把外国设成“天然更偏好进口数据”。（在基准对称参数 $\chi = 0.5$ 下两者数值恰好重合，但一般分析必须严格按本地/进口语义书写。）
+\end{pitfallbox}
+
+% ==============================================================================
+\section{五种开放制度的精确切换与一般均衡闭环}\label{sec:wp-regimes}
+
+原论文第 2.3 节与第 3 节（Figure 1–2、Table 2）将封闭经济、仅商品贸易、两种单向跨境数据流动与完全开放五种政策制度并列比较，以分离“商品贸易收益”与“跨境数据流动增量收益”。在模型实现中，从一种制度切换到另一种制度\textbf{不能只是草率地令某些贸易或数据流量等于零}，而必须同步调整隐私指示量、数据合成技术、数据商优化目标与劳动市场出清。本章给出五种制度的精确切换对照表与逐主体改写清单。
+
+\subsection{五种开放制度精确切换总表}
+
+表~\ref{tab:five-regimes} 横向对比全部五种制度在六个核心维度上的精确数学设定。
+
+{\small
+\begin{longtable}{P{2.2cm} P{1.5cm} P{1.9cm} P{1.8cm} P{3.45cm} P{3.65cm}}
+\caption{NBER WP 31416（§2.1–§2.3）五种开放制度的精确数学切换对照表}
+\label{tab:five-regimes} \\
+\toprule
+\theadrow \textbf{制度情形} & \textbf{商品贸易} & \textbf{跨境数据流} & \textbf{隐私指示量} & \textbf{两国数据合成方程} & \textbf{数据商目标与加工劳动} \\
+\midrule
+\endfirsthead
+\toprule
+\theadrow \textbf{制度情形} & \textbf{商品贸易} & \textbf{跨境数据流} & \textbf{隐私指示量} & \textbf{两国数据合成方程} & \textbf{数据商目标与加工劳动} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r}{\footnotesize\color{muted}（接下页）} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\textbf{1. 封闭经济}（Closed） &
+禁止（各自 $Y_i$ 仅自产，加成 $\frac{\rho}{\rho-1}$） &
+双向禁止 &
+$\Ind_H = 0$，\newline $\Ind_F = 0$ &
+$\varphi_t = \varphi_{H,t}$，\newline $\varphi_t^* = \varphi_{F,t}^*$ &
+$H$ 仅保留 $l_t$（$l_H^*=0$）；\newline $F$ 仅保留 $l_t^*$（$l_F=0$）；两国无关联。 \\[4pt]
+\textbf{2. 仅商品贸易}（Goods Trade） &
+双向开放（批发 CES 弹性 $m$，附录加成 $\frac{m}{m-1}$） &
+双向禁止（$\varphi_F=\varphi_H^*=0$） &
+$\Ind_H = 0$，\newline $\Ind_F = 0$ &
+$\varphi_t = \varphi_{H,t}$，$P_{\varphi,t}=P_{\varphi,H,t}$；\newline $\varphi_t^* = \varphi_{F,t}^*$，$P_{\varphi,t}^*=P_{\varphi,F,t}^*$ &
+$H$ 数据商只选 $(D_t, l_{H,t})$，$N_t=n_t+l_{H,t}$；\newline $F$ 数据商只选 $(D_t^*, l_{F,t}^*)$，$N_t^*=n_t^*+l_{F,t}^*$。 \\[4pt]
+\textbf{3. 单向 $H$ 进口}（Unilateral $H$ importing） &
+双向开放 &
+仅 $F\to H$（$\varphi_{F,t}>0$，$\varphi_{H,t}^*=0$） &
+$\Ind_H = 0$，\newline $\Ind_F = 1$ &
+$H$：完整 CES $\varphi_t=\mathcal{C}(\varphi_{H,t},\varphi_{F,t})$；\newline $F$：退化为 $\varphi_t^*=\varphi_{F,t}^*$ &
+$H$ 无出口清洗，$l_{H,t}^*=0$，$N_t=n_t+l_{H,t}$；\newline $F$ 双线加工，$N_t^*=n_t^*+l_{F,t}^*+l_{F,t}$。 \\[4pt]
+\textbf{4. 单向 $F$ 进口}（Unilateral $F$ importing） &
+双向开放 &
+仅 $H\to F$（$\varphi_{H,t}^*>0$，$\varphi_{F,t}=0$） &
+$\Ind_H = 1$，\newline $\Ind_F = 0$ &
+$H$：退化为 $\varphi_t=\varphi_{H,t}$；\newline $F$：完整 CES $\varphi_t^*=\mathcal{C}^*(\varphi_{F,t}^*,\varphi_{H,t}^*)$ &
+$H$ 双线加工，$N_t=n_t+l_{H,t}+l_{H,t}^*$；\newline $F$ 无出口清洗，$l_{F,t}=0$，$N_t^*=n_t^*+l_{F,t}^*$。 \\[4pt]
+\textbf{5. 双向完全开放}（Open Economy） &
+双向开放 &
+双向开放（$\varphi_{F,t}>0$，$\varphi_{H,t}^*>0$） &
+$\Ind_H = 1$，\newline $\Ind_F = 1$ &
+$H$：$\varphi_t=\mathcal{C}(\varphi_{H,t},\varphi_{F,t})$；\newline $F$：$\varphi_t^*=\mathcal{C}^*(\varphi_{F,t}^*,\varphi_{H,t}^*)$ &
+两国数据商均双线加工：\newline $N_t=n_t+l_{H,t}+l_{H,t}^*$，\newline $N_t^*=n_t^*+l_{F,t}^*+l_{F,t}$。 \\
+\end{longtable}
+}
+
+\sourceref{NBER WP 31416，§2.1–§2.3，p.6–p.13；隐私指示量定义见 p.7 正文与脚注 6。}
+
+\subsection{三种部分开放变体的逐主体方程改写}
+
+为了让读者在动手复现 Table 2 与 Figure 1–2 时不会遗漏任何联动方程，下面逐一列出三种部分开放变体相对完全开放系统的精确删改清单：
+
+\begin{stepbox}{三种部分开放变体的精确方程替换}
+\textbf{变体 A：仅商品贸易模型（Goods Trade Model）}
+\begin{enumerate}
+  \item \textbf{两国隐私指示量}：均无数据出境，故 $\Ind_H = \Ind_F = 0$，两国家庭供数条件恢复为 $P_{D,t} = 2\Pi\pi_t D_t C_t^\sigma$ 与 $P_{D,t}^* = 2\Pi^*\pi_t^* P_t^* D_t^* (C_t^*)^\sigma$（不含 $1+b$ 倍增项）。
+  \item \textbf{数据合成方程}：删除两国的式 (9) 与式 (A.4)，直接替换为 $\varphi_t = \varphi_{H,t}, P_{\varphi,t} = P_{\varphi,H,t}$ 与 $\varphi_t^* = \varphi_{F,t}^*, P_{\varphi,t}^* = P_{\varphi,F,t}^*$。
+  \item \textbf{数据商优化（原文 p.13）}：本国数据商目标变为 $\max_{D_t, l_{H,t}} \int_0^1 P_{i,\varphi,H,t}\varphi_{H,t}\dd i - P_{D,t}D_t - w_t l_{H,t}$，删除出口产线 $\varphi_{H,t}^*$ 与 $l_{H,t}^*$，劳动出清简化为 $N_t = n_t + l_{H,t}$；外国同理删除 $\varphi_{F,t}$ 与 $l_{F,t}$，劳动出清简化为 $N_t^* = n_t^* + l_{F,t}^*$。
+  \item \textbf{商品贸易模块保持完整}：批发商两层 CES、进出口商品流 $(Y_{H,i,t}^*, Y_{F,i,t})$、风险分担式~\eqref{eq:wp-open-risksharing} 与商品定价保持开放设定。
+\end{enumerate}
+
+\textbf{变体 B：单向本国进口数据（Unilateral Flow: $H$ importing）}
+\begin{enumerate}
+  \item \textbf{隐私指示量非对称切换}：本国只进口、不出口本国居民数据，故 $\Ind_H = 0$（本国家庭不承担 $b$ 项出口隐私损失）；外国向本国出口数据，故 $\Ind_F = 1$（外国家庭承担 $1+b^*$ 倍隐私损失）。
+  \item \textbf{本国侧保留进口 CES、删除出口加工}：本国中间品企业保留完整数据 CES $\varphi_t = \mathcal{C}(\varphi_{H,t}, \varphi_{F,t})$ 及价格指数 $P_{\varphi,t}$；但本国数据商删除出口产线（$l_{H,t}^* = 0, \varphi_{H,t}^* = 0$），本国原始数据需求仅来自国内加工：$P_{D,t}D_t = \gamma P_{\varphi,H,t}\varphi_{H,t}$，劳动出清为 $N_t = n_t + l_{H,t}$。
+  \item \textbf{外国侧删除进口 CES、保留双线出口加工}：外国中间品企业仅用本土数据，$\varphi_t^* = \varphi_{F,t}^*, P_{\varphi,t}^* = P_{\varphi,F,t}^*$；外国数据商保留双线加工，原始数据需求由两地汇总：$P_{D,t}^* D_t^* = \gamma(P_{\varphi,F,t}^*\varphi_{F,t}^* + P_{\varphi,F,t}\varphi_{F,t})$，劳动出清为 $N_t^* = n_t^* + l_{F,t}^* + l_{F,t}$。
+\end{enumerate}
+
+\textbf{变体 C：单向外国进口数据（Unilateral Flow: $F$ importing）}
+与变体 B 严格镜像对称：设定 $\Ind_H = 1, \Ind_F = 0$；本国中间品企业退化为 $\varphi_t = \varphi_{H,t}, P_{\varphi,t} = P_{\varphi,H,t}$，本国数据商维持双线加工且 $N_t = n_t + l_{H,t} + l_{H,t}^*$；外国中间品企业启用完整数据 CES $\varphi_t^* = \mathcal{C}^*(\varphi_{F,t}^*, \varphi_{H,t}^*)$，外国数据商删除出口产线（$l_{F,t} = 0, \varphi_{F,t} = 0$）且 $N_t^* = n_t^* + l_{F,t}^*$。
+\end{stepbox}
+
+\begin{pitfallbox}{单向制度中的常见建模误区：隐私指示量与数据商一阶条件}
+\begin{enumerate}
+  \item \textbf{误将只进口国的 $\Ind$ 置为 $1$}：根据原文 p.7 脚注 6，附加隐私负效用 $b\Ind$ 刻画的是\textbf{本国居民原始数据被跨境出口到外国使用}所增加的隐私泄露风险。因此，在“单向 $H$ 进口”情形下，本国居民数据并未出境，$\Ind_H$ 必须为 $0$ 而 $\Ind_F = 1$；反之亦然。
+  \item \textbf{强行令流量为零而保留原 CES 方程}：若不在不进口数据的国家将式 (9) 替换为 $\varphi = \varphi_{\text{本地}}$，仅在数值上把进口量设为 $0$，则如第~\ref{sec:wp-open}~章末所证，当 $\omega > 1$ 时会引入 $\chi^{\frac{1}{\omega-1}}$ 的人为缩放因子，当 $\omega \le 1$ 时更会直接导致除零或零产出奇异。
+\end{enumerate}
+\end{pitfallbox}
+
+\subsection{开放经济一般均衡闭环与后续章节接口}
+
+汇总第~\ref{sec:wp-open}~章与第~\ref{sec:open-nested-ces}~章，双向完全开放经济的对称均衡包含：
+\begin{itemize}
+  \item \textbf{本国 14 个核心数量}：$\{C_t, N_t, K_{t+1}, I_t, \varphi_{H,t}, \varphi_{F,t}, \Phi_{t+1}, D_t, Y_{H,t}, Y_{F,t}, Y_t, n_t, l_{H,t}, l_{H,t}^*\}$（外加中间复合量 $\varphi_t$ 与总产量 $T_{H,t}$）；
+  \item \textbf{外国 14 个核心数量}：$\{C_t^*, N_t^*, K_{t+1}^*, I_t^*, \varphi_{H,t}^*, \varphi_{F,t}^*, \Phi_{t+1}^*, D_t^*, Y_{H,t}^*, Y_{F,t}^*, Y_t^*, n_t^*, l_{F,t}, l_{F,t}^*\}$（外加 $\varphi_t^*$ 与 $T_{F,t}$）；
+  \item \textbf{本国 8 个价格与外国 9 个价格}：本国 $\{w_t, R_t, r_t, P_{\varphi,H,t}, P_{\varphi,F,t}, P_{D,t}, P_{H,t}, P_{F,t}\}$（加上合成价 $P_{\varphi,t}$ 与 $\MC_t$），外国 $\{w_t^*, R_t^*, r_t^*, P_{\varphi,H,t}^*, P_{\varphi,F,t}^*, P_{D,t}^*, P_{H,t}^*, P_{F,t}^*, P_t^*\}$（加上 $P_{\varphi,t}^*$ 与 $\MC_t^*$）。
+\end{itemize}
+全部市场出清条件包括：两国最终品市场 $Y_t = C_t + I_t$、$Y_t^* = C_t^* + I_t^*$；两国批发品合成与中间品总产量恒等；两国劳动市场 $N_t = n_t + l_{H,t} + l_{H,t}^*$ 与 $N_t^* = n_t^* + l_{F,t}^* + l_{F,t}$；两国资本市场出清；四条工作数据与两条原始数据市场出清；债券市场出清 $B_{H,t} = B_{F,t}^* = 0$ 与 $B_{H,t}^* = B_{F,t}$；以及跨国风险分担条件~\eqref{eq:wp-open-risksharing}。
+
+在封闭与开放全部五种静态和动态方程建立完毕后，本教程余下各章将依次推进三个层面：
+\begin{enumerate}
+  \item 第~\ref{sec:wp-welfare}~章从稳态终身效用出发，推导五种制度间的福利差分解、消费等价变动公式与双边参与区间（对应原论文 Table 2 与 Figure 1–4）；
+  \item 第~\ref{sec:wp-loglin}~章对全部核心方程执行一阶对数线性化，解析拆解生产率、隐私与跨境成本冲击的传导通道（对应原论文 Figure 7–11）；
+  \item 第~\ref{sec:audit-four}~章与第~\ref{sec:fixes-four}~章回到本章和第~\ref{sec:wp-closed-ss}~章埋下的全部线索——企业稳态负利润与有限最优失效、开放嵌套 CES 加成五倍跳变、贸易与数据壁垒楔子 $(d_P-1)P_F Y_F$ 及 $(d_D^*-1)P_{\varphi,F}\varphi_F$ 在资源约束中的去向缺失、以及不对称稳态下单位权重风险分担隐含的永久消费转移——逐一完成数学诊断与逐式修复推导。
+\end{enumerate}

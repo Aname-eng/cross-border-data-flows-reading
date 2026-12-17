@@ -1,0 +1,1786 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生产、贸易与跨境数据流动｜逐页演讲稿与模型改错详解手册</title>
+<style>
+:root {
+  --bg: #FFFFFF;
+  --surface: #FAFBFD;
+  --ink: #1F2937;
+  --muted: #5B6472;
+  --line: #DCE2EA;
+  --line-nankai: #D9C3D3;
+  --nankai: #6E1B57;
+  --nankai-dark: #541242;
+  --nankai-soft: #F7F2F6;
+  --blue: #1E4E8C;
+  --blue-soft: #F3F6FA;
+  --teal: #0F766E;
+  --teal-soft: #EEF8F6;
+  --red: #B42318;
+  --red-soft: #FDF2F2;
+  --red-border: #F2C4C0;
+  --green: #1B6B46;
+  --green-soft: #EEF7F2;
+  --green-border: #B7DEC9;
+  --sidebar-w: 276px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Microsoft YaHei", "Noto Sans SC", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.72;
+}
+
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--nankai);
+}
+.masthead-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.brand-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--nankai);
+  line-height: 1.25;
+}
+.brand-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.mast-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid var(--line-nankai);
+  color: var(--nankai);
+  background: var(--nankai-soft);
+  transition: background .15s, color .15s;
+}
+.btn:hover {
+  background: var(--nankai);
+  color: #FFFFFF;
+}
+.btn-primary {
+  background: var(--nankai);
+  color: #FFFFFF;
+  border-color: var(--nankai);
+}
+.btn-primary:hover {
+  background: var(--nankai-dark);
+}
+
+.page-shell {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 28px 24px 72px;
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.sidebar {
+  position: sticky;
+  top: 78px;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--nankai);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.nav-group-title {
+  margin: 12px 0 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--nankai);
+}
+.nav-group-title:first-child { margin-top: 0; }
+.nav-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  margin: 2px 0;
+  border-radius: 6px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.nav-link small {
+  color: var(--muted);
+  font-size: 11.5px;
+  flex-shrink: 0;
+}
+.nav-link:hover {
+  background: var(--nankai-soft);
+  color: var(--nankai);
+}
+.nav-link.nav-audit:hover {
+  background: var(--red-soft);
+  color: var(--red);
+}
+.nav-link.nav-repair:hover {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.main-col { min-width: 0; }
+.hero-panel {
+  padding: 28px 30px;
+  margin-bottom: 28px;
+  border: 1px solid var(--line-nankai);
+  border-left: 6px solid var(--nankai);
+  border-radius: 10px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FAF5F9 100%);
+}
+.hero-eyebrow {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--nankai);
+  margin-bottom: 6px;
+}
+.hero-panel h1 {
+  margin: 0 0 6px;
+  font-size: 28px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.hero-en {
+  font-size: 15px;
+  color: var(--muted);
+  font-style: italic;
+  margin-bottom: 12px;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  font-size: 13.5px;
+  color: var(--ink);
+  margin-top: 10px;
+}
+.hero-meta span {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+}
+
+.chapter-block { margin-bottom: 34px; }
+.sec-head-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  background: var(--nankai-soft);
+  border-left: 5px solid var(--nankai);
+}
+.sec-head-bar.is-audit {
+  background: var(--red-soft);
+  border-left-color: var(--red);
+}
+.sec-head-bar.is-repair {
+  background: var(--green-soft);
+  border-left-color: var(--green);
+}
+.sec-head-bar h2 {
+  margin: 0;
+  font-size: 19px;
+  color: var(--nankai);
+}
+.sec-head-bar.is-audit h2 { color: var(--red); }
+.sec-head-bar.is-repair h2 { color: var(--green); }
+.sec-count {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.slide-card {
+  margin-bottom: 18px;
+  padding: 18px 22px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  scroll-margin-top: 84px;
+}
+.slide-card.is-audit { border-left: 4px solid var(--red); }
+.slide-card.is-repair { border-left: 4px solid var(--green); }
+.slide-card.is-divider { background: #FCFDFF; border-left: 4px solid var(--blue); }
+.slide-card.is-appendix { background: #FAFBFD; border-left: 4px solid var(--muted); }
+
+.slide-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.slide-head-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.slide-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.badge-nankai { background: var(--nankai-soft); color: var(--nankai); }
+.badge-blue { background: var(--blue-soft); color: var(--blue); }
+.badge-red { background: var(--red-soft); color: var(--red); }
+.badge-green { background: var(--green-soft); color: var(--green); }
+.badge-muted { background: #EEF2F6; color: #475569; }
+
+.slide-kicker { font-size: 12px; color: var(--muted); }
+.slide-jump {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--nankai);
+  text-decoration: none;
+}
+.slide-jump:hover { text-decoration: underline; }
+.slide-title {
+  margin: 0 0 10px;
+  font-size: 18px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.cue-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.cue-pill {
+  font-size: 12.5px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  border: 1px solid #D7E3F3;
+}
+
+.eq-strip {
+  margin: 10px 0 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--nankai-soft);
+  border-left: 3.5px solid var(--nankai);
+  overflow-x: auto;
+}
+.slide-card.is-audit .eq-strip {
+  background: var(--red-soft);
+  border-left-color: var(--red);
+}
+.slide-card.is-repair .eq-strip {
+  background: var(--green-soft);
+  border-left-color: var(--green);
+}
+.eq-item + .eq-item {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(110, 27, 87, 0.22);
+}
+.eq-cap {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--nankai);
+  margin-bottom: 4px;
+}
+.slide-card.is-audit .eq-cap { color: var(--red); }
+.slide-card.is-repair .eq-cap { color: var(--green); }
+.eq-math { font-size: 15px; }
+
+.takeaway-snippet {
+  margin: 8px 0 12px;
+  padding: 9px 14px;
+  border-radius: 6px;
+  background: var(--teal-soft);
+  border-left: 3.5px solid var(--teal);
+  font-size: 14px;
+}
+
+.speech-box {
+  margin-top: 8px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.speech-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--nankai);
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+.speech-box p { margin: 0 0 8px; text-align: justify; }
+.speech-box p:last-child { margin-bottom: 0; }
+.slide-foot { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+.slide-foot a { color: var(--nankai); }
+
+.appendix-manual {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 3px solid var(--nankai);
+}
+.section-banner {
+  padding: 22px 26px;
+  border-radius: 10px;
+  margin-bottom: 24px;
+  border: 1px solid var(--red-border);
+  border-left: 6px solid var(--red);
+  background: var(--red-soft);
+}
+.section-banner.banner-green {
+  border-color: var(--green-border);
+  border-left-color: var(--green);
+  background: var(--green-soft);
+}
+.banner-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--red);
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+.section-banner.banner-green .banner-eyebrow { color: var(--green); }
+.section-banner h2 { margin: 0 0 8px; font-size: 24px; color: var(--ink); }
+.section-banner p { margin: 0; font-size: 14.5px; color: #374151; }
+
+.manual-block {
+  margin-bottom: 28px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #FFFFFF;
+  scroll-margin-top: 84px;
+}
+.manual-block h3 {
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid var(--line-nankai);
+  font-size: 19px;
+  color: var(--nankai);
+}
+.manual-block h4 { margin: 18px 0 8px; font-size: 16px; color: var(--blue); }
+.manual-block p { margin: 0 0 10px; text-align: justify; }
+
+.eq-box-manual {
+  margin: 10px 0 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--nankai-soft);
+  border-left: 4px solid var(--nankai);
+  max-width: 100%;
+  overflow-x: auto;
+}
+.repair-card .eq-box-manual,
+.callout-card .eq-box-manual {
+  font-size: 0.86em;
+  padding: 8px 10px;
+}
+.eq-box-manual.red { background: var(--red-soft); border-left-color: var(--red); }
+mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+}
+
+.table-scroll { overflow-x: auto; margin: 12px 0; }
+.acad-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.2px;
+  line-height: 1.48;
+}
+.acad-table thead th {
+  padding: 8px 8px;
+  text-align: left;
+  color: var(--nankai);
+  background: var(--nankai-soft);
+  border-top: 2px solid var(--nankai);
+  border-bottom: 1.5px solid var(--nankai);
+  font-weight: 700;
+}
+.acad-table tbody td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.acad-table tbody tr:last-child td { border-bottom: 2px solid var(--nankai); }
+.acad-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.acad-table .neg { color: var(--red); font-weight: 700; }
+.acad-table .pos { color: var(--green); font-weight: 700; }
+
+.tag-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tag-pill.red { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border); }
+
+.callout-grid, .repair-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 12px 0;
+}
+.callout-card {
+  min-width: 0;
+  overflow-wrap: break-word;
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--nankai);
+  background: var(--surface);
+}
+.callout-card.red { border-top-color: var(--red); background: #FFFAFA; }
+.callout-card.green { border-top-color: var(--green); background: #F7FCF9; }
+.callout-card.blue { border-top-color: var(--blue); background: #F8FAFD; }
+.callout-title { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+
+.repair-card {
+  min-width: 0;
+  overflow-wrap: break-word;
+  padding: 15px 17px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #FFFFFF;
+}
+.repair-card.green { border-left: 4px solid var(--green); background: #F8FCF9; }
+.repair-card.nankai { border-left: 4px solid var(--nankai); background: #FCF9FB; }
+.repair-card.blue { border-left: 4px solid var(--blue); background: #F7FAFD; }
+.repair-tag { font-size: 12px; font-weight: 700; color: var(--green); margin-bottom: 4px; }
+.repair-card.nankai .repair-tag { color: var(--nankai); }
+.repair-card.blue .repair-tag { color: var(--blue); }
+.repair-card h5 { margin: 0 0 6px; font-size: 15.5px; color: var(--ink); }
+.repair-card p { margin: 0 0 8px; font-size: 14px; }
+.repair-card p:last-child { margin-bottom: 0; }
+
+.roadmap-list { margin: 8px 0 0 20px; padding: 0; }
+.roadmap-list li { margin-bottom: 8px; }
+code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--nankai-soft);
+  color: var(--nankai);
+  font-size: 0.9em;
+}
+.doc-footer {
+  margin-top: 32px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 980px) {
+  .page-shell { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .callout-grid, .repair-grid { grid-template-columns: 1fr; }
+}
+
+@media print {
+  @page { size: A4; margin: 16mm 15mm 18mm; }
+  .masthead, .sidebar, .slide-jump { display: none !important; }
+  .page-shell { display: block; padding: 0; max-width: none; }
+  body { font-size: 11pt; line-height: 1.55; }
+  .slide-card, .manual-block, .eq-box-manual, .callout-card, .repair-card {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+  .appendix-manual { break-before: page; }
+}
+</style>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <img class="brand-logo" src="assets/nankai-logo.png" alt="南开大学校徽" onerror="this.style.display='none'">
+      <div>
+        <div class="brand-title">生产、贸易与跨境数据流动 · 演讲稿与模型改错详解手册</div>
+        <div class="brand-sub">南开大学 · 云鹰读书会｜CCWZ (NBER WP 31416, 2025 修订版)</div>
+      </div>
+    </div>
+    <div class="mast-actions">
+      <a class="btn" href="index.html">主汇报课件</a><a class="btn" href="#correction-appendix">直达改错详解</a><a class="btn" href="扩展与改错演讲稿.html">切换至扩展专题稿</a>
+      <button class="btn btn-primary" type="button" onclick="window.print()">打印 / 存为 PDF</button>
+    </div>
+  </div>
+</header>
+
+<div class="page-shell">
+  <aside class="sidebar" aria-label="文档目录">
+    <div class="nav-group-title">一、逐页演讲稿（43 页）</div><a class="nav-link" href="#sec-group-00"><span>封面与汇报导航</span><small>P01–P02</small></a><a class="nav-link" href="#sec-group-01"><span>01 · 引言与研究问题</span><small>P03–P04</small></a><a class="nav-link" href="#sec-group-02"><span>02 · 模型设定与核心公式推导</span><small>P05–P12</small></a><a class="nav-link" href="#sec-group-03"><span>03 · 稳态均衡、福利与政策发现</span><small>P13–P18</small></a><a class="nav-link" href="#sec-group-04"><span>04 · 过渡动态与冲击传导</span><small>P19–P23</small></a><a class="nav-link nav-audit" href="#sec-group-05"><span>05 · 论文模型硬伤诊断</span><small>P24–P29</small></a><a class="nav-link nav-repair" href="#sec-group-06"><span>06 · 逐项改错与模型修复方案</span><small>P30–P34</small></a><a class="nav-link" href="#sec-group-07"><span>07 · 文献脉络、拓展与结语</span><small>P35–P38</small></a><a class="nav-link" href="#sec-group-A"><span>精选问答附录（A1–A5）</span><small>P39–P43</small></a><div class="nav-group-title">二、模型硬伤与改错专题</div><a class="nav-link nav-audit" href="#app-overview"><span>四项硬伤总览表</span><small>汇总</small></a><a class="nav-link nav-audit" href="#app-flaw1"><span>硬伤一：有限最优与停购</span><small>详解</small></a><a class="nav-link nav-audit" href="#app-flaw2"><span>硬伤二：嵌套 CES 加成</span><small>详解</small></a><a class="nav-link nav-repair" href="#app-flaw34"><span>硬伤三/四、局部修正与重算</span><small>方案</small></a>
+  </aside>
+
+  <main class="main-col">
+    <section class="hero-panel">
+      <div class="hero-eyebrow">云鹰读书会 · 完整逐页演讲稿与方程级改错手册</div>
+      <h1>生产、贸易与跨境数据流动</h1>
+      <div class="hero-en">Production, Trade, and Cross-Border Data Flows — Chang, Cong, Wang &amp; Zhang (NBER WP 31416, 2025 rev.)</div>
+      <p style="margin:0;">本手册与交互式 Reveal.js 主汇报课件逐页同步，完整收录全部 <strong>43 页</strong>（38 页主线 + 5 页精选问答附录）的页面标题、核心公式、配图提示与逐页演讲稿，并附《原论文四项模型硬伤与逐项改错详解》专题附录，支持浏览器直接阅读与 A4 打印。</p>
+      <div class="hero-meta">
+        <span>主线页数：38 页</span>
+        <span>问答附录：5 页</span>
+        <span>符号与数值校验：23/23 项通过</span>
+      </div>
+    </section>
+
+    <section class="chapter-block" id="sec-group-00">
+  <div class="sec-head-bar"><h2>封面与汇报导航</h2><span class="sec-count">2 页</span></div>
+<article class="slide-card" id="slide-cover">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 01 页</span>
+    </div>
+    <a class="slide-jump" href="index.html#/cover">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">封面</h3>
+  <div class="cue-row"><span class="cue-pill">配图：南开大学校徽</span></div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>各位老师、各位同学大家好。今天我们一起研读 Chang、Cong、Wang 和 Zhang 合作的工作论文 <em>Production, Trade, and Cross-Border Data Flows</em>，即 NBER Working Paper 31416 的 2025 年 3 月修订版。这篇论文在国际贸易与数据经济学的交叉方向上给出了一个完整的两国动态一般均衡框架，把消费者产生的原始数据、数据商加工的工作数据、企业积累的数据存量以及跨国商品贸易放进了同一个模型里。今天的汇报分成两大半：前 60% 的篇幅系统还原论文的问题设定、公式推导、稳态福利与过渡动态；后 35% 左右聚焦我们对模型方程的独立核查，逐一剖析四处核心模型问题，并给出可以直接落到方程层面的修复方案，收尾部分再梳理文献脉络与后续拓展方向。</p>
+  </div>
+</article>
+<article class="slide-card" id="slide-toc">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 02 页</span>
+      <span class="slide-kicker">CONTENTS · 汇报脉络</span>
+    </div>
+    <a class="slide-jump" href="index.html#/toc">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">目录</h3>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>整份报告按七个主线章节加五页问答附录展开。第一到第四章完整讲透 CCWZ 原论文，涵盖现实背景、核心方程推导、稳态福利与政策、以及第四节的过渡动态。第五章和第六章是我们这次精读的重点增量：把四个经得起代数推敲的模型问题讲透，同时每一项都给出精确到替换哪条方程的改错方案。第七章回到文献脉络与可拓展方向。我们先进入第一章。</p>
+  </div>
+  <div class="slide-foot">来源：云鹰读书会 · 报告导航（点击条目可跳转对应章节）</div>
+</article>
+</section><section class="chapter-block" id="sec-group-01">
+  <div class="sec-head-bar"><h2>01 · 引言与研究问题</h2><span class="sec-count">2 页</span></div>
+<article class="slide-card" id="slide-intro-motivation">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 03 页</span>
+      <span class="slide-kicker">01 · 引言与研究问题</span>
+    </div>
+    <a class="slide-jump" href="index.html#/intro-motivation">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">数据要素的特殊性为何重写国际贸易问题</h3>
+  <div class="takeaway-snippet"><strong>核心研究问题：</strong>（1）国家间数据利用能力差距如何影响商品贸易意愿？（2）跨境数据流动如何重塑跨国分工、福利与政策选择？（3）数据积累与开放如何改变宏观冲击的国际传导？</div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>为什么需要在国际贸易模型里单独引入数据要素？传统贸易理论处理的是具有竞争性的资本、劳动与中间品，一吨钢材用在本国就不能再用在外国。数据有三个鲜明特征：第一，原始记录具备非竞争性，同一批用户行为日志可以同时服务国内与海外企业，但把它清洗成面向特定市场的工作数据仍要消耗真实劳动；第二，家庭供数承担隐私风险，一旦数据跨国流动，来源国居民承担隐私成本，使用国企业获得生产率提升，最终品又通过贸易在两国间配置，来源地、加工地、使用地和消费地四个环节清晰分开；第三，现实中欧盟 GDPR、数据本地化法令和各类出境限制使数据壁垒与商品关税交织在一起。CCWZ 正是围绕这三个问题搭建两国一般均衡框架。</p>
+  </div>
+  <div class="slide-foot">来源：Chang, Cong, Wang &amp; Zhang (2025 rev.), §1 Introduction, pp. 1–5.</div>
+</article>
+<article class="slide-card" id="slide-intro-findings">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 04 页</span>
+      <span class="slide-kicker">01 · 引言与研究问题</span>
+    </div>
+    <a class="slide-jump" href="index.html#/intro-findings">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">论文主要发现与本次报告的分析架构</h3>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>这一页把整场报告的地图一次亮出来。左边是 CCWZ 原论文给出的五条核心结论，涵盖稳态参与区间、跨国数据错位、政策博弈和动态冲击传导。右边预告我们下半场的独立模型核查：我们在逐式复核附录方程时，发现论文在企业动态最优化、开放经济两层 CES 加成、政策壁垒入账以及不对称稳态风险分担这四个环节存在结构性问题。把原论文机制讲清楚，再把这四处问题和具体改错方程落到实处，是我们今天精读的核心目标。下面正式进入第二章模型推导。</p>
+  </div>
+  <div class="slide-foot">来源：CCWZ (2025 rev.), Abstract &amp; §1–§4；后半场详见 §05–§06。</div>
+</article>
+</section><section class="chapter-block" id="sec-group-02">
+  <div class="sec-head-bar"><h2>02 · 模型设定与核心公式推导</h2><span class="sec-count">8 页</span></div>
+<article class="slide-card is-divider" id="slide-sec-02">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-blue">第 05 页</span>
+    </div>
+    <a class="slide-jump" href="index.html#/sec-02">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">02 · 模型设定与核心公式推导</h3>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>第二章分七页把模型骨架完整推导一遍。我们遵循国际贸易理论汇报的习惯，先界定变量口径与期内时序，再逐个主体写清目标函数、约束与一阶条件，随后把五种开放制度的一般均衡闭合起来。</p>
+  </div>
+  <div class="slide-foot">来源：云鹰读书会 · 02 模型设定与核心公式推导（CCWZ §2 &amp; Appendix A）</div>
+</article>
+<article class="slide-card" id="slide-three-objects">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 06 页</span>
+      <span class="slide-kicker">02 · 模型设定与核心公式推导</span>
+    </div>
+    <a class="slide-jump" href="index.html#/three-objects">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">三个数据对象、下标口径与期内时序</h3>
+  <div class="eq-strip">
+    <div class="eq-item"><div class="eq-cap">数据存量更新与资本时序（期初预定、下期生效）</div><div class="eq-math">$$
+K_{t+1} = (1-\delta_K)K_t + I_t, \qquad \Phi_{i,t+1} = (1-\delta_\Phi)\Phi_{i,t} + \varphi_t
+$$</div></div>
+  </div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>读懂 CCWZ 的第一步，是把三个数据变量清晰分开。家庭提供的是原始数据 $D_t$，它是消费活动的副产品，本身不能直接进入工厂生产；数据商雇佣劳动，把原始数据清洗并适配为面向特定市场的工作数据流 $\varphi$；中间品企业购入工作数据后，积累为企业自身的数据存量 $\Phi_{i,t}$。注意这里的时序：当期生产用的是期初已经存在的存量 $\Phi_{i,t}$，当期花钱买的新工作数据 $\varphi_t$ 到下一期才转化为 $\Phi_{i,t+1}$。所以企业买数据不像买电、买钢材那样做静态边际产出比较，属于动态资产定价问题。另外务必记住论文的上下标规则：下标 $H$ 或 $F$ 代表产地，上标星号代表使用地，所以 $\varphi_{H,t}^*$ 是本国加工出口给外国用的数据。</p>
+  </div>
+  <div class="slide-foot">来源：CCWZ (2025 rev.), §2.1–§2.2, eqs. (2)–(3), (8)；符号全表见 <a href="#slide-a1-notation">附录 A1</a>。</div>
+</article>
+<article class="slide-card" id="slide-model-stage">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 07 页</span>
+      <span class="slide-kicker">02 · 模型设定与核心公式推导</span>
+    </div>
+    <a class="slide-jump" href="index.html#/model-stage">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">两国一般均衡框架：四阶段交互结构</h3>
+  <div class="cue-row"><span class="cue-pill">交互图解：两国一般均衡四阶段分步流向图（原课件支持 4 阶段逐步展开）</span></div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>我们用这张四阶段互动图把两国主体串联起来。点击阶段一：本国 H 和外国 F 的消费者在消费商品时产生原始数据 $D_H$ 和 $D_F$，并在隐私成本与数据报酬之间权衡。阶段二：两国数据商各自买入本国原始数据，消耗不同的加工劳动，同时生产面向国内和出口的工作数据——虚线箭头就是跨境流动的工作数据 $\varphi_{H}^*$ 与 $\varphi_{F}$，同一批原始数据在这里实现跨国非竞争复用。阶段三：两国中间品企业用 CES 技术合成本国与进口工作数据，并积累成可折旧的企业数据存量 $\Phi_H, \Phi_F$。阶段四：企业以资本、劳动和数据存量生产差异化中间品，通过批发商与最终品部门在两国间开展商品贸易。整套模型把四个地理环节和两条跨境流闭合在一般均衡里。</p>
+  </div>
+  <div class="slide-foot">来源：CCWZ (2025 rev.), §2.1–§2.2, pp. 8–13；按模型方程绘制。</div>
+</article>
+<article class="slide-card" id="slide-household-foc">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 08 页</span>
+      <span class="slide-kicker">02 · 模型设定与核心公式推导</span>
+    </div>
+    <a class="slide-jump" href="index.html#/household-foc">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">家庭效用最大化：消费、劳动、供数与资本 Euler</h3>
+  <div class="eq-strip">
+    <div class="eq-item"><div class="eq-math">$$
+\max_{\{C_t,N_t,D_t,K_{t+1},B_t\}} \mathbb{E}_0 \sum_{t=0}^{\infty}\beta^t \left[\frac{C_t^{1-\sigma}}{1-\sigma} - \Omega\frac{N_t^{1+\eta}}{1+\eta} - \Pi(1+b\mathbb{I})\pi_t D_t^2\right]
+$$</div></div>
+    <div class="eq-item"><div class="eq-math">$$
+C_t + K_{t+1} + B_t = w_t N_t + (r_t+1-\delta_K)K_t + R_{t-1}B_{t-1} + P_{D,t}D_t + F_t
+$$</div></div>
+    <div class="eq-item"><div class="eq-math">$$
+\lambda_t = C_t^{-\sigma}
+$$</div></div>
+    <div class="eq-item"><div class="eq-math">$$
+w_t = \Omega C_t^\sigma N_t^\eta
+$$</div></div>
+    <div class="eq-item"><div class="eq-math">$$
+P_{D,t} = 2\kappa\pi_t D_t C_t^\sigma
+$$</div></div>
+    <div class="eq-item"><div class="eq-math">$$
+M_{t,t+1} \equiv \beta\left(\frac{C_{t+1}}{C_t}\right)^{-\sigma}
+$$</div></div>
+    <div class="eq-item"><div class="eq-math">$$
+1 = \mathbb{E}_t\big[M_{t,t+1}(r_{t+1}+1-\delta_K)\big]
+$$</div></div>
+  </div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>来看家庭部门的推导。家庭效用由三项构成：CRRA 消费效用、总劳动负效用，以及二次型原始数据隐私损失。注意隐私项前有指示变量 $\mathbb{I}$：如果本国允许数据出口，$\mathbb{I}=1$，隐私损失乘上 $1+b$，反映数据出境后的额外泄露与滥用风险；如果仅进口不出口，$\mathbb{I}=0$。我们先用资本更新方程消去投资 $I_t$，令拉格朗日乘子为 $\lambda_t$。对消费求导得 $\lambda_t=C_t^{-\sigma}$；对劳动求导得到标准劳动供给方程 $w_t=\Omega C_t^\sigma N_t^\eta$，这里的 $N_t$ 是生产劳动和数据加工劳动之和；对原始数据 $D_t$ 求导得到供数一阶条件 $P_{D,t}=2\kappa\pi_t D_t C_t^\sigma$，说明数据报酬必须覆盖隐私边际效用损失。跨期上，定义随机贴现因子 $M_{t,t+1}$，资本积累给出一期标准 Euler 方程，确定性稳态下租金率固定为 $\beta^{-1}-1+\delta_K$。</p>
+  </div>
+  <div class="slide-foot">来源：CCWZ (2025 rev.), §2.1–§2.2, eqs. (1)–(2) &amp; Appendix A.1–A.2；<i>F<sub>t</sub></i> 为中间品企业净利润分红。</div>
+</article>
+<article class="slide-card" id="slide-ces-layers">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 09 页</span>
+      <span class="slide-kicker">02 · 模型设定与核心公式推导</span>
+    </div>
+    <a class="slide-jump" href="index.html#/ces-layers">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">两层商品 CES 与工作数据 CES 聚合</h3>
+  <div class="eq-strip">
+    <div class="eq-item"><div class="eq-cap">外层（最终品跨品种整合，弹性 $\rho=21$）</div><div class="eq-math">$$
+Y_t = \left[\int_0^1 Y_{i,t}^{\frac{\rho-1}{\rho}}\,di\right]^{\frac{\rho}{\rho-1}} \implies Y_{i,t} = \left(\frac{P_{i,t}}{P_t}\right)^{-\rho} Y_t
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">内层（批发品跨国合成，弹性 $m=5$）</div><div class="eq-math">$$
+Y_{i,t} = \left[Y_{H,i,t}^{\frac{m-1}{m}} + Y_{F,i,t}^{\frac{m-1}{m}}\right]^{\frac{m}{m-1}}
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">企业复合工作数据技术（本国权重 $\chi=0.5$）</div><div class="eq-math">$$
+\varphi_t = \left[\chi^{\frac{1}{\omega}}\varphi_{H,t}^{\frac{\omega-1}{\omega}} + (1-\chi)^{\frac{1}{\omega}}\varphi_{F,t}^{\frac{\omega-1}{\omega}}\right]^{\frac{\omega}{\omega-1}}
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">最小成本价格指数与条件需求（$p_{F,t} = d_D^* f_t P_{\varphi,F,t}$）</div><div class="eq-math">$$
+q_t \equiv P_{\varphi,t} = \left[\chi p_{H,t}^{1-\omega} + (1-\chi)p_{F,t}^{1-\omega}\right]^{\frac{1}{1-\omega}}
+$$</div></div>
+    <div class="eq-item"><div class="eq-math">$$
+\frac{\varphi_{F,t}}{\varphi_{H,t}} = \frac{1-\chi}{\chi}\left(\frac{d_D^* f_t P_{\varphi,F,t}}{P_{\varphi,H,t}}\right)^{-\omega}
+$$</div></div>
+  </div>
+  <div class="takeaway-snippet"><strong>三条替代弹性分工明确：</strong>$\rho$ 刻画最终品品种间替代，$m$ 刻画本国与进口商品替代，$\omega$ 刻画本国与进口工作数据替代；$d_D^*$ 为外国数据出口壁垒（即本国进口乘数），$f_t$ 为跨境数据成本冲击。</div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>开放经济里有三套 CES 聚合结构，千万不要把它们的替代弹性混在一起。左边是商品侧的两层嵌套：外层最终品生产商按弹性 $\rho=21$ 把连续测度的品种 $Y_{i,t}$ 合成最终品；内层批发商再把同品种下本国生产的 $Y_{H,i,t}$ 与进口的 $Y_{F,i,t}$ 按弹性 $m=5$ 合成批发品 $Y_{i,t}$，进口商品要乘上壁垒乘数 $d_P$。大家先记住这个“外层 $\rho$、内层 $m$”的嵌套顺序，到第五章核查硬伤二时我们会看到它对企业加成产生了重要影响。右边是数据侧：企业用权重 $\chi$、替代弹性 $\omega$ 的 CES 技术把国内工作数据 $\varphi_{H,t}$ 和进口工作数据 $\varphi_{F,t}$ 合成为复合数据流 $\varphi_t$。最小化采购成本后，两项条件需求相除即可得到清晰的来源替换式：进口有效价格相对上涨 1%，进口与国内数据之比条件下降 $\omega\%$。</p>
+  </div>
+  <div class="slide-foot">来源：CCWZ (2025 rev.), §2.2, eqs. (6), (9) &amp; Appendix A.1–A.2, eqs. (A.1)–(A.4).</div>
+</article>
+<article class="slide-card" id="slide-firm-euler">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 10 页</span>
+      <span class="slide-kicker">02 · 模型设定与核心公式推导</span>
+    </div>
+    <a class="slide-jump" href="index.html#/firm-euler">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">中间品企业生产技术与数据投资 Euler 方程</h3>
+  <div class="eq-strip">
+    <div class="eq-item"><div class="eq-cap">数据增强资本的 Cobb–Douglas 技术</div><div class="eq-math">$$
+T_{i,t} \equiv Y_{H,i,t} + Y_{H,i,t}^* = A_t\big(\Phi_{i,t}^\xi k_{i,t}\big)^\alpha n_{i,t}^{1-\alpha} = A_t \Phi_{i,t}^{\alpha\xi} k_{i,t}^\alpha n_{i,t}^{1-\alpha}
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">给定 $\Phi_{i,t}$ 的静态成本最小化</div><div class="eq-math">$$
+r_t k_{i,t} = \alpha\,MC_t T_{i,t}, \qquad w_t n_{i,t} = (1-\alpha)\,MC_t T_{i,t}
+$$</div></div>
+    <div class="eq-item"><div class="eq-math">$$
+MC_t(\Phi_{i,t}) = \frac{1}{A_t\Phi_{i,t}^{\alpha\xi}}\left(\frac{r_t}{\alpha}\right)^\alpha\left(\frac{w_t}{1-\alpha}\right)^{1-\alpha}
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">采购 FOC 与存量包络条件（$q_t \equiv P_{\varphi,t}$）</div><div class="eq-math">$$
+q_t = \mathbb{E}_t\big[M_{t,t+1} V_{\Phi,t+1}\big], \quad V_{\Phi,t} = \alpha\xi MC_t\frac{T_t}{\Phi_t} + (1-\delta_\Phi)q_t
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">代回得到数据投资 Euler 方程</div><div class="eq-math">$$
+q_t = \mathbb{E}_t\!\left[M_{t,t+1}\left(\alpha\xi MC_{t+1}\frac{T_{t+1}}{\Phi_{t+1}} + (1-\delta_\Phi)q_{t+1}\right)\right]
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">确定性稳态数据使用者成本（$u_\Phi \equiv \beta^{-1}-1+\delta_\Phi$）</div><div class="eq-math">$$
+u_\Phi q \Phi = \alpha\xi MC\,T \implies q\varphi = \frac{\alpha\xi\delta_\Phi}{u_\Phi}\,MC\,T
+$$</div></div>
+  </div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>中间品企业是全篇模型的发动机。先看左边：生产函数把数据存量 $\Phi_{i,t}^\xi$ 与实物资本 $k_{i,t}$ 结合，展开括号后数据存量的实际产出弹性是 $\alpha\xi$。固定期初存量 $\Phi_{i,t}$ 对资本和劳动做成本最小化，得到随 $\Phi_{i,t}^{-\alpha\xi}$ 下降的当期边际成本 $MC_t$。注意 $MC_t$ 仅含当期生产投入，不包含面向下一期的新数据采购支出 $q_t\varphi_t$。再看右边：用 Bellman 方程推导动态数据采购条件。今天多买一单位工作数据付出价格 $q_t$，下一期多出一单位数据存量，带来两项收益——一是降低下期边际成本对应的影子产出收益 $\alpha\xi MC_{t+1}T_{t+1}/\Phi_{t+1}$，二是折旧后留存的 $(1-\delta_\Phi)$ 单位资产价值。到了确定性稳态，令使用者成本率 $u_\Phi = \beta^{-1}-1+\delta_\Phi$，立刻得到简洁的稳态关系 $u_\Phi q\Phi = \alpha\xi MC\,T$。这个式子在第五章核查企业利润时会直接用到。</p>
+  </div>
+  <div class="slide-foot">来源：CCWZ (2025 rev.), eqs. (4), (7) &amp; Appendix A.1–A.2；稳态数据采购支出占比 <i>s<sub>φ</sub></i> = αξδ<sub>Φ</sub> / <i>u</i><sub>Φ</sub>。</div>
+</article>
+<article class="slide-card" id="slide-intermediary">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 11 页</span>
+      <span class="slide-kicker">02 · 模型设定与核心公式推导</span>
+    </div>
+    <a class="slide-jump" href="index.html#/intermediary">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">数据商：跨国非竞争加工与零利润条件</h3>
+  <div class="eq-strip">
+    <div class="eq-item"><div class="eq-cap">国内用与出口用工作数据生产技术</div><div class="eq-math">$$
+\varphi_{H,t} = B D_t^\gamma l_{H,t}^{1-\gamma}, \qquad \varphi_{H,t}^* = B D_t^\gamma (l_{H,t}^*)^{1-\gamma}
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">数据商总收入与优化目标（$\mathcal{V}_t = p_{H,t}\varphi_{H,t} + p_{H,t}^*\varphi_{H,t}^*$）</div><div class="eq-math">$$
+\max_{D_t,\,l_{H,t},\,l_{H,t}^*} \;\mathcal{V}_t - P_{D,t}D_t - w_t(l_{H,t}+l_{H,t}^*)
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">原始数据边际价值两地相加</div><div class="eq-math">$$
+P_{D,t}D_t = \gamma\big(p_{H,t}\varphi_{H,t} + p_{H,t}^*\varphi_{H,t}^*\big) = \gamma\mathcal{V}_t
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">两目的地加工劳动需求与相对配置</div><div class="eq-math">$$
+w_t l_{H,t} = (1-\gamma)p_{H,t}\varphi_{H,t},\quad w_t l_{H,t}^* = (1-\gamma)p_{H,t}^*\varphi_{H,t}^*
+$$</div></div>
+    <div class="eq-item"><div class="eq-math">$$
+\frac{l_{H,t}^*}{l_{H,t}} = \left(\frac{p_{H,t}^*}{p_{H,t}}\right)^{1/\gamma}
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">自由进入零利润与供数联立</div><div class="eq-math">$$
+P_{D,t}D_t + w_t(l_{H,t}+l_{H,t}^*) = \mathcal{V}_t, \qquad D_t^2 = \frac{\gamma\mathcal{V}_t}{2\kappa\pi_t C_t^\sigma}
+$$</div></div>
+  </div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>数据商是论文模型设计的一大亮点，它把“数据可复制”和“数据并非免费”同时放进方程里。看左边两条生产函数：本国数据商向家庭买一次原始数据 $D_t$，这批 $D_t$ 可以同时完整进入面向国内的加工线和面向海外的加工线，没有 $D_H+D_H^*=D$ 的分割限制，这就是原始数据的跨国非竞争性。但两个方向各自需要独立的清洗与适配劳动 $l_H$ 和 $l_H^*$，因此工作数据跨境仍然有真实资源成本。看右边的一阶条件：因为 $D_t$ 同时贡献两项收入，原始数据的边际价值等于国内与出口两项数据销售额之和乘以 $\gamma$；两项加工劳动分别拿走各自销售额的 $1-\gamma$。两者相加恰好等于总收入 $\mathcal{V}_t$，数据商利润为零。随后联立家庭的供数条件，可以看到原始数据供给量 $D_t$ 随两地总销售价值 $\mathcal{V}_t$ 上升、随隐私成本 $\kappa\pi_t$ 和消费水平 $C_t^\sigma$ 下降。</p>
+  </div>
+  <div class="slide-foot">来源：CCWZ (2025 rev.), §2.1–§2.2, eqs. (5), (10)–(11) &amp; Appendix A.1–A.2, eq. (A.5).</div>
+</article>
+<article class="slide-card" id="slide-regimes">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 12 页</span>
+      <span class="slide-kicker">02 · 模型设定与核心公式推导</span>
+    </div>
+    <a class="slide-jump" href="index.html#/regimes">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">五种开放制度切换与一般均衡闭合</h3>
+  <div class="eq-strip">
+    <div class="eq-item"><div class="eq-cap">原文跨国消费风险分担条件（p. 13）</div><div class="eq-math">$$
+\left(\frac{C_t^*}{C_t}\right)^{-\sigma} = P_t^*
+$$</div></div>
+  </div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>把前面所有主体的条件合起来，再配上五种开放制度切换，第二章的模型就闭合了。CCWZ 在同一套偏好与技术下比较五种经济：封闭经济作为参与基准；仅商品贸易关闭跨境数据流并设 $\varphi=\varphi_H$；两种单向数据流分别打开一国的出口隐私指示量 $\mathbb{I}$；完全开放则允许商品与工作数据双向流通。市场出清包括最终品、劳动、资本、四条工作数据流以及债券市场出清，原文在第 13 页用 $(C_t^*/C_t)^{-\sigma}=P_t^*$ 闭合两国消费关系。注意这里两个伏笔：一是仅商品贸易直接把聚合式改为 $\varphi=\varphi_H$，二是这条风险分担式直接把两国权重比设为 1。它们在第五章都会接受进一步核查。下面进入第三章，看作者算出的稳态福利与政策结论。</p>
+  </div>
+  <div class="slide-foot">来源：CCWZ (2025 rev.), §2.2–§2.3, pp. 12–13；单向数据流按数据进口国命名。</div>
+</article>
+</section><section class="chapter-block" id="sec-group-03">
+  <div class="sec-head-bar"><h2>03 · 稳态均衡、福利与政策发现</h2><span class="sec-count">6 页</span></div>
+<article class="slide-card is-divider" id="slide-sec-03">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-blue">第 13 页</span>
+    </div>
+    <a class="slide-jump" href="index.html#/sec-03">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">03 · 稳态均衡、福利与政策发现</h3>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>第三章进入原论文的定量稳态分析。我们先看参数校准口径和福利参与约束的定义，然后依次研读作者的 Figure 1–2、Table 2、Figure 4 以及 Figure 5–6。</p>
+  </div>
+  <div class="slide-foot">来源：云鹰读书会 · 03 稳态均衡、福利与政策发现（CCWZ §3）</div>
+</article>
+<article class="slide-card" id="slide-calibration">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 14 页</span>
+      <span class="slide-kicker">03 · 稳态均衡、福利与政策发现</span>
+    </div>
+    <a class="slide-jump" href="index.html#/calibration">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">参数校准与双边参与约束定义</h3>
+  <div class="cue-row"><span class="cue-pill">配图：CCWZ Table 1 校准参数表</span></div>
+  <div class="eq-strip">
+    <div class="eq-item"><div class="eq-cap">稳态终身福利三项分解</div><div class="eq-math">$$
+\bar{U} = \frac{1}{1-\beta}\!\left[\frac{\bar{C}^{1-\sigma}}{1-\sigma} - \Omega\frac{\bar{N}^{1+\eta}}{1+\eta} - \Pi(1+b\mathbb{I})\bar{\pi}\bar{D}^2\right]
+$$</div></div>
+  </div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>左边是原论文 Table 1 的完整参数表。常规宏观参数均按文献取值：贴现因子 $\beta=0.99$，风险厌恶 $\sigma=2$，劳动弹性倒数 $\eta=1.3$，资本份额 $\alpha=1/3$，最终品品种弹性 $\rho=21$，本国与进口商品弹性 $m=5$，折旧率 $\delta_K=\delta_\Phi=0.025$。核心异质性参数是数据重要性 $\xi$：作者参照数据收入占比 10% 到 40% 的区间，按 $\alpha\xi/(1+\alpha\xi)$ 映射出 $\xi$ 大致在 0.3 到 2 之间，随后固定外国 $\xi^*=1$，在 $[0, 1.75]$ 内连续改变本国 $\xi$。注意作者衡量“开放是否可行”用的是右边的双边参与约束：只有当本国和外国各自相对封闭经济的稳态福利都严格为正时，双边贸易协议才能达成；而在纯商品贸易基础上再开放数据流，则检验两国相对纯商品贸易是否同时获益。</p>
+  </div>
+  <div class="slide-foot">来源：CCWZ (2025 rev.), §3.1 Table 1, pp. 14–15；福利比较口径见 §3.2, pp. 16–21。</div>
+</article>
+<article class="slide-card" id="slide-welfare-curves">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 15 页</span>
+      <span class="slide-kicker">03 · 稳态均衡、福利与政策发现</span>
+    </div>
+    <a class="slide-jump" href="index.html#/welfare-curves">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">数据鸿沟如何冻结商品贸易，数据流如何重启开放</h3>
+  <div class="cue-row"><span class="cue-pill">配图：CCWZ Figure 1 五种制度下的稳态福利水平</span><span class="cue-pill">配图：CCWZ Figure 2 贸易与数据流的福利增益及可行区</span></div>
+  <div class="takeaway-snippet"><strong>核心机制：</strong>高 $\xi$ 国生产率高、商品价格低，在统一计价物下遭遇实际贬值与贸易条件恶化，单独开放商品贸易时可能受损并拒绝开放；跨境数据流为其引入新的工作数据来源、降低国内隐私负担，向上托起福利曲线并恢复双边参与。</div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>这两张原图直接揭示了论文关键的稳态机制。先看左边的 Figure 1：随着本国数据利用能力 $\xi$ 提高，封闭经济的福利曲线迅速抬升；当 $\xi$ 远高于外国的 $\xi^*=1$ 时，本国封闭福利甚至超过纯商品贸易曲线。为什么会出现高能力国反而拒绝商品贸易？作者给出贸易条件与实际汇率解释：高 $\xi$ 国生产率高、出口商品相对廉价，为了向低 $\xi$ 国换取昂贵的进口商品，它必须出口更多实物商品，遭遇实际贬值与购买力下降；叠加不完全替代偏好，当数据鸿沟大到一定程度，高能力国从纯商品贸易中净受损，双边贸易陷入“冻结”，也就是右图 Figure 2 上半部分的空白区域。再看加入跨境数据流之后：数据进口扩充了高能力国的工作数据池，同时减轻本国原始数据采集带来的隐私负担，整条福利曲线显著上移，原本空白的参数区域重新出现双方共赢区间。</p>
+  </div>
+  <div class="slide-foot">来源：CCWZ (2025 rev.), §3.2, Figure 1 &amp; Figure 2, pp. 16–18（ξ<em> = 1, ω = 5, <i>d<sub>D</sub></i> = <i>d<sub>D</sub></i></em> = 1）。</div>
+</article>
+<article class="slide-card" id="slide-headline-result">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 16 页</span>
+      <span class="slide-kicker">03 · 稳态均衡、福利与政策发现</span>
+    </div>
+    <a class="slide-jump" href="index.html#/headline-result">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">双向数据流大幅拓宽双边贸易可行区间</h3>
+  <div class="cue-row"><span class="cue-pill">配图：仅商品贸易、单向数据流与双向开放的双方贸易可行区间比较</span></div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>这一页把 Table 2 的核心定量结果可视化呈现出来。固定外国数据利用能力 $\xi^*=1$、外国进口数据乘数 $d_D=1$：如果只允许商品贸易，本国 $\xi$ 必须落在 0.75 到 1.22 之间，双方才愿意开放，区间宽度只有 0.47；一旦允许无壁垒双向工作数据流动（$d_D^*=1$），可行区间立刻扩张到 0.48 到 1.61，宽度扩大至 1.13，增加一倍以上。同时我们也能看到壁垒上升的约束效应：只要外国出口壁垒 $d_D^*$ 从 1 提高到 1.5 再到 2，可行区间便随之收窄。而且在单向开放里，数据进口端带来的福利改善通常大于单纯出口端，但只要差距过大，超出区间边界时高能力国仍会拒绝开放。</p>
+  </div>
+  <div class="slide-foot">来源：CCWZ (2025 rev.), §3.2 Table 2, p. 21（打印页码）；扫描范围 ξ, ξ* ∈ [0, 1.75]。</div>
+</article>
+<article class="slide-card" id="slide-asymmetric-mismatch">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 17 页</span>
+      <span class="slide-kicker">03 · 稳态均衡、福利与政策发现</span>
+    </div>
+    <a class="slide-jump" href="index.html#/asymmetric-mismatch">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">原始数据与工作数据跨国错位及“后发优势”</h3>
+  <div class="cue-row"><span class="cue-pill">配图：CCWZ Figure 4 不对称国家在原始数据、工作数据、产出与福利上的差距</span></div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>Figure 4 给出了整篇论文极具辨识度的跨国配置图案。四张子图分别比较本国与外国的原始数据供给、工作数据使用、总产出以及开放福利改善。横轴是本国数据重要性 $\xi$，可以看到原始数据供给与工作数据使用呈现明显的反向错位：数据利用能力较低的国家，由于国内工资较低、生产率偏低，数据商面向海外清洗数据的劳动成本也更便宜，于是这个国家反而成为原始数据的净输出方；而数据利用能力高的国家，则大量吸纳工作数据、形成更高的数据存量并生产更多商品。同时，右下角显示低 $\xi$ 国的开放福利增量更大，作者将其称为“后发优势”。不过作者在第 24 页也明确提醒，这种后发优势属于稳态水平上的一次性改善，由于 $\xi$ 外生给定，落后国若想实现长期持续赶超，仍需投资提升自身的数据利用效率。</p>
+  </div>
+  <div class="slide-foot">来源：CCWZ (2025 rev.), §3.2 Figure 3 &amp; Figure 4, pp. 19–22, §3.3 p. 24.</div>
+</article>
+<article class="slide-card" id="slide-policy-games">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 18 页</span>
+      <span class="slide-kicker">03 · 稳态均衡、福利与政策发现</span>
+    </div>
+    <a class="slide-jump" href="index.html#/policy-games">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">政策交互博弈：商品壁垒主导福利，数据壁垒起策略配合</h3>
+  <div class="cue-row"><span class="cue-pill">配图：CCWZ Figure 5 给定外国政策组合下的本国最优商品与数据政策</span><span class="cue-pill">配图：CCWZ Figure 6 不同政策组合下的两国相对福利变化</span></div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>第三章收尾部分讨论对称国家间的商品政策与数据政策博弈。左图 Figure 5 画出给定外国商品壁垒 $d_P^*$ 和数据出口壁垒 $d_D^*$ 时，本国最大化消费者福利的最优反应：子图 (b) 一目了然，无论对手怎么出牌，本国最优商品进口壁垒永远是 $d_P=1$，也就是完全零壁垒。为什么这里连传统最优关税效应都没出现？大家记住这个现象，第五章硬伤三会从方程会计口径给出准确答案。再看子图 (a) 的最优数据出口壁垒：只要对方商品贸易保持开放，本国也应维持低数据壁垒；只有在对方设下高商品壁垒时，本国才会提高数据出口壁垒，而且当对方同步提高数据壁垒时，本国反而选择降低壁垒，说明两国数据开放具有一定的替代与总和效应。右图 Figure 6 进一步表明，商品壁垒的福利冲击幅度远大于数据壁垒。下面进入第四章，补齐原论文的过渡动态分析。</p>
+  </div>
+  <div class="slide-foot">来源：CCWZ (2025 rev.), §3.3 Figure 5 &amp; Figure 6, pp. 21–24（两对称国福利最大化比较）。</div>
+</article>
+</section><section class="chapter-block" id="sec-group-04">
+  <div class="sec-head-bar"><h2>04 · 过渡动态与冲击传导</h2><span class="sec-count">5 页</span></div>
+<article class="slide-card is-divider" id="slide-sec-04">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-blue">第 19 页</span>
+    </div>
+    <a class="slide-jump" href="index.html#/sec-04">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">04 · 过渡动态与冲击传导</h3>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>第四章讨论宏观冲击后的短期过渡动态。论文考虑三类服从 AR(1) 过程（持续性 0.95）的外生冲击：本国生产率冲击 $A_t$、原始数据隐私成本冲击 $\pi_t$ 和工作数据进口成本冲击 $f_t$。我们在对称国家、不对称数据鸿沟以及不同折旧率设定下，依次看清楚 Figure 7 到 Figure 11 的传导逻辑。</p>
+  </div>
+  <div class="slide-foot">来源：云鹰读书会 · 04 过渡动态与冲击传导（CCWZ §4, pp. 25–32）</div>
+</article>
+<article class="slide-card" id="slide-irf-productivity">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 20 页</span>
+      <span class="slide-kicker">04 · 过渡动态与冲击传导</span>
+    </div>
+    <a class="slide-jump" href="index.html#/irf-productivity">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">对称国家生产率冲击：开放经济工作数据转为顺周期</h3>
+  <div class="cue-row"><span class="cue-pill">配图：CCWZ Figure 7 对称国家正向生产率冲击的脉冲响应</span></div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>Figure 7 是动态部分的核心发现：对称国家下，本国出现 1% 的正向全要素生产率冲击。如果只看总产出和消费，开放经济与纯商品贸易响应相近；但看工作数据流量 $\varphi$ 和数据存量 $\Phi$，两类制度出现完全相反的符号。在封闭经济和纯商品贸易模型中，数据只能靠本国居民供数与本国劳动清洗；生产率跃升大幅拉高商品部门劳动需求与工资，反而挤出了数据加工劳动，结果 $\varphi$ 和 $\Phi$ 逆周期大幅下跌。而在允许跨境数据流的开放经济中，本国企业可以直接向外国数据商增购 $\varphi_F$，数据投入迅速向高生产率国集中，带动 $\varphi$ 与 $\Phi$ 顺周期抬升，同时增产的商品通过贸易出口到外国。</p>
+  </div>
+  <div class="slide-foot">来源：CCWZ (2025 rev.), §4.1 Figure 7, pp. 25–27；各曲线对应不同数据来源替代弹性 ω。</div>
+</article>
+<article class="slide-card" id="slide-irf-privacy-cost">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 21 页</span>
+      <span class="slide-kicker">04 · 过渡动态与冲击传导</span>
+    </div>
+    <a class="slide-jump" href="index.html#/irf-privacy-cost">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">隐私冲击与进口成本冲击：相反的国内外传导方向</h3>
+  <div class="cue-row"><span class="cue-pill">配图：CCWZ Figure 8 本国隐私负效用冲击的脉冲响应</span><span class="cue-pill">配图：CCWZ Figure 9 进口工作数据成本冲击的脉冲响应</span></div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>接下来比较两类直接作用于数据部门的冲击。左图 Figure 8 是本国消费者隐私顾虑上升 1%（例如数据泄露事件或严格个人隐私法）：它直接抬高本国原始数据成本，冲击本国生成的 $\varphi_H$ 和 $\varphi_H^*$。在开放经济下，由于可以进口外国数据缓冲，总量 $\varphi$ 和 $\Phi$ 的波动比封闭经济平稳得多；但注意替代弹性 $\omega$ 的作用——$\omega$ 越大，企业越容易弃用本国数据、转向进口，导致本国数据加工部门与数据劳动的收入波动加剧。右图 Figure 9 是跨境数据进口成本冲击 $f_t$ 上升 1%（例如地缘摩擦或跨境审查收紧）：它直接打击外国来源 $\varphi_F$，此时 $\omega$ 越大，企业越能转向本国数据替代，在 $\omega=10$ 下本国加工流 $\varphi_H$ 和 $\varphi_H^*$ 甚至逆势上涨。两类冲击虽然都抬高数据使用摩擦，对本国与外国数据行业的传导方向截然相反。</p>
+  </div>
+  <div class="slide-foot">来源：CCWZ (2025 rev.), §4.1 Figure 8 &amp; Figure 9, pp. 27–29.</div>
+</article>
+<article class="slide-card" id="slide-irf-asymmetric">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 22 页</span>
+      <span class="slide-kicker">04 · 过渡动态与冲击传导</span>
+    </div>
+    <a class="slide-jump" href="index.html#/irf-asymmetric">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">不对称数据鸿沟下的周期性分化</h3>
+  <div class="cue-row"><span class="cue-pill">配图：CCWZ Figure 10 不对称国家正生产率冲击的脉冲响应</span></div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>Figure 10 放宽对称假设，考察存在既定数据鸿沟时的动态分化。当正生产率冲击落在本国、且本国是高能力国（$\xi=1.0, \xi^*=0.5$）时，工作数据 $\varphi$ 和存量 $\Phi$ 顺周期大幅上升，高能力国的消费与产出响应也更敏锐。反过来，当同样的正生产率冲击落在低能力国（$\xi=0.5, \xi^*=1.0$）时，对称国家里的顺周期反转消失了——由于初始数据鸿沟过大，高能力外国借商品扩张反向吸收了更多工作数据，导致受正冲击的低能力国自身工作数据和存量反而逆周期下滑。这意味着在数据鸿沟悬殊的世界里，宏观冲击会进一步强化数据向领先国家集聚的格局。</p>
+  </div>
+  <div class="slide-foot">来源：CCWZ (2025 rev.), §4.2 Figure 10, pp. 29–31 &amp; Appendix E.2 Figure E.3.</div>
+</article>
+<article class="slide-card" id="slide-irf-depreciation">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 23 页</span>
+      <span class="slide-kicker">04 · 过渡动态与冲击传导</span>
+    </div>
+    <a class="slide-jump" href="index.html#/irf-depreciation">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">数据积累的动态效应：部分折旧 vs 完全折旧</h3>
+  <div class="cue-row"><span class="cue-pill">配图：CCWZ Figure 11 数据完全折旧下正生产率冲击的脉冲响应</span></div>
+  <div class="eq-strip">
+    <div class="eq-item"><div class="eq-cap">数据存量对数线性化状态方程</div><div class="eq-math">$$
+\hat{\Phi}_{t+1} = (1-\delta_\Phi)\hat{\Phi}_t + \delta_\Phi\hat{\varphi}_t
+$$</div></div>
+  </div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>第四章第 4.3 节把数据积累（$\delta_\Phi=0.025$）与完全折旧（$\delta_\Phi=1$，即 Jones–Tonetti 等静态每期耗尽设定）放在一起对照。看线性化状态方程 $\hat{\Phi}_{t+1}=(1-\delta_\Phi)\hat{\Phi}_t+\delta_\Phi\hat{\varphi}_t$：折旧率越低，既有历史存量占比越大，企业不必在冲击当期剧烈调整新数据采购，开放经济工作数据与存量的波动因此被明显平滑；另一方面，在封闭经济中，若数据完全折旧，企业每期必须刚性补足生产所需数据，正生产率冲击下工作数据维持顺周期，而当数据可以跨期留存时，企业短期可以依靠已有存量，把劳动让渡给商品生产，导致封闭经济数据采购转为逆周期。到这里，原论文第一至第四章的全部机制与发现已经完整呈现。接下来我们切入下半场——对这套模型的方程内部一致性做严格核查。</p>
+  </div>
+  <div class="slide-foot">来源：CCWZ (2025 rev.), §4.3 Figure 11, pp. 31–32；隐私与进口成本冲击受折旧率影响较小。</div>
+</article>
+</section><section class="chapter-block" id="sec-group-05">
+  <div class="sec-head-bar is-audit"><h2>05 · 论文模型硬伤诊断</h2><span class="sec-count">6 页</span></div>
+<article class="slide-card is-audit" id="slide-sec-05">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-red">第 24 页</span>
+    </div>
+    <a class="slide-jump" href="index.html#/sec-05">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">05 · 论文模型硬伤诊断</h3>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>现在进入第五章。精读一篇理论论文，除了梳理直觉与图表，更关键的是亲自把附录里的优化问题和均衡方程重新推一遍。在逐式检验 CCWZ 的 Appendix A 和均衡闭合条件后，我们识别出四项结构性硬伤：第一项也是核心的一项，是中间品企业动态最优化违反二阶条件、不存在有限最大值，且在稳态下出现负利润与停购占优；第二项是开放经济两层嵌套 CES 的加成推导错误；第三项是商品与数据壁垒缺少宏观会计去向；第四项是不对称稳态下直接套用单位权重完全风险分担。下面逐一用方程和数值证据展开。</p>
+  </div>
+  <div class="slide-foot">来源：云鹰读书会 · 05 论文模型硬伤诊断（基于 CCWZ 2025 rev. 正文与 Appendix A 独立方程核查）</div>
+</article>
+<article class="slide-card is-audit" id="slide-flaw1-exponent">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-red">第 25 页</span>
+      <span class="slide-kicker">05 · 论文模型硬伤诊断 · 核心问题 1/4</span>
+    </div>
+    <a class="slide-jump" href="index.html#/flaw1-exponent">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">硬伤一（上）：企业动态优化违反二阶条件且无有限最大值</h3>
+  <div class="eq-strip">
+    <div class="eq-item"><div class="eq-math">$$
+y_i = A\Phi_i^{\alpha\xi}k_i^\alpha n_i^{1-\alpha}
+$$</div></div>
+    <div class="eq-item"><div class="eq-math">$$
+\max_{y_i\ge 0} Y^{1/e}y_i^{\frac{e-1}{e}} - c_0\Phi_i^{-\alpha\xi}y_i
+$$</div></div>
+    <div class="eq-item"><div class="eq-math">$$
+\theta = \alpha\xi(e-1)
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">线性单价面对超线性收益：无有限最大值</div><div class="eq-math">$$
+-q_t L + \beta C L^\theta \xrightarrow{L\to\infty} +\infty \qquad (\theta &gt; 1)
+$$</div></div>
+  </div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>先看第一项硬伤。CCWZ 附录 A.1 和 A.2 让每家零测度中间品企业给定线性工作数据单价 $P_{\varphi,t}$，自由选择连续采购量 $\varphi_t \ge 0$。我们来解这家企业给定数据存量 $\Phi_i$ 时的经营毛利：边际成本随 $\Phi_i^{-\alpha\xi}$ 下降；代入 CES 需求曲线对产量做最优化，得到经营毛利 $\pi^{op}(\Phi_i)=C\Phi_i^\theta$，其中关键指数 $\theta=\alpha\xi(e-1)$。代入 Table 1 基准参数 $\alpha=1/3, \xi=1$：封闭经济 $e=\rho=21$，算出来 $\theta=20/3\approx 6.67$；开放经济按作者的 $e=m=5$，算出来 $\theta=4/3\approx 1.33$，而在 Table 2 扫描到 $\xi=1.75$ 时更达到 $7/3$。只要 $\theta&gt;1$，利润随数据存量呈超线性凸增长，采购成本却只是线性支出 $q_t L$：企业只要当期多买任意大的 $L$，下一期贴现收益就会压倒线性支出并趋向正无穷，根本不存在有限最大值。看右下角的前序文献对照：Jones 和 Tonetti 在 2020 年 AER 第 2828 页脚注 2 专门强调必须满足 $\eta&lt;1/\sigma$，并将 $\eta$ 谨慎校准为 0.06；甚至 Cong 和 Zhang 自己在 2022 年 JEDC 论文命题 3.2 中也明确写明了 $\Pi=1-(1-1/\gamma)(1+\eta)&gt;0$ 即 $\eta(\gamma-1)&lt;1$。CCWZ 把 $\alpha\xi=1/3$ 与高替代弹性 $\rho=21, m=5$ 组合在一起，跨越了这条凹性红线。</p>
+  </div>
+  <div class="slide-foot">来源：独立推导（CCWZ Appendix A.1–A.2）；对照文献：Jones &amp; Tonetti (2020, AER p. 2828 fn. 2)、Cong et al. (2022, JEDC Prop. 3.2)。</div>
+</article>
+<article class="slide-card is-audit" id="slide-theta-explorer-slide">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-red">第 26 页</span>
+      <span class="slide-kicker">05 · 论文模型硬伤诊断 · 临界值与尾部曲线</span>
+    </div>
+    <a class="slide-jump" href="index.html#/theta-explorer-slide">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">硬伤一（中）：封闭与开放基准尾部指数交互检验</h3>
+  <div class="cue-row"><span class="cue-pill">交互工具：封闭 / 开放基准尾部指数 $\theta(\xi)=\alpha\xi(e-1)$ 实时滑块检验</span></div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>借助这个交互滑块可以直观检验两类基准下的临界阈值。在封闭经济里，$\alpha=1/3,\ \rho=21$，只要 $\xi$ 超过 0.15，指数 $\theta$ 就突破 1；作者基准 $\xi=1$ 对应的 $\theta=20/3$ 远远处在超线性爆炸区。切换到开放经济，$m=5$ 对应的临界值是 $\xi=0.75$，基准 $\xi=1$ 以及 Table 2 大部分扫描区间同样落在 $\theta&gt;1$ 的区域。大家注意曲线形态：当 $\theta&gt;1$ 时，$-L+L^\theta$ 在原点先向下跌入一个谷底，再向上陡峭发散。一阶条件求出来的正根，恰好就落在这个谷底位置。下一页我们从动态现值和稳态利润两个角度给出更直接的证明。</p>
+  </div>
+  <div class="slide-foot">来源：基准参数 α = 1/3, ξ = 1, ρ = 21, <i>m</i> = 5；封闭临界 ξ = 0.15，开放临界 ξ = 0.75。</div>
+</article>
+<article class="slide-card is-audit" id="slide-flaw1-profit-coasting">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-red">第 27 页</span>
+      <span class="slide-kicker">05 · 论文模型硬伤诊断 · 现值分解与向下偏离</span>
+    </div>
+    <a class="slide-jump" href="index.html#/flaw1-profit-coasting">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">硬伤一（下）：稳态负利润、全局极小点与停购占优证明</h3>
+  <div class="cue-row"><span class="cue-pill">配图：稳态毛利与数据支出对比及稳态与永久停购现值对比</span></div>
+  <div class="eq-strip">
+    <div class="eq-item"><div class="eq-cap">动态现值分解（$\theta &gt; 1$ 时每期项严格凸）</div><div class="eq-math">$$
+V(\{\Phi_t\}) = \text{常数} + \sum_{t=1}^{\infty}\beta^t\Big[\underbrace{C\Phi_t^\theta - u_\Phi q\Phi_t}_{h(\Phi_t)}\Big]
+$$</div></div>
+  </div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>这一页给出了硬伤一关键的代数与数值证据。如果把正文“企业同质、都买同一数据包”理解为加上采购上限 $\varphi_{i,t}\le\bar\varphi_t$，是否能阻止偏离？答案仍然是否定的。看右上角的动态现值分解：把企业终身价值中的采购支出 $\varphi_t=\Phi_{t+1}-(1-\delta_\Phi)\Phi_t$ 重新按期归并，整个目标函数精确拆成初始常数加上每一期的 $h(\Phi_t)=C\Phi_t^\theta - u_\Phi q \Phi_t$。只要 $\theta&gt;1$，函数 $h(\Phi)$ 处处严格凸，作者的稳态 Euler 根恰好是 $h(\Phi)$ 的唯一严格全局极小点。也就是说，企业不仅向上偏离获利更多，向下偏离同样获利更多。看左边图表：封闭基准下企业靠 $\rho=21$ 只能获得 4.76% 的经营毛利，维持稳态数据存量却要花掉 22.61% 的产出，稳态净利润为 $-17.85\%$，企业每期都在持续亏损；开放基准下毛利是 20%，但只要 $\xi$ 超过 1.053 现金利润就转负，$\xi=1.5$ 时亏损 $-8.49\%$。哪怕在开放 $\xi=1$ 这个现金利润微正（$+1.01\%$）的点上，把产出归一化为 1 后，企业留在稳态的终身现值只有 $V_{\text{SS}}=1.007$；若从今天起永久停止购买新数据、仅靠既有存量自然折旧运行，停购现值高达 $V_{\text{coast}}=4.666$，是稳态的 4.63 倍；封闭基准下停购现值是 $+0.291$，对比稳态 $-17.85$。这也解释了为什么数值求解器不会报错——算法只把一阶条件代数方程组解到残差为零，把一个全局谷底当成了均衡解。</p>
+  </div>
+  <div class="slide-foot">来源：由 CCWZ Table 1 参数（β = 0.99, δ<sub>Φ</sub> = 0.025, α = 1/3, ρ = 21, <i>m</i> = 5）精确计算；完整代数推导见 <a href="#slide-a3-proof">附录 A3</a>。</div>
+</article>
+<article class="slide-card is-audit" id="slide-flaw2-ces-markup">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-red">第 28 页</span>
+      <span class="slide-kicker">05 · 论文模型硬伤诊断 · 核心问题 2/4</span>
+    </div>
+    <a class="slide-jump" href="index.html#/flaw2-ces-markup">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">硬伤二：开放经济两层嵌套 CES 加成推导错误与加成跳变</h3>
+  <div class="eq-strip">
+    <div class="eq-item"><div class="eq-cap">提前冻结 $P_{i,t}=1$ 与 $Y_{i,t}$：附录 A.2 提前将总价格归一化 $P_t=1$ 代入单一品种价格指数 $P_{i,t}=1$，写下 $Y_{H,i,t}=P_{H,i,t}^{-m}Y_{i,t}$ 后直接对 $P_{H,i,t}$ 求导，推出固定加成</div><div class="eq-math">$$
+P_{H,i,t} = \frac{m}{m-1}MC_t = 1.25\,MC_t
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">合并内外两层完整需求曲线</div><div class="eq-math">$$
+Y_{H,i,t} = \left(\frac{P_{H,i,t}}{P_{i,t}}\right)^{-m} P_{i,t}^{-\rho} Y_t = P_{H,i,t}^{-m} P_{i,t}^{m-\rho} Y_t
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">单个企业显著影响品种价格指数 $P_{i,t}$</div><div class="eq-math">$$
+\frac{\partial \ln P_{i,t}}{\partial \ln P_{H,i,t}} = \frac{P_{H,i,t}^{1-m}}{P_{H,i,t}^{1-m}+(d_P P_{F,i,t})^{1-m}} \equiv s_H
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">严格需求弹性与真实加成（$m=5,\ \rho=21,\ s_H=0.5$）</div><div class="eq-math">$$
+\varepsilon_H = m(1-s_H) + \rho s_H = \mathbf{13} \implies \mu_H = \frac{13}{12} \approx \mathbf{1.083} \ne 1.25
+$$</div></div>
+  </div>
+  <div class="takeaway-snippet"><strong>双重连锁影响：</strong>一方面，开放相对封闭的福利比较混入了“加成从 1.05 跳升至 1.25”的扭曲；另一方面，若改用严格弹性 $\varepsilon_H=13$，开放经济下的利润尾部指数升至 $\theta = \frac{1}{3}(13-1) = 4.0 &gt; 1$。</div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>再看第二项硬伤，出在开放经济的两层嵌套 CES 定价上。在标准的 Galí–Monacelli 框架里，外层按低弹性 $m$ 合成“本国商品篮子”和“外国商品篮子”，内层再按高弹性 $\rho$ 整合连续测度的单个企业，每家企业测度为零，无法撼动国家篮子价格指数，因此加成统一等于 $\rho/(\rho-1)$。CCWZ 把这个嵌套顺序倒置了：外层用 $\rho=21$ 整合连续品种，内层每个品种 $i$ 里只有本国企业 $i$ 和外国企业 $i$ 两家寡头。对称均衡下每家企业占据品种 $i$ 整整 50% 的市场份额，调价必然显著带动该品种的价格指数 $P_{i,t}$。但附录 A.2 在求导前就用均衡归一化把 $P_{i,t}$ 冻结为 1，把品种总需求 $Y_{i,t}$ 视为常数，于是导出了固定加成 $m/(m-1)=1.25$。按严格数学把两层需求合起来求导，得到的是经典的 Atkeson–Burstein 份额加权弹性 $\varepsilon_H=m(1-s_H)+\rho s_H$：代入 $m=5, \rho=21, s_H=0.5$，真实弹性是 13、加成约 1.083，明显低于 1.25。这个推导失误既让 $\rho=21$ 在开放经济里消失，又凭空制造了封闭加成 1.05 到开放加成 1.25 的跳变，直接影响封闭与开放的福利比较。</p>
+  </div>
+  <div class="slide-foot">来源：CCWZ (2025 rev.), eq. (6) &amp; Appendix A.2 eq. (A.3), pp. A-2–A-3；对比 Galí &amp; Monacelli (2005) 与 Atkeson &amp; Burstein (2008)。</div>
+</article>
+<article class="slide-card is-audit" id="slide-flaw3-4-wedges-risk">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-red">第 29 页</span>
+      <span class="slide-kicker">05 · 论文模型硬伤诊断 · 核心问题 3/4 与 4/4</span>
+    </div>
+    <a class="slide-jump" href="index.html#/flaw3-4-wedges-risk">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">硬伤三与硬伤四：壁垒楔子蒸发与不对称单位权重风险分担</h3>
+  <div class="eq-strip">
+    <div class="eq-item"><div class="eq-cap">差额直接蒸发：家庭预算中没有关税返还项，中间品生产约束 $Y_{H,i}+Y_{H,i}^*=A(\Phi^\xi k)^\alpha n^{1-\alpha}$ 中也没有冰山损耗系数，导致两项差额</div><div class="eq-math">$$
+(d_P-1)P_F Y_F, \qquad (d_D^*-1)P_{\varphi,F}\varphi_F
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">资产市场设定与闭合脱节：家庭预算（p. 10）仅包含无风险债券 $B_{H,t}, B_{F,t}$，并未设定完备状态证券，第 13 页却直接施加完全风险分担方程</div><div class="eq-math">$$
+\left(\frac{C_t^*}{C_t}\right)^{-\sigma} = P_t^*
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">不对称稳态下的隐含永久转移（$\sigma=2$）：由上式直接推出两国名义消费之比满足</div><div class="eq-math">$$
+\frac{P^* C^*}{C} = (P^*)^{1-1/\sigma} = (P^*)^{1/2}
+$$</div></div>
+  </div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>再看后两项模型硬伤。左边是硬伤三——贸易与数据壁垒缺少宏观入账去向。模型在买方支出端乘上了壁垒乘数 $d_P$ 和 $d_D^*$，但翻遍家庭预算、企业利润和生产约束，既没有关税总额返还给家庭，也没有在生产约束左侧乘上冰山损耗系数 $d_P^*$。结果是差额 $(d_P-1)P_F Y_F$ 和 $(d_D^*-1)P_{\varphi,F}\varphi_F$ 在宏观账目里直接蒸发了。国际贸易理论熟知，当关税变成纯销毁的死重损失、收不到税收时，单边关税几乎不可能改善本国福利，这正是 Figure 5(b) 得出“最优商品壁垒恒为 $d_P=1$”的机制根源。右边是硬伤四——不对称稳态下的单位权重风险分担。原模型预算里只写了无风险债券，却在第 13 页直接套用单位权重的完全风险分担条件 $(C^*/C)^{-\sigma}=P^*$。在对称国家里权重比为 1 没问题，但 CCWZ 的核心分析恰恰是大幅改变 $\xi \ne \xi^*$ 做不对称稳态比较。把 $\sigma=2$ 代进去，这条式子意味着 $P^*C^*/C=(P^*)^{1/2}$：高能力国物价偏低（即 $P^*&gt;1$），强设单位权重相当于逼迫高能力国在稳态里永久向低能力国做无偿消费转移，这既夸大了高 $\xi$ 国拒绝贸易的倾向，也人为放大了低 $\xi$ 国的所谓“后发优势”。下面进入第六章，给出这四项问题的逐式修复方案。</p>
+  </div>
+  <div class="slide-foot">来源：CCWZ (2025 rev.), §2.2 pp. 10–13, §3.2–§3.3；壁垒楔子与风险分担闭合核查。</div>
+</article>
+</section><section class="chapter-block" id="sec-group-06">
+  <div class="sec-head-bar is-repair"><h2>06 · 逐项改错与模型修复方案</h2><span class="sec-count">5 页</span></div>
+<article class="slide-card is-repair" id="slide-sec-06">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-green">第 30 页</span>
+    </div>
+    <a class="slide-jump" href="index.html#/sec-06">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">06 · 逐项改错与模型修复方案</h3>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>指出问题之后，更关键的是把模型修回内部自洽。第六章我们针对第五章的四项硬伤，逐一写明改哪条方程、换成什么表达式、以及修完之后对原结论和重算顺序的具体影响。</p>
+  </div>
+  <div class="slide-foot">来源：云鹰读书会 · 06 逐项改错与模型修复方案</div>
+</article>
+<article class="slide-card is-repair" id="slide-fix1-bounded">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-green">第 31 页</span>
+      <span class="slide-kicker">06 · 逐项改错与模型修复方案 · 有限最优修复 1/2</span>
+    </div>
+    <a class="slide-jump" href="index.html#/fix1-bounded">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">改错一（推荐基准）：有界有效数据服务替换幂函数</h3>
+  <div class="cue-row"><span class="cue-pill">配图：原幂函数与有界有效数据服务函数的对比</span></div>
+  <div class="eq-strip">
+    <div class="eq-item"><div class="eq-cap">替换方程（1）：生产函数中的 $\Phi_i^\xi$ 换为 $g(\Phi_i)$</div><div class="eq-math">$$
+Y_i = A\big[g(\Phi_i)k_i\big]^\alpha n_i^{1-\alpha}
+$$</div></div>
+    <div class="eq-item"><div class="eq-math">$$
+g(\Phi) = \bar{g}\exp\!\left\{\frac{\xi}{\kappa}\left[1-\left(\frac{\Phi}{\bar\Phi}\right)^{-\kappa}\right]\right\},\quad \kappa &gt; 0
+$$</div></div>
+    <div class="eq-item"><div class="eq-math">$$
+\varepsilon_g(\Phi) \equiv \frac{d\ln g}{d\ln\Phi} = \xi\left(\frac{\Phi}{\bar\Phi}\right)^{-\kappa}, \quad \varepsilon_g(\bar\Phi)=\xi
+$$</div></div>
+    <div class="eq-item"><div class="eq-math">$$
+q_t = \mathbb{E}_t\!\left[M_{t,t+1}\left(\alpha\varepsilon_g(\Phi_{t+1})MC_{t+1}\frac{T_{t+1}}{\Phi_{t+1}} + (1-\delta_\Phi)q_{t+1}\right)\right]
+$$</div></div>
+  </div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>修复硬伤一，我们推荐将“有界有效数据服务”作为论文的新基准方案。做法简洁透明：把生产函数里无限发散的幂函数 $\Phi^\xi$ 替换为右上方这个饱和函数 $g(\Phi)$。它有三条优良性质：第一，在基准稳态 $\bar\Phi$ 处，函数水平等于 $\bar g$、对数弹性恰好等于原校准的 $\xi$，完整保住了作者想在稳态附近讨论的局部弹性机制；第二，当数据存量 $\Phi$ 不断堆积趋向无穷时，有效服务收敛到有限上界 $\bar g e^{\xi/\kappa}$，直接呼应 Farboodi 与 Veldkamp 关于预测误差存在不可消除下界的微观直觉；第三，在动态数据 Euler 方程里，只需把固定系数 $\xi$ 替换为随存量递减的状态弹性 $\varepsilon_g(\Phi)=\xi(\Phi/\bar\Phi)^{-\kappa}$。当 $\kappa$ 选得足够使局部二阶条件满足凹性且稳态净利润非负时，企业的动态最优化就重新有了严格的内点全局最大值。</p>
+  </div>
+  <div class="slide-foot">来源：针对 CCWZ eqs. (4), (7) 与数据投资 Euler 方程的基准修复方案；须结合 κ 检验全局凹性与稳态利润非负。</div>
+</article>
+<article class="slide-card is-repair" id="slide-fix1-alternatives">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-green">第 32 页</span>
+      <span class="slide-kicker">06 · 逐项改错与模型修复方案 · 有限最优修复 2/2</span>
+    </div>
+    <a class="slide-jump" href="index.html#/fix1-alternatives">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">改错一（替代方案）：CRS 重设、凹性约束与显式许可合同</h3>
+  <div class="eq-strip">
+    <div class="eq-item"><div class="eq-cap">替换生产函数（CRS Cobb–Douglas）</div><div class="eq-math">$$
+Y_i = A\Phi_i^{\alpha_D}k_i^{\alpha_K}n_i^{1-\alpha_D-\alpha_K}
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">或保留内部递增报酬并施加参数红线：参照 JT (2020) 与 CWXZ (2022)，要求</div><div class="eq-math">$$
+\alpha\xi(e-1) &lt; 1
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">保留“企业购买同一数据包”设定，显式改写可行集与价格合约</div><div class="eq-math">$$
+0 \le \varphi_{i,t} \le \bar{\varphi}_t
+$$</div></div>
+    <div class="eq-item"><div class="eq-math">$$
+\int_0^1 F_{\text{lic},i,t}\,di = P_{D,t}D_t + w_t(l_{H,t}+l_{H,t}^*)
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">加入数据治理、接口适配与清洗的凸安装成本</div><div class="eq-math">$$
+\Gamma(\varphi_t) = \frac{\kappa}{1+\nu}\varphi_t^{1+\nu},\quad 1+\nu &gt; \theta
+$$</div></div>
+  </div>
+  <div class="takeaway-snippet"><strong>选型建议：</strong>宏观一般均衡新基准首选<strong>有界有效数据服务</strong>或 <strong>CRS Cobb–Douglas 重设</strong>；研究数据平台定价与合规授权制度时采用<strong>有限数据包 + 固定许可费</strong>；凸安装成本作为补充稳健性。</div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>除了有界数据服务之外，这一页给出另外三条清晰的替代改错路径，分别对应不同的研究定位。方案二是规模报酬不变重设：既然作者校准 $\xi$ 时原本参考的就是数据占总收入 10% 到 40% 的份额，直接把生产函数写成 $Y_i=A\Phi_i^{\alpha_D}k_i^{\alpha_K}n_i^{1-\alpha_D-\alpha_K}$，三个要素指数相加等于 1，这样不需要任何超线性递增报酬就能直接匹配 10%–40% 的收入份额，且利润天然非负、二阶条件天然满足；如果执意保留内部递增报酬，就必须严格遵守 Jones–Tonetti 与 Cong 等 2022 年前作的凹性条件 $\alpha\xi(e-1)&lt;1$。方案三是显式合同重构：如果坚持“数据商做一个共同数据包卖给所有企业”，仅加采购上限无法防止停购偏离，必须把线性单价改为固定接入许可费或两部定价，同步重写企业参与约束和数据商的许可收入零利润方程。方案四是凸安装成本，由于必须满足 $1+\nu &gt; \theta$，在封闭基准下指数要大于 $20/3$，作为数值稳健性检查更为合适。</p>
+  </div>
+  <div class="slide-foot">来源：四类闭合均须同步更新企业条件与一般均衡方程，随后重新求解稳态与福利区间。</div>
+</article>
+<article class="slide-card is-repair" id="slide-fix2-3-ces-wedges">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-green">第 33 页</span>
+      <span class="slide-kicker">06 · 逐项改错与模型修复方案 · 加成统一与会计闭合</span>
+    </div>
+    <a class="slide-jump" href="index.html#/fix2-3-ces-wedges">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">改错二与改错三：修复嵌套 CES 加成与补齐壁垒入账</h3>
+  <div class="eq-strip">
+    <div class="eq-item"><div class="eq-cap">外层按弹性 $m$ 合并本国与外国商品复合体，内层按弹性 $\rho$ 合并连续品种</div><div class="eq-math">$$
+Y_t = \left[Y_{H,t}^{\frac{m-1}{m}} + Y_{F,t}^{\frac{m-1}{m}}\right]^{\frac{m}{m-1}},\quad Y_{H,t} = \left[\int_0^1 Y_{H,i,t}^{\frac{\rho-1}{\rho}}\,di\right]^{\frac{\rho}{\rho-1}}
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">联立份额内生可变加成</div><div class="eq-math">$$
+P_{H,i,t} = \frac{\varepsilon_H}{\varepsilon_H-1}MC_t,\qquad \varepsilon_H = m(1-s_H) + \rho s_H
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">路径 1 · 关税收入总额返还：在家庭预算右侧显式加入政府返还</div><div class="eq-math">$$
+T_t = (d_P - 1)P_{F,t}Y_{F,t} + (d_D^* - 1)P_{\varphi,F,t}\varphi_{F,t}
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">路径 2 · 真实冰山运输损耗：修改中间品生产约束与出口产出约束</div><div class="eq-math">$$
+Y_{H,i,t} + d_P^* Y_{H,i,t}^* = A_t(\Phi_{i,t}^\xi k_{i,t})^\alpha n_{i,t}^{1-\alpha}
+$$</div></div>
+  </div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>这一页给出硬伤二和硬伤三的精确改错方程。左边修嵌套 CES：推荐采用改法 A，直接把嵌套顺序拨回标准的 Galí–Monacelli 结构——外层用贸易弹性 $m$ 合并本国与外国商品复合体，内层用高替代弹性 $\rho$ 整合连续品种。这样每家企业测度为零，不管在封闭还是开放经济下，加成统一等于 $\rho/(\rho-1)$，消除了人为的加成跳变。如果出于特定研究目的想保留两家企业同品种竞争的原嵌套，就应按改法 B 老老实实写上 Atkeson–Burstein 可变加成。右边修壁垒入账：把 $d_P, d_D^*$ 究竟代表什么写清楚——如果是关税，就把税收返还 $T_t$ 补进家庭预算；如果是物理冰山成本，就在企业生产约束出口项前乘上 $d_P^*$；如果是合规审核支出，就在总资源约束里扣除合规服务资源。一旦补上关税返还，大国改善贸易条件的最优关税渠道就会恢复，必须重新求解 Figure 5。</p>
+  </div>
+  <div class="slide-foot">来源：针对 CCWZ eq. (6), (7), Appendix A.2 eq. (A.3) 与 §3.3 政策模拟的逐式修复方案。</div>
+</article>
+<article class="slide-card is-repair" id="slide-fix4-minor-roadmap">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-green">第 34 页</span>
+      <span class="slide-kicker">06 · 逐项改错与模型修复方案 · 闭合收尾与重算顺序</span>
+    </div>
+    <a class="slide-jump" href="index.html#/fix4-minor-roadmap">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">改错四、局部修正清单与修复重算路线图</h3>
+  <div class="eq-strip">
+    <div class="eq-item"><div class="eq-cap">改错四：修正不对称稳态的跨国风险分担闭合</div><div class="eq-math">$$
+\text{不对称稳态比较：改用贸易平衡 } B_{H,t}=B_{F,t}=0 \text{（即 } P_H^* Y_H^* + p_H^* \varphi_H^* = P_F Y_F + p_F \varphi_F \text{）闭合}
+$$</div></div>
+  </div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>这一页把硬伤四和三处局部技术笔误一并收齐。修复硬伤四的关键在于不对称稳态闭合：既然预算里只有无风险债券，做不同 $\xi$ 国家的稳态对比时应当用平衡贸易条件 $B=0$ 闭合，即一国商品与数据的总出口额等于总进口额；如果确实要引入完备资产市场，Pareto 权重比 $\theta_F/\theta_H$ 也必须由初始净资产内生确定，不能一刀切设成 1。中间的简表列出三处需要顺手校准的局部方程：把随机 Euler 里的贴现因子放回联合期望内、给数据商补上明确的限价或价格接受假设、以及在关闭数据进口时对齐 CES 权重归一化常数 $\chi^{1/(\omega-1)}$。底部是完整的四步重算路线：先固定良定的企业技术与嵌套结构，再重标封闭稳态，再重算五种制度下的 Table 2 参与区间，随后补齐壁垒入账重算政策博弈图与脉冲响应。</p>
+  </div>
+  <div class="slide-foot">来源：独立模型修复方案与一般均衡重算流程。</div>
+</article>
+</section><section class="chapter-block" id="sec-group-07">
+  <div class="sec-head-bar"><h2>07 · 文献脉络、拓展与结语</h2><span class="sec-count">4 页</span></div>
+<article class="slide-card" id="slide-lit-predecessors">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 35 页</span>
+      <span class="slide-kicker">07 · 文献脉络、拓展与结语</span>
+    </div>
+    <a class="slide-jump" href="index.html#/lit-predecessors">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">前序文献脉络：CCWZ 的真正增量在哪里</h3>
+  <div class="takeaway-snippet"><strong>文献定位总结：</strong>CCWZ 的核心增量在于把原始数据、目的地清洗加工、企业数据存量与两国商品贸易接入同一个动态一般均衡，使“四地分离”和“双边参与约束”成为可分析的国际经济问题。</div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>第七章回到文献脉络与后续拓展，帮大家把这篇论文放到整个数据经济学和国际贸易的坐标里。前序文献主要有四股力量：Jones 和 Tonetti 奠定了非竞争性与所有权框架；Ichihashi、Acemoglu 等以及 Bergemann–Bonatti–Gan 提供了数据中介和隐私外部性的微观基础；Cong 等 2021、2022 两篇论文建立了数据驱动研发增长与跨用途纵向复用；Farboodi 和 Veldkamp 已经把数据建成了可储存、可折旧的预测信息资产。所以 CCWZ 真正的增量在于搭建了一座跨学科桥梁——把原始数据、目的地专用加工劳动、企业数据存量和两国商品贸易接进了同一套开放宏观一般均衡里。同时，正是对比 Farboodi–Veldkamp 的预测精度下界，我们才更清楚为什么 CCWZ 需要补上有界有效数据服务。</p>
+  </div>
+  <div class="slide-foot">来源：Jones &amp; Tonetti (2020); Ichihashi (2020, 2021); Acemoglu et al. (2022); Bergemann et al. (2022); Cong et al. (2021, 2022); Farboodi &amp; Veldkamp (2024 rev.).</div>
+</article>
+<article class="slide-card" id="slide-lit-followups">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 36 页</span>
+      <span class="slide-kicker">07 · 文献脉络、拓展与结语</span>
+    </div>
+    <a class="slide-jump" href="index.html#/lit-followups">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">后续代表研究分叉：量化贸易、政策协调与实证边际</h3>
+  <div class="takeaway-snippet">后续文献分别沿着多国量化反事实、需求曲率与政策协调、以及企业生产率/云算力/数据中心选址展开，为修复后的 CCWZ 框架提供了丰富的经验参数约束；详细识别设计见 <a href="#slide-a4-empirical">附录 A4</a>。</div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>再看 CCWZ 之后的代表性研究如何分叉推进。中文前沿里，南开大学王永进老师团队 2025 年发表于《金融研究》的论文直接引用了 CCWZ，但在建模上换成 38 国 44 行业的 Caliendo–Parro 量化框架，量化了 GDPR 及美国歧视壁垒与产业扶持反制。产业组织方向，Dubus 等 2026 年的工作论文证明，跨境数据是否需要国际协调高度依赖需求曲率：在 CES 下各国福利独立、纳什开放已经有效，只有在可变替代弹性与高进入成本下才需要国际协调。实证方面，Ito 和 Tomiura 识别了日本企业跨境收集数据后的生产率提升与时滞；Demirer 等测算了 GDPR 对欧盟企业云存储、计算处理的抑制，并估计出数据与算力高度互补（替代弹性 0.33–0.44）；Kässi 和 Lehdonvirta 展示了数据本地化规则如何拉动境内数据中心建设却可能减少全球总算力；相邻的 Lee (2025) 则将跨境数据放入多国研发增长框架。</p>
+  </div>
+  <div class="slide-foot">来源：王永进等 (2025); Dubus et al. (2026); Ito &amp; Tomiura (2025); Demirer et al. (2026 rev.); Kässi &amp; Lehdonvirta (2026); Lee (2025).</div>
+</article>
+<article class="slide-card" id="slide-future-extensions">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 37 页</span>
+      <span class="slide-kicker">07 · 文献脉络、拓展与结语</span>
+    </div>
+    <a class="slide-jump" href="index.html#/future-extensions">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">三条后续拓展方向：安全许可、信息饱和与吸收能力</h3>
+  <div class="eq-strip">
+    <div class="eq-item"><div class="eq-math">$$
+T_t = A_t K_t^\alpha n_t^{1-\alpha}\exp\!\left[\zeta\frac{\Phi_t}{k_0+\Phi_t}\frac{\mathcal{M}_t}{m_0+\mathcal{M}_t}\right]
+$$</div></div>
+    <div class="eq-item"><div class="eq-math">$$
+H_{t+1}=(1-\delta_H)H_t + \zeta_H R_t^a \Phi_t^{1-a}
+$$</div></div>
+  </div>
+  <div class="takeaway-snippet"><strong>推进策略：</strong>先在修复后的基准模型中稳固企业最优化与一般均衡闭合，再围绕政策许可、算力饱和或内生能力逐一展开单主线拓展。</div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>在把原模型四项硬伤修复完毕之后，如果想以 CCWZ 为起点做一篇新的研究论文，我们提炼出三条可操作的拓展主线。方向 A 对接现实监管制度：把单一的冰山成本乘数拆成出口比例、安全技术和固定合规门槛，从而解释为什么好的安全保护技术与互认协定能够同时降低风险并扩大跨境流动。方向 B 对接信息经济学与云算力实证：用有效质量、信息饱和与算力互补取代无限幂函数，既天然保证有限最优，又能回答算力受限国家为何难以充分变现跨境数据。方向 C 回应作者在结语中留下的问题：引入训练投入与内生能力状态 $H_t$，研究数据开放究竟在什么条件下能带动后发国真正缩小技术能力鸿沟。</p>
+  </div>
+  <div class="slide-foot">来源：结合中国网信办 (2024)、U.S. DOJ (2025)、Farboodi–Veldkamp (2024)、Demirer et al. (2026) 与 Lee (2025) 设计的拓展方向。</div>
+</article>
+<article class="slide-card" id="slide-closing">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-nankai">第 38 页</span>
+      <span class="slide-kicker">07 · 文献脉络、拓展与结语</span>
+    </div>
+    <a class="slide-jump" href="index.html#/closing">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">总结与致谢</h3>
+  <div class="takeaway-snippet"><strong>汇报完毕，感谢聆听！</strong><br>欢迎各位老师与同学批评指正</div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>收尾用三句话总结今天的汇报：第一，CCWZ 的核心理论贡献在于搭建了一座连接数据链条与国际贸易的桥梁，清楚展示了原始数据来源地、加工地、使用地和商品消费地分离后的跨国博弈与动态传导；第二，这座桥在落地定量分析前存在四处必须修复的承重结构——企业有限最优与稳态负利润、开放嵌套 CES 加成跳变、壁垒楔子入账缺口以及不对称风险分担权重；第三，我们逐项给出了有界数据服务、CRS/许可重构、标准嵌套恢复和会计闭合等可执行的替换方程。汇报到此结束，后面还准备了五页问答附录供随时调取，欢迎各位老师和同学提问指正。</p>
+  </div>
+  <div class="slide-foot">来源：南开大学 · 云鹰读书会｜CCWZ (2025 rev.) 精读与模型修复报告</div>
+</article>
+</section><section class="chapter-block" id="sec-group-A">
+  <div class="sec-head-bar"><h2>精选问答附录（A1–A5）</h2><span class="sec-count">5 页</span></div>
+<article class="slide-card is-appendix" id="slide-a1-notation">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-muted">附录 · 第 39 页</span>
+      <span class="slide-kicker">APPENDIX A1 · NOTATION &amp; PRICE CONVENTIONS</span>
+    </div>
+    <a class="slide-jump" href="index.html#/a1-notation">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">附录 A1 · 核心符号、变量与价格口径速查表</h3>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>附录 A1 汇总了论文中容易混淆的变量与价格口径。答疑时可重点对照三点：原始数据单价 $P_D$、工作数据复合价 $q$ 和存量使用者成本 $u_\Phi q$ 分属三个环节；大写 $\Pi$ 是隐私尺度，企业利润用 $F_t$ 表示；下标 $H/F$ 标产地，星号 $*$ 标使用地。</p>
+  </div>
+  <div class="slide-foot">来源：CCWZ (2025 rev.), §2.1–§2.2 &amp; Appendix A；下标 <i>H/F</i> 表产地，上标 * 表使用地。</div>
+</article>
+<article class="slide-card is-appendix" id="slide-a2-table2">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-muted">附录 · 第 40 页</span>
+      <span class="slide-kicker">APPENDIX A2 · FULL TABLE 2 INTERVALS</span>
+    </div>
+    <a class="slide-jump" href="index.html#/a2-table2">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">附录 A2 · Table 2 双边贸易与正数据流完整可行区间</h3>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>附录 A2 给出原论文 Table 2 的全部数值，方便问答时查阅不同外国数据重要性 $\xi^*=0.5, 1.0, 1.5$ 下的边界变化。左侧对比封闭基准，右侧对比纯商品贸易基准。可以看到所有三档 $\xi^*$ 下，低壁垒双向开放都显著拓宽了双边贸易可行区间。</p>
+  </div>
+  <div class="slide-foot">来源：CCWZ (2025 rev.), Table 2, printed p. 21 / PDF p. 23.</div>
+</article>
+<article class="slide-card is-appendix" id="slide-a3-proof">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-muted">附录 · 第 41 页</span>
+      <span class="slide-kicker">APPENDIX A3 · COMPLETE ALGEBRAIC PROOF FOR FLAW 1</span>
+    </div>
+    <a class="slide-jump" href="index.html#/a3-proof">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">附录 A3 · 现值分解、一次性偏离与停购占优完整推导</h3>
+  <div class="cue-row"><span class="cue-pill">配图：不同尾部指数下的归一化净收益形态</span></div>
+  <div class="eq-strip">
+    <div class="eq-item"><div class="eq-cap">1. 现值重排（代入 $\varphi_t = \Phi_{t+1}-(1-\delta_\Phi)\Phi_t$）</div><div class="eq-math">$$
+V(\{\Phi_t\}) = \pi^{op}(\Phi_0) + q(1-\delta_\Phi)\Phi_0 + \sum_{t=1}^{\infty}\beta^t\big[C\Phi_t^\theta - u_\Phi q\Phi_t\big]
+$$</div></div>
+    <div class="eq-item"><div class="eq-math">$$
+\frac{F_{\text{SS}}}{R} = \frac{1}{e}\left(1 - \frac{\delta_\Phi}{u_\Phi}\theta\right)
+$$</div></div>
+    <div class="eq-item"><div class="eq-cap">2. 永久停购现值（$\varphi_t\equiv 0 \implies \Phi_t=(1-\delta_\Phi)^t\Phi_{\text{SS}}$，归一化 $R=1$）</div><div class="eq-math">$$
+V_{\text{SS}} = \frac{F_{\text{SS}}}{1-\beta},\qquad V_{\text{coast}} = \sum_{t=0}^{\infty}\beta^t\frac{1}{e}(1-\delta_\Phi)^{t\theta} = \frac{1/e}{1-\beta(1-\delta_\Phi)^\theta}
+$$</div></div>
+  </div>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>附录 A3 展示硬伤一的完整闭式推导。重点看第二行的现金利润占比公式 $F_{\text{SS}}/R = \frac{1}{e}(1-\frac{\delta_\Phi}{u_\Phi}\theta)$：代入 $\beta=0.99, \delta_\Phi=0.025$，系数 $\delta_\Phi/u_\Phi\approx 0.7122$，因此只要 $\theta &gt; u_\Phi/\delta_\Phi \approx 1.404$，稳态净利润就必然转负。开放经济 $\theta=\frac{4}{3}\xi$，对应盈亏平衡点正是 $\xi = 1.404 \times 3/4 = 1.053$。而即便在 $1 &lt; \theta &lt; 1.404$ 这一窄带内稳态现金流微正，永久停购的闭式现值 $V_{\text{coast}}$ 仍严格高于 $V_{\text{SS}}$，因为每期凸函数 $h(\Phi_t)$ 在 $\Phi_{\text{SS}}$ 处取严格全局极小值。</p>
+  </div>
+  <div class="slide-foot">来源：独立代数推导；β = 0.99, δ<sub>Φ</sub> = 0.025 ⇒ <i>u</i><sub>Φ</sub> = 0.035101, δ<sub>Φ</sub>/<i>u</i><sub>Φ</sub> = 0.712230。</div>
+</article>
+<article class="slide-card is-appendix" id="slide-a4-empirical">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-muted">附录 · 第 42 页</span>
+      <span class="slide-kicker">APPENDIX A4 · EMPIRICAL &amp; QUANTITATIVE FOLLOW-UPS</span>
+    </div>
+    <a class="slide-jump" href="index.html#/a4-empirical">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">附录 A4 · 后续实证与量化研究对照表</h3>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>附录 A4 把后续量化与经验研究按识别设计和核心量级整理成一张对照表，方便讨论时迅速定位。尤其注意 Demirer 等人同一篇论文包含两套识别：DID 识别 GDPR 后的投入缩减，shift-share IV 识别数据与算力的替代弹性 0.33–0.44，两者分别约束监管成本与生产函数形态。</p>
+  </div>
+  <div class="slide-foot">来源：各研究全文方法与主结果汇总；Lee (2025, KIEP WP 25-02) 属多国研发增长相邻谱系，未引用 CCWZ。</div>
+</article>
+<article class="slide-card is-appendix" id="slide-a5-references">
+  <div class="slide-card-head">
+    <div class="slide-head-left">
+      <span class="slide-badge badge-muted">附录 · 第 43 页</span>
+      <span class="slide-kicker">APPENDIX A5 · REFERENCES</span>
+    </div>
+    <a class="slide-jump" href="index.html#/a5-references">打开对应幻灯片 →</a>
+  </div>
+  <h3 class="slide-title">附录 A5 · 核心参考文献</h3>
+  <div class="speech-box">
+    <div class="speech-label">逐页口播演讲稿</div>
+    <p>附录 A5 列出核心参考文献目录，涵盖主讲论文、四组前序理论与贸易基础文献以及六篇代表性后续研究。各位老师和同学如需进一步查看某篇文献的细节或公式对应，我们可以随时翻回相关附录展开讨论。</p>
+  </div>
+  <div class="slide-foot">来源：南开大学 · 云鹰读书会｜核心参考文献按报告引用脉络排序</div>
+</article>
+</section>
+
+
+<section class="appendix-manual" id="correction-appendix">
+  <div class="section-banner banner-red">
+    <div class="banner-eyebrow">专题附录 · 独立数学核查与方程级修复手册</div>
+    <h2>原论文四项模型硬伤与逐项改错详解</h2>
+    <p>依据 Chang、Cong、Wang 与 Zhang（NBER Working Paper 31416，2025 年 3 月修订版）正文与 Appendix A 逐式推导，对照 Jones &amp; Tonetti（2020，AER）及 Cong、Wei、Xie &amp; Zhang（2022，JEDC），全部数值均通过符号推导与数值核验独立测算（23/23 项检验通过）。</p>
+  </div>
+
+  <div class="manual-block" id="app-overview">
+    <h3>一、四项结构性模型问题总览</h3>
+    <div class="table-scroll">
+      <table class="acad-table">
+        <thead>
+          <tr>
+            <th>编号</th>
+            <th>模型硬伤</th>
+            <th>原文出处</th>
+            <th>关键数值与判定依据</th>
+            <th>方程级改错方向</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag-pill red">硬伤一</span></td>
+            <td>企业动态最优化违反二阶条件、无有限极值、稳态亏损且停购占优</td>
+            <td>§2.1–2.2、Appendix A.1–A.2、Table 1–2</td>
+            <td>封闭 $\theta=20/3$，稳态净利润 $F/Y=-17.85\%$；开放基准 $\theta=4/3$，停购现值 $V_{\text{coast}}=4.666$ 为稳态 $V_{\text{SS}}=1.007$ 的 4.63 倍；开放 $\xi>1.053$ 转负</td>
+            <td>有界有效数据服务 $g(\Phi)$（推荐）；或 CRS Cobb–Douglas 生产函数；或固定接入许可费合同</td>
+          </tr>
+          <tr>
+            <td><span class="tag-pill red">硬伤二</span></td>
+            <td>开放经济两层嵌套 CES 加成推导错误与加成跳变</td>
+            <td>§2.2 式 (6)、Appendix A.2 式 (A.3) 与 p. A-3</td>
+            <td>严格弹性 $\varepsilon_H=m(1-s_H)+\rho s_H=13$（加成 $13/12\approx 1.083$）；原文冻结 $P_{i,t}=1$ 误得 $m/(m-1)=1.25$，净加成率由 $5\%$ 跳升至 $25\%$</td>
+            <td>恢复标准 Galí–Monacelli 嵌套（封闭与开放统一 $\rho/(\rho-1)=1.05$），或在原嵌套下采用 Atkeson–Burstein 可变加成</td>
+          </tr>
+          <tr>
+            <td><span class="tag-pill red">硬伤三</span></td>
+            <td>贸易与数据壁垒 $d_P, d_P^*, d_D, d_D^*$ 缺少宏观入账去向</td>
+            <td>§2.2 pp. 10–13、式 (7)、(10)–(11)、Figure 5</td>
+            <td>四项价格楔子差额 $\Delta_{\text{leak},t}$ 在家庭预算与生产约束中凭空蒸发，机制上偏向得出 Figure 5(b) 的零最优关税 $d_P=1$</td>
+            <td>显式选定并闭合：关税定额返还 $T_t$、真实冰山损耗 $Y_H+d_P^*Y_H^*$ 或合规服务部门资源约束</td>
+          </tr>
+          <tr>
+            <td><span class="tag-pill red">硬伤四</span></td>
+            <td>不对称稳态直接套用单位权重完全风险分担</td>
+            <td>§2.2 p. 10 预算约束与 p. 13 风险分担式</td>
+            <td>预算仅设无风险债券却施加 $(C^*/C)^{-\sigma}=P^*$；$\sigma=2$ 时 $P^*C^*/C=\sqrt{P^*}$，高 $\xi$ 国（$P^*>1$）隐含向低 $\xi$ 国的永久消费转移</td>
+            <td>不对称稳态改用贸易平衡 $B=0$ 闭合，或在完备市场中由初始财富内生确定相对 Pareto 权重 $\vartheta$</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="manual-block" id="app-flaw1">
+    <h3>二、硬伤一详解：企业动态优化失效、稳态负利润与停购证明</h3>
+    <h4>2.1 经营毛利超线性指数与前序文献凹性边界</h4>
+    <p>Appendix A.1（p. A-1）与 A.2（p. A-3）将中间品企业的工作数据采购量 $\varphi_t$ 设为连续无上限选择变量，当期扣除线性采购支出 $P_{\varphi,t}\varphi_t$，数据存量按 $\Phi_{i,t+1}=(1-\delta_\Phi)\Phi_{i,t}+\varphi_t$ 积累。在 CES 需求弹性 $e\in\{\rho, m\}$ 与生产函数 $y_i=A\Phi_i^{\alpha\xi}k_i^\alpha n_i^{1-\alpha}$ 下，给定 $\Phi_i$ 对 $(k_i,n_i)$ 与产量 $y_i$ 最优化后，当期经营毛利满足（SymPy 符号确认）：</p>
+    <div class="eq-box-manual red">
+      $$\pi^{\text{op}}(\Phi_i)=C_e\Phi_i^\theta,\qquad \theta=\alpha\xi(e-1),\qquad C_e=\frac{1}{e}Y^{1/e}\left(\frac{e-1}{e}\frac{Y^{1/e}}{c_0}\right)^{e-1}>0.$$
+    </div>
+    <p>代入 Table 1（p. 15）基准参数 $\alpha=1/3, \xi=1, \rho=21, m=5$，封闭经济 $\theta=20/3\approx 6.667>1$，开放经济基准 $\theta=4/3\approx 1.333>1$，Table 2 扫描上界 $\xi=1.75$ 时升至 $\theta=7/3\approx 2.333>1$。一次性采购 $L$ 单位数据的贴现净收益至少为 $-q_t L+\beta C_e L^\theta\to+\infty$（$L\to\infty$），企业问题不存在有限最大值。</p>
+    <div class="callout-grid">
+      <div class="callout-card">
+        <div class="callout-title">前序文献对照 1：Jones &amp; Tonetti (2020, AER, p. 2828 fn. 2)</div>
+        <p>明确要求 $\eta&lt;1/\sigma$（“For firm size to be finite, the increasing returns from data must be smaller than the price elasticity with respect to size coming from CES demand”）。其 Table 2 基准取 $\eta=0.06, \sigma=4$，满足 $\eta=0.06&lt;0.25$（利润指数 $\eta(\sigma-1)=0.18&lt;1$）。</p>
+      </div>
+      <div class="callout-card">
+        <div class="callout-title">前序文献对照 2：Cong, Wei, Xie &amp; Zhang (2022, JEDC, Prop. 3.2)</div>
+        <p>同合作团队前作显式要求在位企业利润份额 $\Pi\equiv 1-(1-1/\gamma)(1+\eta)&gt;0$，代数上严格等价于 $\eta(\gamma-1)&lt;1$。CCWZ 沿用内部规模报酬递增形式却设定 $\alpha\xi=1/3$ 与高弹性 $\rho=21, m=5$，越过了凹性边界。</p>
+      </div>
+    </div>
+
+    <h4>2.2 动态现值分解、稳态负利润与永久停购占优</h4>
+    <p>定义稳态数据使用者成本率 $u_\Phi\equiv\beta^{-1}-1+\delta_\Phi$。在 $\beta=0.99, \delta_\Phi=0.025$ 下，精确分数为 $u_\Phi=139/3960\approx 0.035101$，折旧与使用者成本之比 $\delta_\Phi/u_\Phi=99/139\approx 0.712230$。将 $\varphi_t=\Phi_{t+1}-(1-\delta_\Phi)\Phi_t$ 代入企业贴现现值并按期重排，得到精确恒等式：</p>
+    <div class="eq-box-manual red">
+      $$V(\{\Phi_t\})=\underbrace{C_e\Phi_0^\theta+q(1-\delta_\Phi)\Phi_0}_{\text{由 }\Phi_0\text{ 决定的常数}}+\sum_{t=1}^\infty \beta^t\underbrace{\big(C_e\Phi_t^\theta-u_\Phi q\Phi_t\big)}_{h(\Phi_t)}.$$
+    </div>
+    <p>原文稳态 Euler 方程满足 $u_\Phi q\bar\Phi=\alpha\xi\,\mathrm{MC}\cdot Y=\theta C_e\bar\Phi^\theta$，即 $h'(\bar\Phi)=0$；但二阶导数 $h''(\Phi)=\theta(\theta-1)C_e\Phi^{\theta-2}>0$（$\forall\,\Phi>0$），故 $\bar\Phi$ 是 $h(\Phi)$ 的<strong>严格全局极小点</strong>，且 $h(\bar\Phi)=(1-\theta)C_e\bar\Phi^\theta&lt;0=h(0)$。将稳态收入归一化为 $R=1$，稳态净利润占比与永久停购（$\varphi_t\equiv 0$，存量按 $\Phi_t=(1-\delta_\Phi)^t\bar\Phi$ 衰减）现值分别为：</p>
+    <div class="eq-box-manual">
+      $$\frac{F_{\text{SS}}}{R}=\frac{1}{e}\left(1-\frac{\delta_\Phi}{u_\Phi}\theta\right),\qquad V_{\text{SS}}=\frac{F_{\text{SS}}}{1-\beta},\qquad V_{\text{coast}}=\frac{1/e}{1-\beta(1-\delta_\Phi)^\theta}.$$
+    </div>
+    <p>因每期 $h(\Phi_t^{\text{coast}})&gt;h(\bar\Phi)$，只要 $\theta&gt;1$ 必有 $V_{\text{coast}}&gt;V_{\text{SS}}$。这证明：即使强行在原文线性定价框架外附加共同数据包采购上限 $\varphi_{i,t}\le\bar\varphi_t$ 封堵向上偏离，企业仍会选择永久停购。</p>
+    <div class="table-scroll">
+      <table class="acad-table">
+        <thead>
+          <tr>
+            <th>经济设定</th>
+            <th>参数</th>
+            <th class="num">指数 $\theta$</th>
+            <th class="num">毛利占比</th>
+            <th class="num">数据支出</th>
+            <th class="num">净利 $F/R$</th>
+            <th class="num">稳态 $V_{\text{SS}}$</th>
+            <th class="num">停购 $V_{\text{coast}}$</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>封闭经济基准</td>
+            <td>$\rho=21,\ \xi=1.0$</td>
+            <td class="num">20/3 (6.667)</td>
+            <td class="num">4.76%</td>
+            <td class="num">22.61%</td>
+            <td class="num neg">-17.85%</td>
+            <td class="num neg">-17.849</td>
+            <td class="num pos">+0.291</td>
+          </tr>
+          <tr>
+            <td>开放经济基准</td>
+            <td>$m=5,\ \xi=1.0$</td>
+            <td class="num">4/3 (1.333)</td>
+            <td class="num">20.00%</td>
+            <td class="num">18.99%</td>
+            <td class="num">1.01%</td>
+            <td class="num">1.007</td>
+            <td class="num pos">4.666 (4.63×)</td>
+          </tr>
+          <tr>
+            <td>开放盈亏临界</td>
+            <td>$m=5,\ \xi=139/132\approx 1.053$</td>
+            <td class="num">139/99 (1.404)</td>
+            <td class="num">20.00%</td>
+            <td class="num">20.00%</td>
+            <td class="num">0.00%</td>
+            <td class="num">0.000</td>
+            <td class="num pos">4.487</td>
+          </tr>
+          <tr>
+            <td>开放高数据重要性</td>
+            <td>$m=5,\ \xi=1.5$</td>
+            <td class="num">2.000</td>
+            <td class="num">20.00%</td>
+            <td class="num">28.49%</td>
+            <td class="num neg">-8.49%</td>
+            <td class="num neg">-8.489</td>
+            <td class="num pos">3.397</td>
+          </tr>
+          <tr>
+            <td>开放 Table 2 上界</td>
+            <td>$m=5,\ \xi=1.75$</td>
+            <td class="num">7/3 (2.333)</td>
+            <td class="num">20.00%</td>
+            <td class="num">33.24%</td>
+            <td class="num neg">-13.24%</td>
+            <td class="num neg">-13.237</td>
+            <td class="num pos">2.994</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>2.3 改错一：四条可落地的方程替换方案</h4>
+    <div class="repair-grid">
+      <div class="repair-card green">
+        <div class="repair-tag">方案 1A · 推荐新基准</div>
+        <h5>有界有效数据服务 $g(\Phi)$</h5>
+        <p>将式 (4)、(7) 中的 $\Phi_i^\xi$ 替换为饱和函数：</p>
+        <div class="eq-box-manual">
+          $$g(\Phi)=\bar g\exp\!\left\{\frac{\xi}{\kappa}\left[1-\left(\frac{\Phi}{\bar\Phi}\right)^{-\kappa}\right]\right\},\quad \kappa&gt;0$$
+        </div>
+        <p>稳态处保留局部弹性 $\varepsilon_g(\bar\Phi)=\xi$，远端收敛至 $\bar g e^{\xi/\kappa}$；数据 Euler 将固定 $\xi$ 改为状态弹性 $\varepsilon_g(\Phi_{t+1})=\xi(\Phi_{t+1}/\bar\Phi)^{-\kappa}$。SymPy 验证稳态局部严格凹性要求 $\kappa&gt;\theta-1$（封闭基准 $\kappa&gt;5.667$，开放基准 $\kappa&gt;0.333$），并须同步校验 $V_{\text{SS}}\ge V_{\text{coast}}$。</p>
+      </div>
+      <div class="repair-card green">
+        <div class="repair-tag">方案 1B · 技术凹化</div>
+        <h5>CRS 生产函数或凹性约束</h5>
+        <p>改写为联合规模报酬不变 Cobb–Douglas 技术：</p>
+        <div class="eq-box-manual">
+          $$\begin{aligned}Y_i &= A\Phi_i^{\alpha_D}k_i^{\alpha_K}n_i^{1-\alpha_D-\alpha_K}, \\ \theta_{\text{CRS}} &= \frac{\alpha_D(e-1)}{1+\alpha_D(e-1)}\in(0,1)\end{aligned}$$
+        </div>
+        <p>在封闭 $\rho=21$ 下，$\alpha_D=10\%, 25\%, 40\%$ 时 $\theta_{\text{CRS}}$ 分别为 0.667、0.833、0.889，稳态净利润占比分别为 7.50%、11.61%、15.72%。若保留递增报酬形式，则须施加 $\alpha\xi(e-1)&lt;1$。</p>
+      </div>
+      <div class="repair-card nankai">
+        <div class="repair-tag">方案 1C · 合同重构</div>
+        <h5>有限数据包与固定接入许可费</h5>
+        <p>在 $0\le\varphi_{i,t}\le\bar\varphi_t$ 基础上，废除线性单价采购 FOC，改为固定接入许可费 $F_{\text{lic},t}$（或两部定价菜单）：企业订阅决策满足动态参与约束 $V(\text{订阅})\ge V_{\text{coast}}$，数据商零利润条件改写为：</p>
+        <div class="eq-box-manual">
+          $$\int_0^1 F_{\text{lic},i,t}\,di=P_{D,t}D_t+w_t(l_{H,t}+l_{H,t}^*)$$
+        </div>
+      </div>
+      <div class="repair-card blue">
+        <div class="repair-tag">方案 1D · 稳健性对照</div>
+        <h5>企业侧凸安装成本</h5>
+        <p>引入数据治理与接入成本 $\Gamma(\varphi_t)=\frac{\kappa_c}{1+\nu}\varphi_t^{1+\nu}$（资源约束同步扣除），Euler 左侧变为 $P_{\varphi,t}+\Gamma'(\varphi_t)$。因要求 $1+\nu&gt;\theta$（封闭基准需 $1+\nu&gt;20/3$），曲率较高，定位为稳健性检验。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="manual-block" id="app-flaw2">
+    <h3>三、硬伤二详解：开放经济嵌套 CES 加成错误与逐式修复</h3>
+    <p>CCWZ §2.2 式 (6) 将 Galí–Monacelli（2005）的两层嵌套顺序倒置：外层按 $\rho=21$ 聚合连续品种 $i\in[0,1]$，内层批发品 $Y_{i,t}=(Y_{H,i,t}^{(m-1)/m}+Y_{F,i,t}^{(m-1)/m})^{m/(m-1)}$ 内仅有本国与外国<strong>两家离散厂商</strong>。合并两层需求得 $Y_{H,i,t}=P_{H,i,t}^{-m}P_{i,t}^{m-\rho}Y_t$。因单家企业调价直接推动品种价格指数 $P_{i,t}$（弹性等于市场份额 $s_H$），严格需求弹性为 Atkeson–Burstein（2008）加权形式（SymPy 验证）：</p>
+    <div class="eq-box-manual red">
+      $$\varepsilon_{H,i,t}=m(1-s_{H,i,t})+\rho\,s_{H,i,t}\xrightarrow{m=5,\ \rho=21,\ s_H=0.5}\varepsilon_H=13\implies \mu_{\text{AB}}=\frac{13}{12}\approx 1.083.$$
+    </div>
+    <p>原文 Appendix A.2 在求导前提前将均衡归一化 $P_{i,t}=1$ 代入并冻结 $Y_{i,t}$，得出错误固定加成 $m/(m-1)=1.25$，致使 $\rho=21$ 在开放经济中消失，制造出封闭（$1.05$，净加成 $5\%$）到开放（$1.25$，净加成 $25\%$）的 5 倍净加成率跳变。</p>
+    <div class="callout-grid">
+      <div class="callout-card green">
+        <div class="callout-title">改法 A（推荐）：恢复标准 Galí–Monacelli 嵌套顺序</div>
+        <p>外层按弹性 $m$ 合并国别商品篮子 $Y_t=(Y_{H,t}^{(m-1)/m}+Y_{F,t}^{(m-1)/m})^{m/(m-1)}$，内层按弹性 $\rho$ 聚合连续企业 $Y_{H,t}=(\int_0^1 Y_{H,i,t}^{(\rho-1)/\rho}di)^{\rho/(\rho-1)}$。单家零测度企业无法影响 $P_H$，封闭与开放加成统一为 $\rho/(\rho-1)=1.05$。</p>
+      </div>
+      <div class="callout-card blue">
+        <div class="callout-title">改法 B：保留原嵌套并采用严格 Atkeson–Burstein 可变加成</div>
+        <p>将开放定价改写为 $P_{H,i,t}=\frac{\varepsilon_{H,i,t}}{\varepsilon_{H,i,t}-1}\mathrm{MC}_t$（其中 $\varepsilon_{H,i,t}=m(1-s_{H,i,t})+\rho s_{H,i,t}$），外国市场按 $s_{H,i,t}^*$ 对称写出，并同步校验基于 $\varepsilon_H$ 的企业凹性条件。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="manual-block" id="app-flaw34">
+    <h3>四、硬伤三、硬伤四与三处局部修正及重算路线</h3>
+    <div class="callout-grid">
+      <div class="callout-card red">
+        <div class="callout-title">硬伤三：壁垒楔子缺少宏观会计去向与三条闭合方程</div>
+        <p>加总两国批发商、中间品企业、数据商与家庭预算后（SymPy 符号验证），世界经常账户每期净漏出：</p>
+        <div class="eq-box-manual red">
+          $$\begin{aligned}\Delta_{\text{leak},t} &= (d_P-1)P_F Y_F+(d_P^*-1)P_H^*Y_H^* \\ &\quad +(d_D^*f_t-1)P_{\varphi,F}\varphi_F+(d_D f_t^*-1)P_{\varphi,H}^*\varphi_H^*.\end{aligned}$$
+        </div>
+        <p>缺失关税返还使提税失去一阶税收红利，偏向得出 Figure 5(b) 的 $d_P=1$ 角点解。<strong>修复三条口径任选其一并严格贯穿全系统：</strong>（1）<em>关税返还</em>：家庭预算加 $T_t=(d_P-1)P_F Y_F+(d_D^*f_t-1)P_{\varphi,F}\varphi_F$（外国对称，世界漏出严格归零）；（2）<em>真实冰山损耗</em>：生产约束改为 $Y_H+d_P^*Y_H^*=A(\Phi^\xi k)^\alpha n^{1-\alpha}$ 与 $d_D\varphi_H^*=BD^\gamma(l_H^*)^{1-\gamma}$；（3）<em>合规服务部门</em>：将合规劳动计入劳动出清。</p>
+      </div>
+      <div class="callout-card red">
+        <div class="callout-title">硬伤四：不对称稳态单位权重风险分担与修复</div>
+        <p>家庭预算（p. 10）仅含无风险债券，均衡定义（p. 13）却硬套 $(C_t^*/C_t)^{-\sigma}=P_t^*$。在 $\sigma=2$ 下推出 $P^*C^*/C=\sqrt{P^*}$：当本国 $\xi&gt;\xi^*$、物价偏低（$P^*&gt;1$）时，单位权重强制高 $\xi$ 国向低 $\xi$ 国进行永久性净消费转移，人为扭曲 Figure 1–4 与 Table 2。</p>
+        <p><strong>修复方案：</strong>不对称稳态比较改用贸易平衡闭合 $P_H^*Y_H^*+p_H^*\varphi_H^*=P_F Y_F+p_F\varphi_F$（零净对外资产 $B=0$）；若在动态中采用完备市场，须写出带内生 Pareto 权重的 $(C_t^*/C_t)^{-\sigma}=\vartheta P_t^*$ 并由期初跨期预算约束确定 $\vartheta$。</p>
+      </div>
+    </div>
+
+    <h4>4.1 同步清理的三处局部方程不一致</h4>
+    <div class="table-scroll">
+      <table class="acad-table">
+        <thead>
+          <tr>
+            <th>局部修正项</th>
+            <th>原文写法</th>
+            <th>修正方程</th>
+            <th>定量影响</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>随机 Euler 联合期望</td>
+            <td>$Q_{t,t+1}\mathbb{E}_t[X_{t+1}]$ 将随机折现因子提至期望外</td>
+            <td>$q_t=\mathbb{E}_t\big[M_{t,t+1}(\alpha\xi\frac{T_{t+1}}{\Phi_{t+1}}\mathrm{MC}_{t+1}+(1-\delta_\Phi)q_{t+1})\big]$</td>
+            <td>补齐风险溢价协方差项，确保非线性动态精确</td>
+          </tr>
+          <tr>
+            <td>数据商价格约束</td>
+            <td>式 (A.5) 将 $P_{i,\varphi,t}$ 设为无约束最大化变量</td>
+            <td>显式施加竞争限价 $P_{i,\varphi,t}\le P_{\varphi,t}$ 或改写为价格接受要素优化</td>
+            <td>消除数据商线性目标随价格无界发散的形式漏洞</td>
+          </tr>
+          <tr>
+            <td>禁流 CES 归一化对齐</td>
+            <td>§2.3 仅商品贸易直接令 $\varphi_t=\varphi_{H,t}$</td>
+            <td>对齐式 (9) 当 $\varphi_F\to 0$ 的极限 $\chi^{1/(\omega-1)}\varphi_H$（基准 $\chi=0.5, \omega=5$ 时缩放因子为 0.8409）</td>
+            <td>消除禁流基准与极高壁垒极限之间 15.91% 的有效数据断层</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>4.2 修复后的四步重算顺序</h4>
+    <ol class="roadmap-list">
+      <li><strong>锁定企业技术与嵌套结构：</strong>选定有界数据服务 $g(\Phi)$ 或 CRS 生产函数，并恢复标准 Galí–Monacelli 商品嵌套。</li>
+      <li><strong>重标封闭经济稳态：</strong>核验局部与全局二阶条件、$F/Y&gt;0$ 及 $V_{\text{SS}}\ge V_{\text{coast}}$，重新标定 $\xi, \kappa, B$。</li>
+      <li><strong>重解五种开放制度与 Table 2：</strong>在贸易平衡闭合（$B=0$）与统一归一化口径下重算 Figure 1–4 福利曲线、参与区间与跨国分工错位。</li>
+      <li><strong>重算最优政策博弈与脉冲响应：</strong>在家庭预算补齐关税返还 $T_t, T_t^*$ 后重算 Figure 5–6，并在联合期望随机 Euler 下重算 Figure 7–11。</li>
+    </ol>
+  </div>
+</section>
+
+
+    <footer class="doc-footer">
+      <span>南开大学 · 云鹰读书会｜《生产、贸易与跨境数据流动》精读讲义与改错手册</span>
+      <span>全部数据与公式均依据原论文方程独立推导并经符号与数值核验（23/23 项通过）</span>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

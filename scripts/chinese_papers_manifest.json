@@ -1,0 +1,126 @@
+[
+  {
+    "doc_id": "Z01",
+    "group": "中文原版拓展文献",
+    "tag": "作者团队延续",
+    "venue": "2026《经济研究》第2期",
+    "authors": "王立勇、常清、黄京磊、张龙天",
+    "title_zh": "数据跨境流动与经济增长：理论框架与经验证据",
+    "pages": 23,
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\post_ccwz_browser\\数据跨境流动与经济增长：理论框架与经验证据_王立勇.pdf",
+    "target_pdf": "zh_papers/Z01-王立勇等-2026-经济研究-数据跨境流动与经济增长.pdf"
+  },
+  {
+    "doc_id": "Z02",
+    "group": "中文原版拓展文献",
+    "tag": "多国协调理论",
+    "venue": "2024《经济研究》第9期",
+    "authors": "王永进、谢芳、王文斌",
+    "title_zh": "跨境数据流动政策的福利效应：制约因素与跨国协调",
+    "pages": 19,
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\post_ccwz_browser\\跨境数据流动政策的福利效应：制约因素与跨国协调_王永进.pdf",
+    "target_pdf": "zh_papers/Z02-王永进等-2024-经济研究-跨境数据流动政策的福利效应.pdf"
+  },
+  {
+    "doc_id": "Z03",
+    "group": "中文原版拓展文献",
+    "tag": "多国CGE与反制",
+    "venue": "2025《金融研究》第9期",
+    "authors": "王永进、王文斌、谢芳",
+    "title_zh": "跨境数据流动壁垒对中国的影响及反制战略",
+    "pages": 19,
+    "appendix_pages": 5,
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\followups\\Wang-Wang-Xie-2025-Data-Barriers-China-full.pdf",
+    "target_pdf": "zh_papers/Z03-王永进等-2025-金融研究-跨境数据流动壁垒对中国的影响及反制战略.pdf",
+    "appendix_source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\followups\\Wang-Wang-Xie-2025-Data-Barriers-China.pdf",
+    "appendix_target_pdf": "zh_papers/Z03-附录-王永进等-2025-金融研究-相对变化均衡附录.pdf"
+  },
+  {
+    "doc_id": "Z04",
+    "group": "中文原版拓展文献",
+    "tag": "作者团队综述治理",
+    "venue": "2026《中央财经大学学报》",
+    "authors": "王立勇、常清、张龙天、黄京磊",
+    "title_zh": "数据跨境流动的经济效应和治理",
+    "pages": 15,
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\post_ccwz_browser\\数据跨境流动的经济效应和治理_王立勇.pdf",
+    "target_pdf": "zh_papers/Z04-王立勇等-2026-中财学报-数据跨境流动的经济效应和治理.pdf"
+  },
+  {
+    "doc_id": "Z05",
+    "group": "中文原版拓展文献",
+    "tag": "路线A实证",
+    "venue": "2022《世界经济》等",
+    "authors": "周念利、姚亭亭、黄宁",
+    "title_zh": "数据跨境流动壁垒对数字服务贸易二元边际影响的经验研究",
+    "pages": 18,
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\background\\Zhou-et-al-2022-Digital-Services-Margins.pdf",
+    "target_pdf": "zh_papers/Z05-周念利等-2022-数据跨境流动壁垒与数字服务贸易二元边际.pdf"
+  },
+  {
+    "doc_id": "Z06",
+    "group": "中文原版拓展文献",
+    "tag": "路线A实证",
+    "venue": "2024",
+    "authors": "代丽华、周灵灵、陆静雯",
+    "title_zh": "RTAs 框架下跨境数据流动规则对数字服务贸易的影响研究",
+    "pages": 14,
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\background\\Dai-et-al-2024-RTA-Digital-Services.pdf",
+    "target_pdf": "zh_papers/Z06-代丽华等-2024-RTAs跨境数据流动规则与数字服务贸易.pdf"
+  },
+  {
+    "doc_id": "Z07",
+    "group": "中文原版拓展文献",
+    "tag": "路线C实证",
+    "venue": "2022",
+    "authors": "刘斌、甄洋",
+    "title_zh": "数字贸易规则与研发要素跨境流动",
+    "pages": 19,
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\background\\Liu-Zhen-2022-Digital-Trade-RD-Factors.pdf",
+    "target_pdf": "zh_papers/Z07-刘斌甄洋-2022-数字贸易规则与研发要素跨境流动.pdf"
+  },
+  {
+    "doc_id": "Z08",
+    "group": "中文原版拓展文献",
+    "tag": "企业供应链DID",
+    "venue": "2026《经济研究》第1期",
+    "authors": "严兵、王云开",
+    "title_zh": "数据跨境流动监管与企业供应链转移",
+    "pages": 24,
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\post_ccwz_browser\\数据跨境流动监管与企业供应链转移_严兵.pdf",
+    "target_pdf": "zh_papers/Z08-严兵王云开-2026-经济研究-数据跨境流动监管与企业供应链转移.pdf"
+  },
+  {
+    "doc_id": "Z09",
+    "group": "中文原版拓展文献",
+    "tag": "全球一般均衡CGE",
+    "venue": "2026《计量经济学报》",
+    "authors": "王小琳、张素、宋中炜、夏炎、杨翠红",
+    "title_zh": "数字贸易规则升级的福利效应及其跨国分配差异：基于全球一般均衡模型的测算",
+    "pages": 43,
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\post_ccwz_browser\\数字贸易规则升级的福利效应及其跨国分配差异_基于全球一般均衡模型的测算_王小琳.pdf",
+    "target_pdf": "zh_papers/Z09-王小琳等-2026-计量经济学报-数字贸易规则升级的福利效应.pdf"
+  },
+  {
+    "doc_id": "Z10",
+    "group": "中文原版拓展文献",
+    "tag": "制度模板与贸易条件",
+    "venue": "2026《经济理论与经济管理》第1期",
+    "authors": "陈刚、张磊、谈晓文",
+    "title_zh": "我国数据跨境流动的制度型开放路径选择：基于贸易条件与韧性视角的研究",
+    "pages": 22,
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\post_ccwz_browser\\我国数据跨境流动的制度型开放路径选择：基于贸易条件与韧性视角的研究_陈刚.pdf",
+    "target_pdf": "zh_papers/Z10-陈刚等-2026-我国数据跨境流动的制度型开放路径选择.pdf"
+  },
+  {
+    "doc_id": "Z11",
+    "group": "中文原版拓展文献",
+    "tag": "跨国监管面板实证",
+    "venue": "2025《国际贸易问题》",
+    "authors": "陈颖、薛澜、高宇宁",
+    "title_zh": "数据跨境流动监管与数字服务贸易——基于跨国面板数据的实证分析",
+    "pages": 19,
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\post_ccwz_browser\\数据跨境流动监管与数字服务贸易——基于跨国面板数据的实证分析_陈颖.pdf",
+    "target_pdf": "zh_papers/Z11-陈颖等-2025-国际贸易问题-数据跨境流动监管与数字服务贸易.pdf"
+  }
+]

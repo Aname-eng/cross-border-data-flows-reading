@@ -4,64 +4,221 @@
     "xi": 1.0,
     "rho": 21.0,
     "m": 5.0,
-    "beta": 0.99
+    "beta": 0.99,
+    "delta_phi": 0.025,
+    "sigma": 2.0,
+    "chi": 0.5,
+    "omega": 5.0
   },
   "derived_exponents": {
     "closed_alpha_xi_rho_minus_1": 6.666666666666666,
-    "open_alpha_xi_m_minus_1": 1.3333333333333333
+    "open_alpha_xi_m_minus_1": 1.3333333333333333,
+    "open_alpha_xi_m_minus_1_at_xi_1_75": 2.333333333333333,
+    "open_atkeson_burstein_alpha_xi_eps_minus_1": 4.0
   },
   "symbolic_profit_phi_elasticity": "a*(e - 1)",
   "unbounded_thresholds": {
     "closed": true,
     "open": true
   },
+  "steady_state_profit_and_coasting": {
+    "user_cost_u_phi": {
+      "exact": "139/3960",
+      "value": 0.03510101
+    },
+    "depreciation_to_user_cost_ratio": {
+      "exact": "99/139",
+      "value": 0.71223022
+    },
+    "theta_cash_profit_zero_threshold": {
+      "exact": "139/99",
+      "value": 1.40404
+    },
+    "closed_xi_zero_profit_threshold": {
+      "exact": "139/660",
+      "value": 0.210606
+    },
+    "open_xi_zero_profit_threshold": {
+      "exact": "139/132",
+      "value": 1.05303
+    },
+    "closed_baseline_xi_1": {
+      "e": 21.0,
+      "xi": 1.0,
+      "theta": 6.666667,
+      "gross_profit_share": 0.047619,
+      "data_spend_share": 0.226105,
+      "net_profit_share": -0.178486,
+      "v_ss": -17.848578,
+      "v_coast": 0.290791,
+      "v_coast_minus_v_ss": 18.13937,
+      "v_coast_over_v_ss": null
+    },
+    "open_baseline_xi_1": {
+      "e": 5.0,
+      "xi": 1.0,
+      "theta": 1.333333,
+      "gross_profit_share": 0.2,
+      "data_spend_share": 0.189928,
+      "net_profit_share": 0.010072,
+      "v_ss": 1.007194,
+      "v_coast": 4.666167,
+      "v_coast_minus_v_ss": 3.658973,
+      "v_coast_over_v_ss": 4.632838
+    },
+    "open_xi_zero_profit": {
+      "e": 5.0,
+      "xi": 1.05303,
+      "theta": 1.40404,
+      "gross_profit_share": 0.2,
+      "data_spend_share": 0.2,
+      "net_profit_share": 0.0,
+      "v_ss": 0.0,
+      "v_coast": 4.486959,
+      "v_coast_minus_v_ss": 4.486959,
+      "v_coast_over_v_ss": null
+    },
+    "open_xi_1_5": {
+      "e": 5.0,
+      "xi": 1.5,
+      "theta": 2.0,
+      "gross_profit_share": 0.2,
+      "data_spend_share": 0.284892,
+      "net_profit_share": -0.084892,
+      "v_ss": -8.489209,
+      "v_coast": 3.396667,
+      "v_coast_minus_v_ss": 11.885876,
+      "v_coast_over_v_ss": null
+    },
+    "open_xi_1_75": {
+      "e": 5.0,
+      "xi": 1.75,
+      "theta": 2.333333,
+      "gross_profit_share": 0.2,
+      "data_spend_share": 0.332374,
+      "net_profit_share": -0.132374,
+      "v_ss": -13.23741,
+      "v_coast": 2.994452,
+      "v_coast_minus_v_ss": 16.231862,
+      "v_coast_over_v_ss": null
+    }
+  },
+  "prior_literature_concavity": {
+    "jones_tonetti_2020_aer_fn2": {
+      "condition": "eta < 1/sigma",
+      "eta": 0.06,
+      "sigma": 4.0,
+      "upper_bound": 0.25,
+      "eta_times_sigma_minus_1": 0.18
+    },
+    "cong_wei_xie_zhang_2022_jedc_prop32": {
+      "condition": "Pi = 1 - (1 - 1/gamma)*(1 + eta) > 0  <=>  eta*(gamma - 1) < 1",
+      "symbolic_Pi": "(-eta_cwxz*gamma_cwxz + eta_cwxz + 1)/gamma_cwxz"
+    }
+  },
+  "nested_ces_and_markup": {
+    "symbolic_elasticity": "m*(1 - s_H) + rho*s_H",
+    "symmetric_share_s_H": 0.5,
+    "true_elasticity_eps_H": 13.0,
+    "markup_closed_ccwz": 1.05,
+    "markup_open_ccwz": 1.25,
+    "markup_open_atkeson_burstein": 1.083333,
+    "ccwz_markup_jump_abs": 0.2,
+    "ccwz_markup_jump_rel_pct": 19.0476,
+    "net_markup_rate_closed_pct": 5.0,
+    "net_markup_rate_open_ccwz_pct": 25.0,
+    "net_markup_rate_open_ab_pct": 8.3333
+  },
+  "barrier_wedges_accounting": {
+    "world_leakage_expression": "P_F*Y_F*d_P - P_F*Y_F + P_Hs*Y_Hs*d_Ps - P_Hs*Y_Hs + d_D*fs*p_phi_Hs*phi_Hs + d_Ds*f*p_phi_F*phi_F - p_phi_F*phi_F - p_phi_Hs*phi_Hs",
+    "zero_leakage_with_lump_sum_rebates": true
+  },
+  "risk_sharing_asymmetric": {
+    "ccwz_condition": "(C*/C)^(-sigma) = P*",
+    "nominal_expenditure_ratio_formula": "(P*)^(1 - 1/sigma)",
+    "sigma_2_exponent": 0.5,
+    "implies_transfer_to_low_xi_when_P_star_gt_1": true
+  },
+  "local_consistency": {
+    "data_ces_ban_limit_factor": 0.840896,
+    "formula": "chi^(1/(omega - 1))"
+  },
   "baseline_bounded_search": [
     {
       "upper": 5,
-      "argmax": 4.999996371653242,
-      "value": 1804.2272264515702
+      "argmax": 4.999996,
+      "value": 1804.227226
     },
     {
       "upper": 10,
-      "argmax": 9.99999478487821,
-      "value": 183796.27876691698
+      "argmax": 9.999995,
+      "value": 183796.2788
     },
     {
       "upper": 20,
-      "argmax": 19.99999335625205,
-      "value": 18673557.506081592
+      "argmax": 19.999993,
+      "value": 18673557.51
     },
     {
       "upper": 40,
-      "argmax": 39.999995714505005,
-      "value": 1897120027.2490504
+      "argmax": 39.999996,
+      "value": 1897120027.0
     },
     {
       "upper": 80,
-      "argmax": 79.99999436918134,
-      "value": 192735432132.44244
+      "argmax": 79.999994,
+      "value": 192735432100.0
     },
     {
       "upper": 160,
-      "argmax": 159.99999315950757,
-      "value": 19580702989003.652
+      "argmax": 159.999993,
+      "value": 19580702990000.0
     }
   ],
   "repairs": {
     "bounded_service": {
-      "argmax": 10.478391093017597,
-      "value": 5.991114339254546
+      "local_concavity_condition": "kappa > alpha*xi*(e - 1) - 1",
+      "kappa_min_closed": 5.666667,
+      "kappa_min_open": 0.333333,
+      "argmax": 10.478391,
+      "value": 5.991114339
+    },
+    "crs_production": {
+      "symbolic_profit_phi_elasticity": "a_D*(e - 1)/(a_D*e - a_D + 1)",
+      "examples": {
+        "alpha_D_10pct": {
+          "alpha_D": 0.1,
+          "theta_closed": 0.666667,
+          "theta_open": 0.285714,
+          "net_profit_share_closed": 0.075026,
+          "net_profit_share_open": 0.223022
+        },
+        "alpha_D_25pct": {
+          "alpha_D": 0.25,
+          "theta_closed": 0.833333,
+          "theta_open": 0.5,
+          "net_profit_share_closed": 0.116136,
+          "net_profit_share_open": 0.257554
+        },
+        "alpha_D_40pct": {
+          "alpha_D": 0.4,
+          "theta_closed": 0.888889,
+          "theta_open": 0.615385,
+          "net_profit_share_closed": 0.157246,
+          "net_profit_share_open": 0.292086
+        }
+      }
     },
     "convex_installation": {
       "cost_exponent": 7.5,
       "required_to_exceed": 6.666666666666666,
-      "argmax": 22.115088005379643,
-      "value": 4055475.273932673
+      "argmax": 22.115088,
+      "value": 4055475.274
     },
     "license_capacity": {
       "cap": 3.0,
-      "argmax": 2.9999965472915617,
-      "value": 57.048234556880146
+      "argmax": 2.999997,
+      "value": 57.04823456
     }
   },
   "checks": {
@@ -71,6 +228,22 @@
     "bounded_service_max_is_interior_to_search": true,
     "convex_cost_dominates_tail": true,
     "convex_cost_max_is_interior_to_search": true,
-    "capacity_respects_bound": true
+    "capacity_respects_bound": true,
+    "telescoping_foc_is_strict_global_minimum": true,
+    "closed_steady_state_profit_is_negative": true,
+    "closed_coasting_beats_steady_state": true,
+    "open_xi_1_coasting_beats_steady_state": true,
+    "open_xi_zero_profit_threshold_is_139_over_132": true,
+    "open_xi_15_profit_is_negative_8_49_pct": true,
+    "open_xi_175_exponent_is_7_over_3": true,
+    "jt2020_calibration_satisfies_concavity": true,
+    "cwxz2022_profit_condition_equivalent_to_eta_gamma_minus_1_lt_1": true,
+    "crs_repair_always_sublinear_and_profitable": true,
+    "nested_ces_symbolic_elasticity_is_atkeson_burstein": true,
+    "open_symmetric_true_elasticity_is_13": true,
+    "open_markup_jump_from_105_to_125": true,
+    "barrier_wedge_world_leakage_verified_and_rebate_closes_zero": true,
+    "unit_weight_risk_sharing_expenditure_ratio_is_sqrt_P_star": true,
+    "data_ces_ban_limit_factor_differs_from_1": true
   }
 }

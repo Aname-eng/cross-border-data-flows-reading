@@ -1,0 +1,236 @@
+[
+  {
+    "doc_id": "00",
+    "group": "核心必读",
+    "output_html": "00-原论文-CCWZ-2025-NBER-w31416.html",
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\core\\CCWZ-2025-NBER-w31416.pdf",
+    "pages": 50,
+    "title_en": "Production, Trade, and Cross-Border Data Flows",
+    "authors_year": "Chang, Cong, Wang & Zhang (2023/2025, NBER WP 31416)"
+  },
+  {
+    "doc_id": "01",
+    "group": "核心必读",
+    "output_html": "01-作者PPT-CCWZ-AFA2026.html",
+    "source_pdf": "e:\\cloud-eagle\\2026云鹰读书会\\14.Chang, Cong, Wang and Zhang(2023) Production, Trade, and Cross-Border Data Flows.pdf",
+    "pages": 33,
+    "title_en": "Production, Trade, and Cross-Border Data Flows (AFA 2026 Slides)",
+    "authors_year": "Chang, Cong, Wang & Zhang (AFA 2026)"
+  },
+  {
+    "doc_id": "A1",
+    "group": "路线A",
+    "output_html": "A1-OECD-2019-Trade-Cross-Border-Data-Flows.html",
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\background\\OECD-2019-Trade-Cross-Border-Data-Flows.pdf",
+    "pages": 41,
+    "title_en": "Trade and Cross-Border Data Flows",
+    "authors_year": "Casalini & López González / OECD (2019)"
+  },
+  {
+    "doc_id": "A2",
+    "group": "路线A",
+    "output_html": "A2-OECD-WTO-2025-Data-Regulation.html",
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\post_ccwz_browser\\aa285504-en.pdf",
+    "pages": 64,
+    "title_en": "Economic Implications of Data Regulation: Balancing Openness and Trust",
+    "authors_year": "OECD & WTO (2025)"
+  },
+  {
+    "doc_id": "A3",
+    "group": "路线A",
+    "output_html": "A3-Liu-et-al-2024-Limiting-Heterogeneity.html",
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\followups\\Liu-et-al-2024-Limiting-Heterogeneity.pdf",
+    "pages": 19,
+    "title_en": "Limiting heterogeneity in cross-border data flow: Impact on domestic value chains stability and the role of innovation",
+    "authors_year": "Liu, Zhang, Jiang, Cheng & Dai (2024, PLOS ONE)"
+  },
+  {
+    "doc_id": "A4",
+    "group": "路线A",
+    "output_html": "A4-Ichihashi-2020-Online-Privacy.html",
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\core\\Ichihashi-2020-Online-Privacy.pdf",
+    "pages": 48,
+    "title_en": "Online Privacy and Information Disclosure by Consumers",
+    "authors_year": "Ichihashi (2020, AER)"
+  },
+  {
+    "doc_id": "A5",
+    "group": "路线A",
+    "output_html": "A5-Ichihashi-2021-Data-Externalities.html",
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\core\\Ichihashi-2021-Data-Externalities.pdf",
+    "pages": 38,
+    "title_en": "The Economics of Data Externalities",
+    "authors_year": "Ichihashi (2021, JET)"
+  },
+  {
+    "doc_id": "A6",
+    "group": "路线A",
+    "output_html": "A6-Acemoglu-et-al-2022-Too-Much-Data.html",
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\core\\Acemoglu-et-al-2022-Too-Much-Data.pdf",
+    "pages": 40,
+    "title_en": "Too Much Data: Prices and Inefficiencies in Data Markets",
+    "authors_year": "Acemoglu, Makhdoumi, Malekian & Ozdaglar (2022, AEJ: Micro)"
+  },
+  {
+    "doc_id": "A7",
+    "group": "路线A",
+    "output_html": "A7-Bergemann-Bonatti-Gan-2022-Social-Data.html",
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\core\\Bergemann-Bonatti-Gan-2022-Social-Data.pdf",
+    "pages": 58,
+    "title_en": "The Economics of Social Data",
+    "authors_year": "Bergemann, Bonatti & Gan (2022, RAND)"
+  },
+  {
+    "doc_id": "B1",
+    "group": "路线B",
+    "output_html": "B1-Farboodi-Veldkamp-2024-Model-Data-Economy.html",
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\core\\Farboodi-Veldkamp-2024-Model-Data-Economy.pdf",
+    "pages": 56,
+    "title_en": "A Model of the Data Economy",
+    "authors_year": "Farboodi & Veldkamp (2024)"
+  },
+  {
+    "doc_id": "B2",
+    "group": "路线B",
+    "output_html": "B2-Veldkamp-Chung-2024-Data-Aggregate-Economy.html",
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\background\\Veldkamp-Chung-2024-Data-and-Aggregate-Economy.pdf",
+    "pages": 27,
+    "title_en": "Data and the Aggregate Economy",
+    "authors_year": "Veldkamp & Chung (2024, JEL)"
+  },
+  {
+    "doc_id": "B3",
+    "group": "路线B",
+    "output_html": "B3-Demirer-et-al-2024-Privacy-Firm-Production.html",
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\background\\Demirer-et-al-2024-Privacy-Firm-Production.pdf",
+    "pages": 123,
+    "title_en": "Data, Privacy Laws and Firm Production: Evidence from the GDPR",
+    "authors_year": "Demirer, Jiménez-Hernández, Li & Peng (2024/2026, NBER WP 32146)"
+  },
+  {
+    "doc_id": "B4",
+    "group": "路线B",
+    "output_html": "B4-Sun-Trefler-2023-AI-Data-Regulation.html",
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\background\\Sun-Trefler-2023-AI-Data-Regulation-Digital-Services.pdf",
+    "pages": 70,
+    "title_en": "The Impact of AI and Cross-Border Data Regulation on International Trade in Digital Services: A Large Language Model",
+    "authors_year": "Sun & Trefler (2023, NBER WP 31925)"
+  },
+  {
+    "doc_id": "B5",
+    "group": "路线B",
+    "output_html": "B5-Kassi-Lehdonvirta-2026-Data-Centre-Geography.html",
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\followups\\Kassi-Lehdonvirta-2026-Data-Centre-Geography.pdf",
+    "pages": 53,
+    "title_en": "The Heterogeneous Effects of Data Transfer Restrictions on Data Centre Geography",
+    "authors_year": "Kässi & Lehdonvirta (2026)"
+  },
+  {
+    "doc_id": "C1",
+    "group": "路线C",
+    "output_html": "C1-Cong-Xie-Zhang-2021-Knowledge-Accumulation.html",
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\core\\Cong-Xie-Zhang-2021.pdf",
+    "pages": 14,
+    "title_en": "Knowledge Accumulation, Privacy, and Growth in a Data Economy",
+    "authors_year": "Cong, Xie & Zhang (2021, Management Science)"
+  },
+  {
+    "doc_id": "C2",
+    "group": "路线C",
+    "output_html": "C2-Cong-et-al-2022-Endogenous-Growth-Multiple-Uses.html",
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\core\\Cong-et-al-2022.pdf",
+    "pages": 20,
+    "title_en": "Endogenous growth under multiple uses of data",
+    "authors_year": "Cong, Wei, Xie & Zhang (2022, JEDC)"
+  },
+  {
+    "doc_id": "C3",
+    "group": "路线C",
+    "output_html": "C3-Chang-Wu-Zhang-2024-Human-Capital-Data-Economy.html",
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\post_ccwz_browser\\ssrn-4248918.pdf",
+    "pages": 69,
+    "title_en": "Endogenous Growth and Human Capital Accumulation in a Data Economy",
+    "authors_year": "Chang, Wu & Zhang (2024, SSRN 4248918)"
+  },
+  {
+    "doc_id": "C4",
+    "group": "路线C",
+    "output_html": "C4-Lee-2025-Trade-Growth-Digital-Data.html",
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\followups\\Lee-2025-Trade-and-Growth-with-Digital-Data.pdf",
+    "pages": 57,
+    "title_en": "Trade and Growth with Digital Data",
+    "authors_year": "Lee (2025, KIEP WP 25-02)"
+  },
+  {
+    "doc_id": "E1",
+    "group": "前沿与平行范式",
+    "output_html": "E1-Jones-Tonetti-2020-Nonrivalry.html",
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\core\\Jones-Tonetti-2020-Nonrivalry.pdf",
+    "pages": 40,
+    "title_en": "Nonrivalry and the Economics of Data",
+    "authors_year": "Jones & Tonetti (2020, AER)"
+  },
+  {
+    "doc_id": "E2",
+    "group": "前沿与平行范式",
+    "output_html": "E2-Dubus-et-al-2026-Trade-in-Data.html",
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\followups\\Dubus-et-al-2026-Trade-in-Data.pdf",
+    "pages": 39,
+    "title_en": "Trade in Data: Regulating Cross-Border Data Flows",
+    "authors_year": "Dubus, Köthenbürger, Parenti & Ushchev (2026)"
+  },
+  {
+    "doc_id": "E3",
+    "group": "前沿与平行范式",
+    "output_html": "E3-Mao-Sun-Zeng-2026-Market-Expansion.html",
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\post_ccwz_browser\\ssrn-5861683.pdf",
+    "pages": 44,
+    "title_en": "Data as a Production Factor with Market Expansion: Welfare and Distortions",
+    "authors_year": "Mao, Sun & Zeng (2026, SSRN 5861683)"
+  },
+  {
+    "doc_id": "E4",
+    "group": "前沿与平行范式",
+    "output_html": "E4-Quan-2023-Tracing-Out-IDF.html",
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\post_ccwz_browser\\TracingOutInternationalDataFlow_The_preview.pdf",
+    "pages": 88,
+    "title_en": "Tracing Out International Data Flow: The Value of Data and Privacy",
+    "authors_year": "Quan (2023/2024, SSRN 4185169)"
+  },
+  {
+    "doc_id": "E5",
+    "group": "前沿与平行范式",
+    "output_html": "E5-Xie-Zhang-2026-From-Consumption-to-Production.html",
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\post_ccwz_browser\\Xie-Zhang-2026-SJE-published.pdf",
+    "pages": 49,
+    "title_en": "From Consumption to Production: A Generalized Model of Growth for the Data Economy",
+    "authors_year": "Xie & Zhang (2026, SJE)"
+  },
+  {
+    "doc_id": "E6",
+    "group": "前沿与平行范式",
+    "output_html": "E6-Ito-Tomiura-2025-Productivity.html",
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\followups\\Ito-Tomiura-2025-Productivity.pdf",
+    "pages": 24,
+    "title_en": "The Productivity Effects of Cross-border Data Flows: Evidence from Japanese Firm-level Data",
+    "authors_year": "Ito & Tomiura (2025, RIETI DP 25-E-125)"
+  },
+  {
+    "doc_id": "E7",
+    "group": "前沿与平行范式",
+    "output_html": "E7-Bergemann-Bonatti-2024-Digital-Platforms.html",
+    "source_pdf": "e:\\cloud-eagle\\2026云鹰读书会\\15.Bergemann and Bonatti(2024) Data, Competition, and Digital Platforms.pdf",
+    "pages": 50,
+    "title_en": "Data, Competition, and Digital Platforms",
+    "authors_year": "Bergemann & Bonatti (2024, AER)"
+  },
+  {
+    "doc_id": "E8",
+    "group": "前沿与平行范式",
+    "output_html": "E8-Ferracane-et-al-2026-DTID-Trends.html",
+    "source_pdf": "e:\\cloud-eagle\\cross-border-data-flows-reading\\build\\papers\\post_ccwz_browser\\global_trends_in_digital_trade_policies_and_practices_evidence_from_the_digital_trade_integration_database.pdf",
+    "pages": 25,
+    "title_en": "Global Trends in Digital Trade Policies and Practices: Evidence from the Digital Trade Integration Database",
+    "authors_year": "Ferracane, González Ugarte & Rogaler (2026, WTR)"
+  }
+]
